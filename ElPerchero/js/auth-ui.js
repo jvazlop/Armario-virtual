@@ -1,8 +1,9 @@
+import { obtenerValor, borrarValor } from './almacen.js';
+
 const path = window.location.pathname.split('/').pop() || 'index.html';
-const SESION_KEY = 'elperchero_sesion';
 
 function setupIndex() {
-  if (!localStorage.getItem(SESION_KEY)) {
+  if (!obtenerValor('sesion')) {
     window.location.href = 'login.html';
   }
 
@@ -10,7 +11,7 @@ function setupIndex() {
   if (btn) {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      localStorage.removeItem(SESION_KEY);
+      borrarValor('sesion');
       window.location.href = 'login.html';
     });
   }

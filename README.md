@@ -46,8 +46,8 @@ Vale, aquí va el resumen del Hito 2. Básicamente hemos montado dos formularios
 |------------|-------|-------|------------------|
 | Registro | Nombre de usuario | Requerido, minimo 3, maximo 30 caracteres | Este campo es obligatorio |
 | Registro | Correo electronico | Requerido, formato valido (regex) | Introduce un correo electronico valido |
-| Registro | Contrasena | Requerido, minimo 8 caracteres, una mayuscula y un numero | La contrasena debe tener al menos 8 caracteres / debe contener una mayuscula / debe contener un numero |
-| Registro | Confirmar Contrasena | Requerido, debe coincidir con Contrasena | Las contrasenas no coinciden |
+| Registro | Contrasena | Requerido, minimo 8 caracteres, una mayuscula y un numero | La contraseña debe tener al menos 8 caracteres / debe contener una mayuscula / debe contener un numero |
+| Registro | Confirmar Contrasena | Requerido, debe coincidir con Contrasena | Las contraseñas no coinciden |
 | Registro | Fecha de nacimiento | Requerido, no futura, edad minima 14 anos | La fecha de nacimiento no puede ser futura / Debes tener al menos 14 anos |
 | Registro | Acepto terminos y condiciones | Checkbox marcado | Este campo es obligatorio |
 | Registro | Aceptar recibir notificaciones | Opcional (checkbox) | — |

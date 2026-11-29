@@ -1,4 +1,5 @@
 import { validarLogin } from './auth.js';
+import { guardarValor } from './almacen.js';
 
 const form = document.getElementById('form-login');
 if (form) {
@@ -9,7 +10,7 @@ if (form) {
       primerCampoConError.focus();
     } else {
       e.preventDefault();
-      localStorage.setItem('elperchero_sesion', 'true');
+      guardarValor('sesion', true);
       window.location.href = 'index.html';
     }
   });

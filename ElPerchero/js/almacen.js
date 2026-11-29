@@ -1,44 +1,86 @@
+import { prendas, categorias } from './datos.js';
+
 const prefijo = 'elperchero_';
 
 function clave(coleccion) {
   return `${prefijo}${coleccion}`;
 }
 
-function obtenerTodos(coleccion) {
+function leer(coleccion) {
   const datos = localStorage.getItem(clave(coleccion));
   return datos ? JSON.parse(datos) : [];
 }
 
+function guardar(coleccion, lista) {
+  localStorage.setItem(clave(coleccion), JSON.stringify(lista));
+}
+
+const mismo = (item, id) => String(item.id) === String(id);
+
+if (!localStorage.getItem(clave('prendas'))) {
+  guardar('prendas', prendas);
+  guardar('categorias', categorias);
+}
+
+function obtenerTodos(coleccion) {
+  return leer(coleccion);
+}
+
 function obtenerPorId(coleccion, id) {
-  const todos = obtenerTodos(coleccion);
-  return todos.find(item => item.id === id) || null;
+  return leer(coleccion).find(item => mismo(item, id)) || null;
+}
+
+function obtenerPorCampo(coleccion, campo, valor) {
+  return leer(coleccion).filter(item => String(item[campo]) === String(valor));
 }
 
 function crear(coleccion, dato) {
-  const todos = obtenerTodos(coleccion);
-  const nuevoId = dato.id || Date.now().toString();
-  const nuevo = { id: nuevoId, ...dato };
+  const todos = leer(coleccion);
+  const nuevo = { id: Date.now().toString(), ...dato };
   todos.push(nuevo);
-  localStorage.setItem(clave(coleccion), JSON.stringify(todos));
+  guardar(coleccion, todos);
   return nuevo;
 }
 
 function actualizar(coleccion, id, dato) {
-  const todos = obtenerTodos(coleccion);
-  const index = todos.findIndex(item => item.id === id);
+  const todos = leer(coleccion);
+  const index = todos.findIndex(item => mismo(item, id));
   if (index === -1) return null;
-  const actualizado = { id, ...dato };
+  const actualizado = { id: todos[index].id, ...dato };
   todos[index] = actualizado;
-  localStorage.setItem(clave(coleccion), JSON.stringify(todos));
+  guardar(coleccion, todos);
   return actualizado;
 }
 
 function borrar(coleccion, id) {
-  const todos = obtenerTodos(coleccion);
-  const filtrados = todos.filter(item => item.id !== id);
+  const todos = leer(coleccion);
+  const filtrados = todos.filter(item => !mismo(item, id));
   if (filtrados.length === todos.length) return false;
-  localStorage.setItem(clave(coleccion), JSON.stringify(filtrados));
+  guardar(coleccion, filtrados);
   return true;
 }
 
-export { obtenerTodos, obtenerPorId, crear, actualizar, borrar };
+function guardarValor(claveSimple, valor) {
+  localStorage.setItem(clave(claveSimple), JSON.stringify(valor));
+}
+
+function obtenerValor(claveSimple) {
+  const valor = localStorage.getItem(clave(claveSimple));
+  return valor ? JSON.parse(valor) : null;
+}
+
+function borrarValor(claveSimple) {
+  localStorage.removeItem(clave(claveSimple));
+}
+
+export {
+  obtenerTodos,
+  obtenerPorId,
+  obtenerPorCampo,
+  crear,
+  actualizar,
+  borrar,
+  guardarValor,
+  obtenerValor,
+  borrarValor
+};

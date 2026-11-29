@@ -1,4 +1,4 @@
-import { obtenerPrendaPorId } from './datos.js';
+import { obtenerPorId } from './almacen.js';
 import {
   renderizarDetallePrenda,
   renderizarError,
@@ -16,7 +16,7 @@ function init() {
     return;
   }
 
-  const prenda = obtenerPrendaPorId(id);
+  const prenda = obtenerPorId('prendas', id);
 
   if (!prenda) {
     renderizarError(contenedor, 'Prenda no encontrada');

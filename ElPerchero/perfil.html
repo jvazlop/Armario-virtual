@@ -69,10 +69,11 @@
 
     </main>
 
-    <script>
-      const usuarioGuardado = localStorage.getItem('usuarioActual');
-      if (usuarioGuardado) {
-        const usuario = JSON.parse(usuarioGuardado);
+    <script type="module">
+      import { obtenerValor } from './js/almacen.js';
+
+      const usuario = obtenerValor('usuarioActual');
+      if (usuario) {
         const nombreEl = document.getElementById('nombre-perfil');
         const correoEl = document.getElementById('correo-perfil');
         if (nombreEl) nombreEl.textContent = usuario.nombre;

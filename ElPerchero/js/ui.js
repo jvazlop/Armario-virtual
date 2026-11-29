@@ -1,4 +1,8 @@
-import { obtenerCategoriaPorId } from './datos.js';
+import { obtenerPorId } from './almacen.js';
+
+function obtenerCategoriaPorId(id) {
+  return obtenerPorId('categorias', id);
+}
 
 export function crearTarjetaPrenda(prenda) {
   const categoria = obtenerCategoriaPorId(prenda.categoriaId);

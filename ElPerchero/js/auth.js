@@ -1,13 +1,13 @@
-const SESION_KEY = 'elperchero_sesion';
+import { obtenerValor, borrarValor } from './almacen.js';
 
 export function verificarSesion() {
-  if (!localStorage.getItem(SESION_KEY)) {
+  if (!obtenerValor('sesion')) {
     window.location.href = 'login.html';
   }
 }
 
 export function cerrarSesion() {
-  localStorage.removeItem(SESION_KEY);
+  borrarValor('sesion');
   window.location.href = 'login.html';
 }
 

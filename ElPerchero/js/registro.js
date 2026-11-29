@@ -1,4 +1,4 @@
-import { obtenerTodos, obtenerPorId, crear, actualizar } from './almacen.js';
+import { obtenerTodos, obtenerPorId, crear, actualizar, guardarValor } from './almacen.js';
 import { validarRequerido, validarEmail, validarPassword, validarRepetirPassword, validarFechaNacimiento, validarCheckbox } from './validacion.js';
 
 const form = document.getElementById('form-registro');
@@ -11,15 +11,6 @@ const campos = {
   fechaNacimiento: document.getElementById('fecha-nacimiento'),
   terminos: document.getElementById('terminos'),
   notificaciones: document.getElementById('notificaciones')
-};
-
-const errores = {
-  usuario: document.getElementById('error-usuario'),
-  correo: document.getElementById('error-correo'),
-  contrasena: document.getElementById('error-contrasena'),
-  repetirContrasena: document.getElementById('error-repetir-contrasena'),
-  fechaNacimiento: document.getElementById('error-fecha-nacimiento'),
-  terminos: document.getElementById('error-terminos')
 };
 
 let modoEdicion = false;
@@ -49,6 +40,12 @@ function init() {
         validarCampo(campo);
       }
     });
+  });
+
+  campos.contrasena.addEventListener('input', () => {
+    if (campos.repetirContrasena.dataset.tocado === 'true') {
+      validarCampo(campos.repetirContrasena);
+    }
   });
 
   form.addEventListener('submit', manejarSubmit);
@@ -89,19 +86,18 @@ function validarCampo(campo) {
 }
 
 function mostrarError(idCampo, mensaje) {
-  const campo = campos[idCampo];
-  const errorElem = errores[idCampo];
+  const campo = document.getElementById(idCampo);
+  const errorElem = document.getElementById(`error-${idCampo}`);
   if (!errorElem) return;
 
   if (mensaje) {
-    campo.classList.add('error');
-    campo.setAttribute('aria-invalid', 'true');
+    campo?.classList.add('error');
+    campo?.setAttribute('aria-invalid', 'true');
     errorElem.textContent = mensaje;
-    errorElem.id = `error-${idCampo}`;
-    campo.setAttribute('aria-describedby', `error-${idCampo}`);
+    campo?.setAttribute('aria-describedby', errorElem.id);
   } else {
-    campo.classList.remove('error');
-    campo.setAttribute('aria-invalid', 'false');
+    campo?.classList.remove('error');
+    campo?.setAttribute('aria-invalid', 'false');
     errorElem.textContent = '';
   }
 }
@@ -129,7 +125,7 @@ function validarTodo() {
     const valido = fn();
     if (!valido) {
       esValido = false;
-      if (!primerCampoConError) primerCampoConError = campos[id];
+      if (!primerCampoConError) primerCampoConError = document.getElementById(id);
     }
   });
 
@@ -160,10 +156,10 @@ function manejarSubmit(e) {
     crear('usuarios', dato);
   }
 
-  localStorage.setItem('usuarioActual', JSON.stringify({
+  guardarValor('usuarioActual', {
     nombre: dato.usuario,
     correo: dato.correo
-  }));
+  });
 
   form.reset();
   campos.terminos.checked = false;
