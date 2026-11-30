@@ -23,8 +23,8 @@ Aplicacion de armario virtual para organizar prendas, crear combinaciones y apro
 | Vista | Ruta | Que muestra |
 |-------|------|-------------|
 | Inicio | index.html | Hero, stats, 4 accesos rapidos (Armario, Anadir, ChatBot, Favoritos) |
-| Armario | armario.html | Grid de todas las prendas con imagen y nombre; click abre modal detalle |
-| Detalle | prendaespecifica.html?id=X | Ficha completa: imagen, nombre, categoria, color, talla, marca, temporada, descripcion |
+| Armario | armario.html | Grid de todas las prendas con filtro por categoria; cada tarjeta navega a prendaespecifica.html?id=… |
+| Detalle | prendaespecifica.html?id=X | Ficha completa a la que se llega navegando desde la tarjeta del armario o de favoritos: imagen, nombre, categoria, color, talla, marca, temporada, descripcion |
 | Favoritos | favoritos.html | Grid filtrado solo prendas favoritas |
 | Anadir | anadir-prenda.html | Formulario: imagen, nombre, categoria, color, talla, marca, temporada, favorito |
 | ChatBot | chatbot.html | Chat con historial y barra de envio |
