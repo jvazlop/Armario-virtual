@@ -3,26 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ElPerchero - Componente/title>
+    <title>ElPerchero - Componentes</title>
     <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
-    <aside class="barra-lateral">
-        <header class="logo">
-            <h1>ElPerchero</h1>
+<body class="c-catalog">
+    <aside class="c-sidebar">
+        <header class="c-sidebar__brand">
+            <img class="c-sidebar__logo" src="img/logo.png" alt="" width="116" height="69">
+            <p>ElPerchero</p>
         </header>
-        <nav class="menu" aria-label="Menú principal">
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="armario.html">Armario</a></li>
-                <li><a href="favoritos.html">Favoritos</a></li>
-                <li><a href="chatbot.html">Chat bot</a></li>
-                <li><a href="perfil.html">Perfil</a></li>
+        <nav aria-label="Menú principal">
+            <ul class="c-sidebar__list">
+                <li><a class="c-sidebar__link" href="index.html"><span class="c-icon c-icon--home" aria-hidden="true"></span>Inicio</a></li>
+                <li><a class="c-sidebar__link" href="armario.html"><span class="c-icon c-icon--hanger" aria-hidden="true"></span>Armario</a></li>
+                <li><a class="c-sidebar__link" href="favoritos.html"><span class="c-icon c-icon--star" aria-hidden="true"></span>Favoritos</a></li>
+                <li><a class="c-sidebar__link" href="chatbot.html"><span class="c-icon c-icon--chat" aria-hidden="true"></span>Chat bot</a></li>
+                <li><a class="c-sidebar__link" href="perfil.html"><span class="c-icon c-icon--profile" aria-hidden="true"></span>Perfil</a></li>
             </ul>
         </nav>
     </aside>
-    <main class="zona-principal">
-        <h2>Componentes</h2>
+
+    <main class="c-catalog__main">
+        <header class="c-catalog__header">
+            <h1>Componentes</h1>
+        </header>
+
+        <div class="o-stack o-stack--xl">
+
+            <section class="o-stack o-stack--md">
+                <h2>Botones</h2>
+                <div class="o-grid o-grid--cols-2 o-grid--cols-4-desktop">
+                    <button class="c-button">Registrarse</button>
+                    <button class="c-button">Iniciar sesión</button>
+                    <button class="c-button">Cancelar</button>
+                    <button class="c-button" disabled>No disponible</button>
+                </div>
+            </section>
+
+            <section class="o-stack o-stack--md">
+                <h2>Botones con icono</h2>
+                <div class="o-grid o-grid--cols-1 o-grid--cols-2-desktop">
+                    <button class="c-button">
+                        <span class="c-button__icon c-icon c-icon--google" aria-hidden="true"></span>
+                        Continuar con Google
+                    </button>
+                    <button class="c-button">
+                        <span class="c-button__icon c-icon c-icon--apple" aria-hidden="true"></span>
+                        Continuar con Apple
+                    </button>
+                </div>
+            </section>
+
+            <section class="o-stack o-stack--md">
+                <h2>Botones a ancho completo</h2>
+                <div class="o-grid o-grid--cols-1 o-grid--cols-2-desktop">
+                    <button class="c-button c-button--lg c-button--block">Registrarse</button>
+                    <button class="c-button c-button--lg c-button--block">Iniciar sesión</button>
+                </div>
+            </section>
+
+            <section class="o-stack o-stack--md">
+                <h2>Tarjeta de prenda</h2>
+                <div class="o-grid o-grid--cols-1 o-grid--cols-3-desktop">
+                    <article class="c-card">
+                        <img class="c-card__media" src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=340&fit=crop" alt="Jeans slim fit azul oscuro">
+                        <div class="c-card__body">
+                            <h3 class="c-card__title">Jeans slim fit azul oscuro</h3>
+                            <p class="c-card__meta">Azul marino · Talla 32</p>
+                        </div>
+                        <span class="c-card__badge" role="img" aria-label="Favorita">★</span>
+                    </article>
+
+                    <article class="c-card">
+                        <img class="c-card__media" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=340&fit=crop" alt="Camiseta básica blanca">
+                        <div class="c-card__body">
+                            <h3 class="c-card__title">Camiseta básica blanca</h3>
+                            <p class="c-card__meta">Blanco · Talla M</p>
+                        </div>
+                    </article>
+
+                    <article class="c-card">
+                        <img class="c-card__media" src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=400&h=340&fit=crop" alt="Botas chelsea marrones">
+                        <div class="c-card__body">
+                            <h3 class="c-card__title">Botas chelsea marrones</h3>
+                            <p class="c-card__meta">Marrón · Talla 41</p>
+                        </div>
+                        <span class="c-card__badge" role="img" aria-label="Favorita">★</span>
+                    </article>
+                </div>
+            </section>
+
+        </div>
     </main>
 </body>
 </html>

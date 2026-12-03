@@ -1,0 +1,81 @@
+@use '../settings' as s;
+@use '../tools' as *;
+
+.c-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: s.$space-3;
+  min-height: 2.75rem;
+  padding: s.$space-3 s.$space-6;
+  border: none;
+  border-radius: s.$radius-md;
+  font-family: s.$font-family-secondary;
+  font-size: s.$font-size-body;
+  line-height: s.$line-height-body;
+  font-weight: s.$font-weight-medium;
+  color: s.$color-on-primary;
+  background-color: s.$color-primary;
+  cursor: pointer;
+  @include transition-fast(background-color, border-color, transform);
+
+  &:hover {
+    background-color: s.$color-primary-hover;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    background-color: s.$color-primary-pressed;
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    @include focus-visible;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.c-button__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.c-button--dark {
+  color: s.$color-on-primary;
+  background-color: s.$purple-900;
+
+  &:hover {
+    background-color: s.$purple-700;
+  }
+
+  &:active {
+    background-color: s.$purple-700;
+  }
+}
+
+.c-button--ghost {
+  color: s.$color-text-primary;
+  background-color: transparent;
+  border: 1px solid s.$color-border;
+
+  &:hover {
+    color: s.$color-primary;
+    border-color: s.$color-primary;
+    background-color: transparent;
+  }
+}
+
+.c-button--block {
+  width: 100%;
+}
+
+.c-button--lg {
+  min-height: 4.25rem;
+  padding: s.$space-5 s.$space-8;
+}

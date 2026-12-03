@@ -1,0 +1,15 @@
+@use '../settings' as s;
+
+.opcion-favorito {
+  display: flex;
+  align-items: center;
+  gap: s.$space-2;
+  cursor: pointer;
+  font-family: s.$font-family-secondary;
+  font-size: s.$font-size-body;
+  color: s.$color-text-primary;
+
+  input[type="checkbox"] {
+    margin: 0;
+  }
+}

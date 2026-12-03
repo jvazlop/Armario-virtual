@@ -15,35 +15,3 @@ a {
     @include focus-visible;
   }
 }
-
-.menu a {
-  color: s.$color-text-primary;
-  font-family: s.$font-family-secondary;
-  font-size: s.$font-size-body;
-  font-weight: s.$font-weight-medium;
-  padding: s.$space-2 s.$space-3;
-  border-radius: s.$radius-sm;
-  @include transition-fast(background-color, color);
-
-  &:hover {
-    color: s.$color-primary;
-    background-color: s.$color-surface-secondary;
-    text-decoration: none;
-  }
-
-  &:focus-visible {
-    @include focus-visible;
-  }
-}
-
-.logo a {
-  color: s.$color-text-primary;
-  font-family: s.$font-family-primary;
-  font-size: s.$font-size-h2;
-  font-weight: s.$font-weight-bold;
-  text-decoration: none;
-
-  &:hover {
-    color: s.$color-primary;
-  }
-}

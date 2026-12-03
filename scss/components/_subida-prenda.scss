@@ -1,0 +1,36 @@
+@use '../settings' as s;
+@use '../tools' as *;
+
+.zona-subida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: s.$space-8;
+  border: 2px dashed s.$color-border;
+  border-radius: s.$radius-sm;
+  background-color: s.$color-surface;
+  @include transition-fast(border-color, background-color);
+
+  &:hover {
+    border-color: s.$color-primary;
+    background-color: s.$color-surface-secondary;
+  }
+
+  input[type="file"] {
+    display: none;
+  }
+}
+
+.texto-principal {
+  font-family: s.$font-family-secondary;
+  font-size: s.$font-size-body;
+  color: s.$color-text-primary;
+  margin-bottom: s.$space-1;
+}
+
+.formatos-aceptados {
+  font-family: s.$font-family-secondary;
+  font-size: s.$font-size-caption;
+  color: s.$color-text-secondary;
+}

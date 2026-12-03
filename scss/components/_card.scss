@@ -1,0 +1,65 @@
+@use '../settings' as s;
+@use '../tools' as *;
+
+.c-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: s.$color-surface;
+  border: 1px solid s.$color-border;
+  border-radius: s.$space-6;
+  @include transition-fast(border-color, box-shadow, transform);
+
+  &:hover {
+    border-color: s.$color-primary;
+    box-shadow: 0 0.75rem 1.5rem -0.5rem rgba(0, 0, 0, 0.15);
+    transform: translateY(-0.25rem);
+  }
+}
+
+.c-card__media {
+  width: 100%;
+  aspect-ratio: 133 / 113;
+  object-fit: cover;
+  background-color: s.$color-surface-secondary;
+}
+
+.c-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: s.$space-1;
+  padding: s.$space-4;
+  background-color: s.$color-surface-secondary;
+  border-top: 2px solid s.$color-border;
+}
+
+.c-card__title {
+  font-family: s.$font-family-secondary;
+  font-size: s.$font-size-body;
+  line-height: s.$line-height-body;
+  font-weight: s.$font-weight-bold;
+  color: s.$color-text-primary;
+}
+
+.c-card__meta {
+  font-family: s.$font-family-secondary;
+  font-size: s.$font-size-caption;
+  line-height: s.$line-height-caption;
+  color: s.$color-text-secondary;
+}
+
+.c-card__badge {
+  position: absolute;
+  top: s.$space-3;
+  right: s.$space-3;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: s.$color-accent;
+  color: s.$white;
+  font-size: 0.875rem;
+  line-height: 1;
+}
