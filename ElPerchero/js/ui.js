@@ -38,6 +38,18 @@ export function renderizarListadoPrendas(contenedor, prendas, mensajeVacio = 'No
   contenedor.innerHTML = prendas.map(crearTarjetaPrenda).join('');
 }
 
+export function crearPropiedadesPrenda(prenda, claseDl) {
+  return `
+    <dl class="${claseDl}">
+      <div class="propiedad"><dt>Color</dt><dd>${prenda.color}</dd></div>
+      <div class="propiedad"><dt>Talla</dt><dd>${prenda.talla}</dd></div>
+      <div class="propiedad"><dt>Marca</dt><dd>${prenda.marca}</dd></div>
+      <div class="propiedad"><dt>Temporada</dt><dd>${prenda.temporada}</dd></div>
+      <div class="propiedad"><dt>Favorita</dt><dd>${prenda.favorita ? 'Sí ★' : 'No'}</dd></div>
+    </dl>
+  `;
+}
+
 export function crearDetallePrenda(prenda) {
   const categoria = obtenerCategoriaPorId(prenda.categoriaId);
   const catNombre = categoria?.nombre ?? 'Sin categoría';
@@ -53,13 +65,7 @@ export function crearDetallePrenda(prenda) {
           <h2 class="detalle-nombre">${prenda.nombre}</h2>
           <span class="detalle-categoria">${categoria.icono} ${catNombre}</span>
         </header>
-        <dl class="detalle-propiedades">
-          <div class="propiedad"><dt>Color</dt><dd>${prenda.color}</dd></div>
-          <div class="propiedad"><dt>Talla</dt><dd>${prenda.talla}</dd></div>
-          <div class="propiedad"><dt>Marca</dt><dd>${prenda.marca}</dd></div>
-          <div class="propiedad"><dt>Temporada</dt><dd>${prenda.temporada}</dd></div>
-          <div class="propiedad"><dt>Favorita</dt><dd>${prenda.favorita ? 'Sí ★' : 'No'}</dd></div>
-        </dl>
+        ${crearPropiedadesPrenda(prenda, 'detalle-propiedades')}
         <p class="detalle-descripcion">${prenda.descripcion}</p>
         <div class="detalle-acciones">
           <a href="armario.html" class="btn btn-secundaria">
@@ -111,6 +117,13 @@ export function marcarNavActivo(href) {
   });
 }
 
+export function renderizarMenu(contenedor, items) {
+  if (!contenedor || !items?.length) return;
+  contenedor.innerHTML = items.map(item => `
+    <li><a href="${item.href}"${item.id ? ` id="${item.id}"` : ''}><svg class="icon" aria-hidden="true"><use href="#${item.icono}"></use></svg> ${item.texto}</a></li>
+  `).join('');
+}
+
 export function obtenerIdDesdeURL() {
   return new URLSearchParams(window.location.search).get('id');
 }
@@ -140,13 +153,7 @@ export function abrirModalDetalle(prenda) {
         </div>
         <div class="modal-info">
           <span class="modal-categoria">${categoria.icono} ${catNombre}</span>
-          <dl class="modal-propiedades">
-            <div class="propiedad"><dt>Color</dt><dd>${prenda.color}</dd></div>
-            <div class="propiedad"><dt>Talla</dt><dd>${prenda.talla}</dd></div>
-            <div class="propiedad"><dt>Marca</dt><dd>${prenda.marca}</dd></div>
-            <div class="propiedad"><dt>Temporada</dt><dd>${prenda.temporada}</dd></div>
-            <div class="propiedad"><dt>Favorita</dt><dd>${prenda.favorita ? 'Sí ★' : 'No'}</dd></div>
-          </dl>
+          ${crearPropiedadesPrenda(prenda, 'modal-propiedades')}
           <p class="modal-descripcion">${prenda.descripcion}</p>
           <div class="modal-acciones">
             <button class="btn btn-secundaria modal-cerrar-btn">Cerrar</button>

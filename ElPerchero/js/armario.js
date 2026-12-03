@@ -1,7 +1,11 @@
 import { obtenerTodos, obtenerPorCampo } from './almacen.js';
-import { renderizarListadoPrendas } from './ui.js';
+import { renderizarListadoPrendas, renderizarMenu, marcarNavActivo } from './ui.js';
+import { MENU_ITEMS } from './nav-items.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  const menuUl = document.querySelector('.menu ul');
+  renderizarMenu(menuUl, MENU_ITEMS);
+  marcarNavActivo('armario.html');
   const contenedor = document.getElementById('listado-armario');
   const contador = document.getElementById('contador-prendas');
   const select = document.getElementById('filtro-categoria');

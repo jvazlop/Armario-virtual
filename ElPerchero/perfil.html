@@ -14,14 +14,7 @@
         </header>
 
         <nav class="menu" aria-label="Menú principal">
-            <ul>
-                <li><a href="index.html"><svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg> Inicio</a></li>
-                <li><a href="armario.html"><svg class="icon" aria-hidden="true"><use href="#icon-wardrobe"></use></svg> Armario</a></li>
-                <li><a href="favoritos.html"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg> Favoritos</a></li>
-                <li><a href="anadir-prenda.html"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Añadir</a></li>
-                <li><a href="chatbot.html"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg> Chat bot</a></li>
-                <li><a href="perfil.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg> Perfil</a></li>
-            </ul>
+            <ul></ul>
         </nav>
     </aside>
 
@@ -71,6 +64,12 @@
 
     <script type="module">
       import { obtenerValor } from './js/almacen.js';
+      import { renderizarMenu, marcarNavActivo } from './js/ui.js';
+      import { MENU_ITEMS } from './js/nav-items.js';
+
+      const menuUl = document.querySelector('.menu ul');
+      renderizarMenu(menuUl, MENU_ITEMS);
+      marcarNavActivo('perfil.html');
 
       const usuario = obtenerValor('usuarioActual');
       if (usuario) {
