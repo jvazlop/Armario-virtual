@@ -17,8 +17,9 @@ Aplicacion de armario virtual para organizar prendas, crear combinaciones y apro
 | Alta | Anadir prenda | Formulario: imagen, nombre, categoria, color, talla, marca, temporada, favorito; validacion y guardado en localStorage | Terminada |
 | Alta | Editar/Eliminar | Editar o borrar prendas desde el detalle con confirmacion | Terminada |
 | Alta | Favoritos | Toggle en tarjetas y modal; vista filtrada en Favoritos | Terminada |
-| Media | Filtro por categoria | Selector para filtrar grid por tipo de prenda | Pendiente |
-| Media | Busqueda | Input que filtra por nombre, marca, color o descripcion | Pendiente |
+| Media | Filtro por categoria | Selector para filtrar el armario por tipo de prenda | Terminada (Hito 3) |
+| Media | Busqueda | El servidor busca prendas mientras escribes | Terminada (Hito 3) |
+| Media | Ordenacion | El servidor ordena las prendas por nombre de A a Z o al revés | Terminada (Hito 3) |
 | Media | localStorage | Guardar prendas, favoritos y estado entre sesiones | Terminada |
 | Baja | ChatBot outfits | IA que recomienda combinaciones segun ocasion/clima | Pendiente |
 | Baja | Perfil usuario | Datos personales, configuracion, ayuda, logout | Terminada (Hito 2) |

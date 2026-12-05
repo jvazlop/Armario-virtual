@@ -52,10 +52,17 @@
     <main class="zona-principal">
         <header class="cabecera-seccion">
             <h2>Mi Armario</h2>
-            <span id="contador-prendas" class="contador"></span>
+            <span id="contador-prendas" class="contador" role="status"></span>
+            <label for="buscar-prendas">Buscar:</label>
+            <input id="buscar-prendas" type="search" placeholder="Nombre, marca, color...">
             <label for="filtro-categoria">Categoría:</label>
             <select id="filtro-categoria" name="filtro-categoria">
                 <option value="todas">Todas</option>
+            </select>
+            <label for="orden-prendas">Orden:</label>
+            <select id="orden-prendas">
+                <option value="asc">Nombre: A–Z</option>
+                <option value="desc">Nombre: Z–A</option>
             </select>
         </header>
         <section id="listado-armario" class="cuadricula-prendas" aria-label="Lista de prendas en tu armario">
