@@ -1,0 +1,3 @@
+En el armario puedes consultar tus prendas y filtrarlas por categoría.
+Abre una prenda para ver sus datos y marcarla como favorita.
+Si tienes algún problema, utiliza el formulario de contacto de esta página.

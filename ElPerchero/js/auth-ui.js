@@ -1,4 +1,4 @@
-import { obtenerValor, borrarValor } from './almacen.js';
+import { obtenerValor, borrarValor } from './sesion.js';
 
 const path = window.location.pathname.split('/').pop() || 'index.html';
 

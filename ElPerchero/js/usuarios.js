@@ -1,9 +1,20 @@
 import { obtenerTodos, borrar } from './almacen.js';
 
 const contenedor = document.getElementById('lista-usuarios');
+const estado = document.createElement('p');
+estado.setAttribute('role', 'status');
+contenedor.before(estado);
 
-function renderizarUsuarios() {
-  const usuarios = obtenerTodos('usuarios');
+async function renderizarUsuarios() {
+  estado.textContent = 'Cargando usuarios...';
+  let usuarios;
+  try {
+    usuarios = await obtenerTodos('usuarios');
+  } catch {
+    estado.textContent = 'No se pudieron cargar los usuarios.';
+    return;
+  }
+  estado.textContent = '';
 
   if (!usuarios || !usuarios.length) {
     contenedor.innerHTML = `
@@ -39,7 +50,7 @@ function renderizarUsuarios() {
     </table>`;
 }
 
-function manejarAcciones(e) {
+async function manejarAcciones(e) {
   const btnEditar = e.target.closest('.btn-editar');
   const btnBorrar = e.target.closest('.btn-borrar');
 
@@ -48,11 +59,20 @@ function manejarAcciones(e) {
     window.location.href = `registro.html?id=${id}`;
   }
 
-  if (btnBorrar) {
+  if (btnBorrar && !btnBorrar.disabled) {
     const id = btnBorrar.dataset.id;
     if (confirm('¿Estás seguro de que quieres borrar este usuario?')) {
-      borrar('usuarios', id);
-      renderizarUsuarios();
+      btnBorrar.disabled = true;
+      estado.textContent = 'Borrando usuario...';
+      try {
+        await borrar('usuarios', id);
+      } catch {
+        estado.textContent = 'No se pudo borrar el usuario.';
+        btnBorrar.disabled = false;
+        return;
+      }
+      btnBorrar.closest('tr').remove();
+      await renderizarUsuarios();
     }
   }
 }

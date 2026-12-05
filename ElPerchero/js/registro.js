@@ -1,7 +1,12 @@
-import { obtenerTodos, obtenerPorId, crear, actualizar, guardarValor } from './almacen.js';
+import { obtenerPorId, crear, actualizar } from './almacen.js';
+import { guardarValor } from './sesion.js';
 import { validarRequerido, validarEmail, validarPassword, validarRepetirPassword, validarFechaNacimiento, validarCheckbox } from './validacion.js';
 
 const form = document.getElementById('form-registro');
+const boton = form.querySelector('[type="submit"]');
+const estado = document.createElement('p');
+estado.setAttribute('role', 'status');
+boton.after(estado);
 
 const campos = {
   usuario: document.getElementById('usuario'),
@@ -16,20 +21,28 @@ const campos = {
 let modoEdicion = false;
 let idEditando = null;
 
-function init() {
+async function init() {
   const urlParams = new URLSearchParams(window.location.search);
   const idDesdeURL = urlParams.get('id');
 
   if (idDesdeURL) {
     modoEdicion = true;
     idEditando = idDesdeURL;
-    const usuario = obtenerPorId('usuarios', idDesdeURL);
-    if (usuario) {
+    boton.disabled = true;
+    estado.textContent = 'Cargando usuario...';
+    try {
+      const usuario = await obtenerPorId('usuarios', idDesdeURL);
       campos.usuario.value = usuario.usuario || '';
       campos.correo.value = usuario.correo || '';
       campos.fechaNacimiento.value = usuario.fechaNacimiento || '';
       campos.terminos.checked = usuario.terminos === true;
       campos.notificaciones.checked = usuario.notificaciones === true;
+      estado.textContent = '';
+      boton.disabled = false;
+    } catch {
+      estado.textContent = 'No se pudo cargar el usuario.';
+      form.addEventListener('submit', e => e.preventDefault());
+      return;
     }
   }
 
@@ -132,8 +145,9 @@ function validarTodo() {
   return { esValido, primerCampoConError };
 }
 
-function manejarSubmit(e) {
+async function manejarSubmit(e) {
   e.preventDefault();
+  if (boton.disabled) return;
 
   const { esValido, primerCampoConError } = validarTodo();
 
@@ -150,11 +164,21 @@ function manejarSubmit(e) {
     notificaciones: campos.notificaciones.checked
   };
 
-  if (modoEdicion && idEditando) {
-    actualizar('usuarios', idEditando, dato);
-  } else {
-    crear('usuarios', dato);
+  boton.disabled = true;
+  estado.textContent = 'Guardando...';
+  try {
+    if (modoEdicion) {
+      await actualizar('usuarios', idEditando, dato);
+    } else {
+      await crear('usuarios', dato);
+    }
+  } catch {
+    estado.textContent = 'No se pudo guardar el usuario.';
+    return;
+  } finally {
+    boton.disabled = false;
   }
+  estado.textContent = 'Usuario guardado.';
 
   guardarValor('usuarioActual', {
     nombre: dato.usuario,

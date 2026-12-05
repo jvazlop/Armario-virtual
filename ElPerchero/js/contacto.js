@@ -3,6 +3,13 @@ import { validarRequerido, validarEmail, validarTelefono, validarLongitudMensaje
 
 const form = document.getElementById('form-contacto');
 const listaMensajes = document.getElementById('lista-mensajes');
+const boton = form.querySelector('[type="submit"]');
+const estado = document.createElement('p');
+estado.setAttribute('role', 'status');
+boton.after(estado);
+const estadoLista = document.createElement('p');
+estadoLista.setAttribute('role', 'status');
+listaMensajes.before(estadoLista);
 
 const campos = {
   nombre: document.getElementById('nombre-contacto'),
@@ -22,8 +29,6 @@ const errores = {
 };
 
 const contador = document.getElementById('contador-mensaje');
-
-let mensajesEnviados = [];
 
 function init() {
   cargarCookie();
@@ -46,6 +51,18 @@ function init() {
   form.addEventListener('submit', manejarSubmit);
 
   renderizarMensajes();
+  cargarAyuda();
+}
+
+async function cargarAyuda() {
+  const ayuda = document.getElementById('texto-ayuda');
+  try {
+    const respuesta = await fetch('ayuda.txt', { method: 'GET' });
+    if (!respuesta.ok) throw new Error(`Error ${respuesta.status}`);
+    ayuda.textContent = await respuesta.text();
+  } catch {
+    ayuda.textContent = 'No se pudo cargar el texto de ayuda.';
+  }
 }
 
 function cargarCookie() {
@@ -170,8 +187,9 @@ function validarTodo() {
   return { esValido, primerCampoConError };
 }
 
-function manejarSubmit(e) {
+async function manejarSubmit(e) {
   e.preventDefault();
+  if (boton.disabled) return;
 
   const { esValido, primerCampoConError } = validarTodo();
 
@@ -181,7 +199,6 @@ function manejarSubmit(e) {
   }
 
   const mensaje = {
-    id: Date.now().toString(),
     nombre: campos.nombre.value.trim(),
     correo: campos.correo.value.trim(),
     telefono: campos.telefono.value.trim(),
@@ -191,12 +208,22 @@ function manejarSubmit(e) {
     fecha: new Date().toISOString()
   };
 
-  crear('mensajes', mensaje);
+  boton.disabled = true;
+  estado.textContent = 'Enviando...';
+  try {
+    await crear('mensajes', mensaje);
+  } catch {
+    estado.textContent = 'No se pudo enviar el mensaje.';
+    return;
+  } finally {
+    boton.disabled = false;
+  }
+  estado.textContent = 'Mensaje enviado.';
   establecerCookie(mensaje.nombre, mensaje.correo);
 
   form.reset();
   actualizarContador();
-  renderizarMensajes();
+  await renderizarMensajes();
 
   window.dispatchEvent(new Event('mensajesActualizados'));
 }
@@ -247,8 +274,16 @@ function crearElementoMensaje(m) {
   return contenedor;
 }
 
-function renderizarMensajes() {
-  mensajesEnviados = obtenerTodos('mensajes');
+async function renderizarMensajes() {
+  estadoLista.textContent = 'Cargando mensajes...';
+  let mensajesEnviados;
+  try {
+    mensajesEnviados = await obtenerTodos('mensajes');
+  } catch {
+    estadoLista.textContent = 'No se pudieron cargar los mensajes.';
+    return;
+  }
+  estadoLista.textContent = '';
   listaMensajes.innerHTML = '';
 
   if (!mensajesEnviados.length) {
@@ -264,14 +299,23 @@ function renderizarMensajes() {
   });
 }
 
-function manejarBorrado(e) {
+async function manejarBorrado(e) {
   const btn = e.target.closest('.btn-eliminar-mensaje');
-  if (!btn) return;
+  if (!btn || btn.disabled) return;
 
   const id = btn.dataset.id;
   if (confirm('¿Estás seguro de que quieres borrar este mensaje?')) {
-    borrar('mensajes', id);
-    renderizarMensajes();
+    btn.disabled = true;
+    estadoLista.textContent = 'Borrando mensaje...';
+    try {
+      await borrar('mensajes', id);
+    } catch {
+      estadoLista.textContent = 'No se pudo borrar el mensaje.';
+      btn.disabled = false;
+      return;
+    }
+    btn.closest('.mensaje-enviado').remove();
+    await renderizarMensajes();
     window.dispatchEvent(new Event('mensajesActualizados'));
   }
 }

@@ -1,8 +1,9 @@
-import { obtenerPorId } from './almacen.js';
+import { obtenerPorId, obtenerTodos, actualizar } from './almacen.js';
 import { MENU_ITEMS } from './nav-items.js';
 import {
   renderizarDetallePrenda,
   renderizarError,
+  renderizarCargando,
   actualizarTitulo,
   obtenerIdDesdeURL,
   renderizarMenu,
@@ -11,7 +12,7 @@ import {
 
 const contenedor = document.getElementById('detalle-prenda');
 
-function init() {
+async function init() {
   const menuUl = document.querySelector('.menu ul');
   renderizarMenu(menuUl, MENU_ITEMS);
   marcarNavActivo('prendaespecifica.html');
@@ -23,15 +24,41 @@ function init() {
     return;
   }
 
-  const prenda = obtenerPorId('prendas', id);
-
-  if (!prenda) {
-    renderizarError(contenedor, 'Prenda no encontrada');
+  renderizarCargando(contenedor);
+  let prenda;
+  let categoria;
+  try {
+    const [resultado, categorias] = await Promise.all([
+      obtenerPorId('prendas', id),
+      obtenerTodos('categorias')
+    ]);
+    prenda = resultado;
+    categoria = categorias.find(item => String(item.id) === String(prenda.categoriaId));
+  } catch {
+    renderizarError(contenedor, 'No se pudo cargar el detalle de la prenda.');
     return;
   }
 
   actualizarTitulo(prenda.nombre);
-  renderizarDetallePrenda(contenedor, prenda);
+  renderizarDetallePrenda(contenedor, prenda, categoria);
+
+  const estado = document.createElement('p');
+  estado.setAttribute('role', 'status');
+  contenedor.after(estado);
+  contenedor.addEventListener('click', async e => {
+    const boton = e.target.closest('[data-accion="toggle-favorito"]');
+    if (!boton || boton.disabled) return;
+    boton.disabled = true;
+    estado.textContent = 'Guardando...';
+    try {
+      prenda = await actualizar('prendas', id, { favorita: !prenda.favorita });
+      renderizarDetallePrenda(contenedor, prenda, categoria);
+      estado.textContent = '';
+    } catch {
+      estado.textContent = 'No se pudo cambiar el favorito.';
+      boton.disabled = false;
+    }
+  });
 }
 
 document.addEventListener('DOMContentLoaded', init);

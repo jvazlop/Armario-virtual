@@ -1,4 +1,4 @@
-import { obtenerValor, borrarValor } from './almacen.js';
+import { obtenerValor, borrarValor } from './sesion.js';
 
 export function verificarSesion() {
   if (!obtenerValor('sesion')) {

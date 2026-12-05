@@ -1,5 +1,5 @@
 import { validarLogin } from './auth.js';
-import { guardarValor } from './almacen.js';
+import { guardarValor } from './sesion.js';
 
 const form = document.getElementById('form-login');
 if (form) {

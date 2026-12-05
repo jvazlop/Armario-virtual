@@ -1,86 +1,35 @@
-import { prendas, categorias } from './datos.js';
+const URL_API = 'http://localhost:3000';
 
-const prefijo = 'elperchero_';
-
-function clave(coleccion) {
-  return `${prefijo}${coleccion}`;
+async function pedir(ruta, method, dato) {
+  const opciones = { method };
+  if (dato !== undefined) {
+    opciones.headers = { 'Content-Type': 'application/json' };
+    opciones.body = JSON.stringify(dato);
+  }
+  const respuesta = await fetch(`${URL_API}/${ruta}`, opciones);
+  if (!respuesta.ok) {
+    throw new Error(`Error ${respuesta.status} en ${method} ${ruta}`);
+  }
+  if (respuesta.status !== 204) return respuesta.json();
 }
 
-function leer(coleccion) {
-  const datos = localStorage.getItem(clave(coleccion));
-  return datos ? JSON.parse(datos) : [];
+export async function obtenerTodos(coleccion, parametros) {
+  const consulta = new URLSearchParams(parametros).toString();
+  return await pedir(consulta ? `${coleccion}?${consulta}` : coleccion, 'GET');
 }
 
-function guardar(coleccion, lista) {
-  localStorage.setItem(clave(coleccion), JSON.stringify(lista));
+export async function obtenerPorId(coleccion, id) {
+  return await pedir(`${coleccion}/${encodeURIComponent(id)}`, 'GET');
 }
 
-const mismo = (item, id) => String(item.id) === String(id);
-
-if (!localStorage.getItem(clave('prendas'))) {
-  guardar('prendas', prendas);
-  guardar('categorias', categorias);
+export async function crear(coleccion, dato) {
+  return await pedir(coleccion, 'POST', dato);
 }
 
-function obtenerTodos(coleccion) {
-  return leer(coleccion);
+export async function actualizar(coleccion, id, dato) {
+  return await pedir(`${coleccion}/${encodeURIComponent(id)}`, 'PATCH', dato);
 }
 
-function obtenerPorId(coleccion, id) {
-  return leer(coleccion).find(item => mismo(item, id)) || null;
+export async function borrar(coleccion, id) {
+  await pedir(`${coleccion}/${encodeURIComponent(id)}`, 'DELETE');
 }
-
-function obtenerPorCampo(coleccion, campo, valor) {
-  return leer(coleccion).filter(item => String(item[campo]) === String(valor));
-}
-
-function crear(coleccion, dato) {
-  const todos = leer(coleccion);
-  const nuevo = { id: Date.now().toString(), ...dato };
-  todos.push(nuevo);
-  guardar(coleccion, todos);
-  return nuevo;
-}
-
-function actualizar(coleccion, id, dato) {
-  const todos = leer(coleccion);
-  const index = todos.findIndex(item => mismo(item, id));
-  if (index === -1) return null;
-  const actualizado = { id: todos[index].id, ...dato };
-  todos[index] = actualizado;
-  guardar(coleccion, todos);
-  return actualizado;
-}
-
-function borrar(coleccion, id) {
-  const todos = leer(coleccion);
-  const filtrados = todos.filter(item => !mismo(item, id));
-  if (filtrados.length === todos.length) return false;
-  guardar(coleccion, filtrados);
-  return true;
-}
-
-function guardarValor(claveSimple, valor) {
-  localStorage.setItem(clave(claveSimple), JSON.stringify(valor));
-}
-
-function obtenerValor(claveSimple) {
-  const valor = localStorage.getItem(clave(claveSimple));
-  return valor ? JSON.parse(valor) : null;
-}
-
-function borrarValor(claveSimple) {
-  localStorage.removeItem(clave(claveSimple));
-}
-
-export {
-  obtenerTodos,
-  obtenerPorId,
-  obtenerPorCampo,
-  crear,
-  actualizar,
-  borrar,
-  guardarValor,
-  obtenerValor,
-  borrarValor
-};

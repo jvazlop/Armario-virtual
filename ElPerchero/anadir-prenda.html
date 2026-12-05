@@ -54,7 +54,7 @@
     </svg>
     
     <main class="zona-principal">
-        <form class="formulario-prenda" action="#" method="post" enctype="multipart/form-data">
+        <form class="formulario-prenda">
             
             <label class="zona-subida">
                 <input type="file" name="imagen_prenda" accept=".jpg, .jpeg, .png, .webp" required>
@@ -67,14 +67,19 @@
                 <input type="text" id="tipo-prenda" name="tipo_prenda" placeholder="Camisa, chaqueta,etc" required>
             </fieldset>
 
+            <label for="categoria-prenda">Categoría:</label>
+            <select id="categoria-prenda" name="categoria" required></select>
+
             <label class="opcion-favorito">
                 <input type="checkbox" name="favorita">
                 <span>Marcar como prenda favorita</span>
             </label>
 
-            <button type="submit">Guardar prenda</button>
+            <button type="submit" disabled>Guardar prenda</button>
+            <p id="estado-prenda" role="status">Cargando categorías...</p>
         </form>
     </main>
 
+    <script type="module" src="js/anadir-prenda.js"></script>
 </body>
 </html>

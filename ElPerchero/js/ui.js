@@ -1,23 +1,21 @@
-import { obtenerPorId } from './almacen.js';
-
-function obtenerCategoriaPorId(id) {
-  return obtenerPorId('categorias', id);
+function escaparNombre(nombre) {
+  return String(nombre).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 }
 
-export function crearTarjetaPrenda(prenda) {
-  const categoria = obtenerCategoriaPorId(prenda.categoriaId);
+export function crearTarjetaPrenda(prenda, categoria) {
   const catNombre = categoria?.nombre ?? 'Sin categoría';
+  const nombre = escaparNombre(prenda.nombre);
 
   return `
     <article class="prenda-card" data-id="${prenda.id}">
       <a href="prendaespecifica.html?id=${prenda.id}" class="prenda-enlace">
         <div class="prenda-imagen-contenedor">
-          <img src="${prenda.imagen}" alt="${prenda.nombre}" class="prenda-imagen" loading="lazy">
+          <img src="${prenda.imagen}" alt="${nombre}" class="prenda-imagen" loading="lazy">
           ${prenda.favorita ? '<span class="prenda-favorito-badge" aria-label="Favorita">★</span>' : ''}
         </div>
         <div class="prenda-info">
-          <h3 class="prenda-nombre">${prenda.nombre}</h3>
-          <p class="prenda-categoria">${categoria.icono} ${catNombre}</p>
+          <h3 class="prenda-nombre">${nombre}</h3>
+          <p class="prenda-categoria">${categoria?.icono ?? ''} ${catNombre}</p>
           <p class="prenda-detalles">${prenda.color} • Talla ${prenda.talla}</p>
         </div>
       </a>
@@ -25,7 +23,7 @@ export function crearTarjetaPrenda(prenda) {
   `;
 }
 
-export function renderizarListadoPrendas(contenedor, prendas, mensajeVacio = 'No hay prendas para mostrar') {
+export function renderizarListadoPrendas(contenedor, prendas, categorias, mensajeVacio = 'No hay prendas para mostrar') {
   if (!contenedor) return;
   if (!prendas?.length) {
     contenedor.innerHTML = `
@@ -35,7 +33,9 @@ export function renderizarListadoPrendas(contenedor, prendas, mensajeVacio = 'No
       </div>`;
     return;
   }
-  contenedor.innerHTML = prendas.map(crearTarjetaPrenda).join('');
+  contenedor.innerHTML = prendas.map(prenda =>
+    crearTarjetaPrenda(prenda, categorias.find(c => String(c.id) === String(prenda.categoriaId)))
+  ).join('');
 }
 
 export function crearPropiedadesPrenda(prenda, claseDl) {
@@ -50,20 +50,20 @@ export function crearPropiedadesPrenda(prenda, claseDl) {
   `;
 }
 
-export function crearDetallePrenda(prenda) {
-  const categoria = obtenerCategoriaPorId(prenda.categoriaId);
+export function crearDetallePrenda(prenda, categoria) {
   const catNombre = categoria?.nombre ?? 'Sin categoría';
+  const nombre = escaparNombre(prenda.nombre);
 
   return `
     <article class="detalle-prenda">
       <div class="detalle-imagen-contenedor">
-        <img src="${prenda.imagen}" alt="${prenda.nombre}" class="detalle-imagen">
+        <img src="${prenda.imagen}" alt="${nombre}" class="detalle-imagen">
         ${prenda.favorita ? '<span class="detalle-favorito-badge" aria-label="Favorita">★</span>' : ''}
       </div>
       <div class="detalle-info">
         <header class="detalle-cabecera">
-          <h2 class="detalle-nombre">${prenda.nombre}</h2>
-          <span class="detalle-categoria">${categoria.icono} ${catNombre}</span>
+          <h2 class="detalle-nombre">${nombre}</h2>
+          <span class="detalle-categoria">${categoria?.icono ?? ''} ${catNombre}</span>
         </header>
         ${crearPropiedadesPrenda(prenda, 'detalle-propiedades')}
         <p class="detalle-descripcion">${prenda.descripcion}</p>
@@ -82,9 +82,9 @@ export function crearDetallePrenda(prenda) {
   `;
 }
 
-export function renderizarDetallePrenda(contenedor, prenda) {
+export function renderizarDetallePrenda(contenedor, prenda, categoria) {
   if (!contenedor || !prenda) return;
-  contenedor.innerHTML = crearDetallePrenda(prenda);
+  contenedor.innerHTML = crearDetallePrenda(prenda, categoria);
 }
 
 export function renderizarCargando(contenedor) {
@@ -128,8 +128,7 @@ export function obtenerIdDesdeURL() {
   return new URLSearchParams(window.location.search).get('id');
 }
 
-export function abrirModalDetalle(prenda) {
-  const categoria = obtenerCategoriaPorId(prenda.categoriaId);
+export function abrirModalDetalle(prenda, categoria) {
   const catNombre = categoria?.nombre ?? 'Sin categoría';
 
   const overlay = document.createElement('div');
@@ -152,7 +151,7 @@ export function abrirModalDetalle(prenda) {
           ${prenda.favorita ? '<span class="modal-favorito-badge" aria-label="Favorita">★</span>' : ''}
         </div>
         <div class="modal-info">
-          <span class="modal-categoria">${categoria.icono} ${catNombre}</span>
+          <span class="modal-categoria">${categoria?.icono ?? ''} ${catNombre}</span>
           ${crearPropiedadesPrenda(prenda, 'modal-propiedades')}
           <p class="modal-descripcion">${prenda.descripcion}</p>
           <div class="modal-acciones">
