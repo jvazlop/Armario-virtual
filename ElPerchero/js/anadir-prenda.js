@@ -1,9 +1,18 @@
 import { crear, obtenerTodos } from './almacen.js';
+import { obtenerValor } from './sesion.js';
 
 const form = document.querySelector('.formulario-prenda');
 const categoria = form.elements.categoria;
 const boton = form.querySelector('[type="submit"]');
 const estado = document.getElementById('estado-prenda');
+let guardando = false;
+let mensaje = 'Cargando categorías...';
+
+function actualizarFormulario() {
+  const conectado = Boolean(obtenerValor('sesion')?.usuario);
+  boton.disabled = !conectado || guardando || !categoria.options.length;
+  estado.textContent = conectado ? mensaje : 'Inicia sesión para guardar prendas.';
+}
 
 async function cargarCategorias() {
   try {
@@ -11,16 +20,16 @@ async function cargarCategorias() {
     for (const item of categorias) {
       categoria.add(new Option(item.nombre, item.id));
     }
-    boton.disabled = !categorias.length;
-    estado.textContent = categorias.length ? '' : 'No hay categorías disponibles.';
+    mensaje = categorias.length ? '' : 'No hay categorías disponibles.';
   } catch {
-    estado.textContent = 'No se pudieron cargar las categorías.';
+    mensaje = 'No se pudieron cargar las categorías.';
   }
+  actualizarFormulario();
 }
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  if (boton.disabled) return;
+  if (boton.disabled || !obtenerValor('sesion')?.usuario) return;
   const nombre = form.elements.tipo_prenda.value.trim();
   if (!nombre) {
     estado.textContent = 'Escribe el nombre de la prenda.';
@@ -42,8 +51,9 @@ form.addEventListener('submit', async e => {
     descripcion: '',
     favorita: form.elements.favorita.checked
   };
-  boton.disabled = true;
-  estado.textContent = 'Guardando prenda...';
+  guardando = true;
+  mensaje = 'Guardando prenda...';
+  actualizarFormulario();
   try {
     prenda.imagen = await new Promise((resolve, reject) => {
       const lector = new FileReader();
@@ -51,14 +61,18 @@ form.addEventListener('submit', async e => {
       lector.onerror = reject;
       lector.readAsDataURL(archivo);
     });
+    if (!obtenerValor('sesion')?.usuario) return;
     await crear('prendas', prenda);
     form.reset();
-    estado.textContent = 'Prenda guardada.';
+    mensaje = 'Prenda guardada.';
   } catch {
-    estado.textContent = 'No se pudo guardar la prenda.';
+    mensaje = 'No se pudo guardar la prenda.';
   } finally {
-    boton.disabled = false;
+    guardando = false;
+    actualizarFormulario();
   }
 });
 
+window.addEventListener('sesionActualizada', actualizarFormulario);
+actualizarFormulario();
 cargarCategorias();

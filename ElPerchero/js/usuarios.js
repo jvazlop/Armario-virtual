@@ -1,4 +1,5 @@
 import { obtenerTodos, borrar } from './almacen.js';
+import { obtenerValor, borrarValor } from './sesion.js';
 
 const contenedor = document.getElementById('lista-usuarios');
 const estado = document.createElement('p');
@@ -72,6 +73,8 @@ async function manejarAcciones(e) {
         return;
       }
       btnBorrar.closest('tr').remove();
+      const sesion = obtenerValor('sesion');
+      if (sesion && String(sesion.id) === id) borrarValor('sesion');
       await renderizarUsuarios();
     }
   }

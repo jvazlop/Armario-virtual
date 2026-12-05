@@ -1,5 +1,5 @@
 import { obtenerPorId, crear, actualizar } from './almacen.js';
-import { guardarValor } from './sesion.js';
+import { obtenerValor, guardarValor } from './sesion.js';
 import { validarRequerido, validarEmail, validarPassword, validarRepetirPassword, validarFechaNacimiento, validarCheckbox } from './validacion.js';
 
 const form = document.getElementById('form-registro');
@@ -24,10 +24,16 @@ let idEditando = null;
 async function init() {
   const urlParams = new URLSearchParams(window.location.search);
   const idDesdeURL = urlParams.get('id');
+  form.addEventListener('submit', manejarSubmit);
 
   if (idDesdeURL) {
     modoEdicion = true;
     idEditando = idDesdeURL;
+    for (const campo of [campos.contrasena, campos.repetirContrasena]) {
+      campo.required = false;
+      campo.closest('.campo-grupo').style.display = 'none';
+    }
+    boton.textContent = 'Guardar cambios';
     boton.disabled = true;
     estado.textContent = 'Cargando usuario...';
     try {
@@ -41,7 +47,6 @@ async function init() {
       boton.disabled = false;
     } catch {
       estado.textContent = 'No se pudo cargar el usuario.';
-      form.addEventListener('submit', e => e.preventDefault());
       return;
     }
   }
@@ -61,7 +66,6 @@ async function init() {
     }
   });
 
-  form.addEventListener('submit', manejarSubmit);
 }
 
 function validarCampo(campo) {
@@ -77,12 +81,12 @@ function validarCampo(campo) {
     error = validarEmail(valor);
     break;
   case 'contrasena':
-    if (!modoEdicion || valor) {
+    if (!modoEdicion) {
       error = validarPassword(valor);
     }
     break;
   case 'repetir-contrasena':
-    if (!modoEdicion || valor) {
+    if (!modoEdicion) {
       error = validarRepetirPassword(valor, campos.contrasena.value);
     }
     break;
@@ -123,11 +127,11 @@ function validarTodo() {
     { id: 'usuario', fn: () => validarCampo(campos.usuario) },
     { id: 'correo', fn: () => validarCampo(campos.correo) },
     { id: 'contrasena', fn: () => {
-      if (!modoEdicion || campos.contrasena.value) return validarCampo(campos.contrasena);
+      if (!modoEdicion) return validarCampo(campos.contrasena);
       return true;
     } },
     { id: 'repetir-contrasena', fn: () => {
-      if (!modoEdicion || campos.repetirContrasena.value) return validarCampo(campos.repetirContrasena);
+      if (!modoEdicion) return validarCampo(campos.repetirContrasena);
       return true;
     } },
     { id: 'fecha-nacimiento', fn: () => validarCampo(campos.fechaNacimiento) },
@@ -180,10 +184,14 @@ async function manejarSubmit(e) {
   }
   estado.textContent = 'Usuario guardado.';
 
-  guardarValor('usuarioActual', {
-    nombre: dato.usuario,
-    correo: dato.correo
-  });
+  if (modoEdicion) {
+    const sesion = obtenerValor('sesion');
+    if (sesion && String(sesion.id) === idEditando) {
+      guardarValor('sesion', { id: sesion.id, usuario: dato.usuario, correo: dato.correo });
+    }
+    window.location.href = 'usuarios.html';
+    return;
+  }
 
   form.reset();
   campos.terminos.checked = false;

@@ -6,17 +6,6 @@
     <title>ElPerchero - Iniciar sesión</title>
     <link rel="stylesheet" href="css/main.css">
     <script type="module" src="js/main.js"></script>
-    <script type="module" src="js/auth.js"></script>
-    <script>
-      // Pestaña Registrarse
-      document.querySelectorAll('.pestana').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (btn.dataset.pestana === 'registro') {
-            window.location.href = 'registro.html';
-          }
-        });
-      });
-    </script>
 </head>
 <body>
 
@@ -56,38 +45,25 @@
 
             <form id="form-login" novalidate>
                 <div class="campo-grupo">
+                    <label for="usuario-login">Nombre de usuario</label>
+                    <input type="text" id="usuario-login" name="usuario" required aria-describedby="error-usuario-login">
+                    <span class="error-texto" id="error-usuario-login" aria-live="polite"></span>
+                </div>
+                <div class="campo-grupo">
                     <label for="correo-login">Correo Electrónico</label>
-                    <input type="email" id="correo-login" name="correo" required placeholder="ejemplo@gmail.com">
+                    <input type="email" id="correo-login" name="correo" required aria-describedby="error-correo-login" placeholder="ejemplo@gmail.com">
                     <span class="error-texto" id="error-correo-login" aria-live="polite"></span>
                 </div>
 
-                <div class="campo-grupo">
-                    <label for="contrasena-login">Contraseña</label>
-                    <input type="password" id="contrasena-login" name="contrasena" required>
-                    <span class="error-texto" id="error-contrasena-login" aria-live="polite"></span>
-                </div>
-
-                <div class="campo-grupo campo-checkbox">
-                    <input type="checkbox" id="recordar" name="recordar">
-                    <label for="recordar">Recuérdame</label>
-                </div>
-
-                <button type="submit" class="btn btn-primaria btn-grande w-full">Continuar</button>
-
-                <div class="dividor-conectar">
-                    <span>O continuar con</span>
-                </div>
-
-                <!-- Botones no funcionales (placeholders) por ahora -->
-                <button type="button" class="btn btn-secundaria btn-grande w-full mb-4"><svg class="icon" aria-hidden="true"><use href="#icon-google"></use></svg> Continuar con Google</button>
-                <button type="button" class="btn btn-secundaria btn-grande w-full"><svg class="icon" aria-hidden="true"><use href="#icon-apple"></use></svg> Continuar con Apple</button>
+                <button type="submit" class="btn btn-primaria btn-grande w-full">Iniciar sesión</button>
             </form>
+            <p id="estado-login" role="status"></p>
+            <a id="ir-al-armario" href="armario.html" hidden>Ir al armario</a>
 
             <p class="texto-auth">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
         </div>
     </main>
 
-    <script type="module" src="./js/auth-ui.js"></script>
     <script type="module" src="./js/login-form.js"></script>
 
 </body>

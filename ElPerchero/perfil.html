@@ -48,22 +48,21 @@
 
     <main class="zona-principal">
         <header class="datos-usuario">
-            <p class="dato-perfil"><strong>Nombre:</strong> <span id="nombre-perfil">Ana Rosa Melano</span></p>
-            <p class="dato-perfil"><strong>Correo:</strong> <span id="correo-perfil">melanoanarosa@gmail.com</span></p>
+            <p class="dato-perfil"><strong>Nombre:</strong> <span id="nombre-perfil">Sin sesión</span></p>
+            <p class="dato-perfil"><strong>Correo:</strong> <span id="correo-perfil">—</span></p>
         </header>
         <nav class="opciones-perfil" aria-label="Opciones de cuenta">
             <ul>
                 <li><a href="favoritos.html">Favoritos</a></li>
                 <li><a href="ayuda-soporte.html">Ayuda y soporte</a></li>
                 <li><a href="configuracion.html">Configuración</a></li>
-                <li><a href="login.html">Cerrar sesión</a></li>
             </ul>
         </nav>
 
     </main>
 
+    <script type="module" src="js/main.js"></script>
     <script type="module">
-      import { obtenerValor } from './js/sesion.js';
       import { renderizarMenu, marcarNavActivo } from './js/ui.js';
       import { MENU_ITEMS } from './js/nav-items.js';
 
@@ -71,13 +70,6 @@
       renderizarMenu(menuUl, MENU_ITEMS);
       marcarNavActivo('perfil.html');
 
-      const usuario = obtenerValor('usuarioActual');
-      if (usuario) {
-        const nombreEl = document.getElementById('nombre-perfil');
-        const correoEl = document.getElementById('correo-perfil');
-        if (nombreEl) nombreEl.textContent = usuario.nombre;
-        if (correoEl) correoEl.textContent = usuario.correo;
-      }
     </script>
 
 </body>
