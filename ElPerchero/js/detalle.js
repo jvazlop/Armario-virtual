@@ -1,14 +1,21 @@
 import { obtenerPorId } from './almacen.js';
+import { MENU_ITEMS } from './nav-items.js';
 import {
   renderizarDetallePrenda,
   renderizarError,
   actualizarTitulo,
-  obtenerIdDesdeURL
+  obtenerIdDesdeURL,
+  renderizarMenu,
+  marcarNavActivo
 } from './ui.js';
 
 const contenedor = document.getElementById('detalle-prenda');
 
 function init() {
+  const menuUl = document.querySelector('.menu ul');
+  renderizarMenu(menuUl, MENU_ITEMS);
+  marcarNavActivo('prendaespecifica.html');
+
   const id = obtenerIdDesdeURL();
 
   if (!id) {

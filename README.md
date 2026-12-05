@@ -1,5 +1,11 @@
 # Armario-virtual
 
+## Puesta en marcha
+
+1. Entra en la carpeta `ElPerchero` y ejecuta `npm install`.
+2. Desde esa carpeta, ejecuta `npm run api` y deja la terminal abierta. La API escucha en `http://localhost:3000`.
+3. En otra terminal, desde `ElPerchero`, ejecuta `npx --yes http-server . -p 8080` y abre `http://localhost:8080`. También puedes abrir `ElPerchero/index.html` con Live Server.
+
 ## Descripcion
 Aplicacion de armario virtual para organizar prendas, crear combinaciones y aprovechar mejor la ropa que ya tienes. Básicamente es tu armario en el ordenador/móvil para no liarte con qué ponerte cada día.
 
