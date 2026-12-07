@@ -620,6 +620,12 @@ button:disabled {
   outline-offset: 2px;
 }
 
+.menu a.menu__enlace--actual {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .logo a {
   color: light-dark(#211a35, #f8f7fc);
   font-family: "Jacques Francois", serif;
@@ -660,7 +666,10 @@ button:disabled {
   background-color: light-dark(#f0edf7, #292733);
 }
 .zona-subida input[type=file] {
-  display: none;
+  display: block;
+}
+.zona-subida:focus-within {
+  border-color: light-dark(#5b35b5, #b69aff);
 }
 
 .texto-principal {

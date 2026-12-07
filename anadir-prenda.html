@@ -10,7 +10,7 @@
 
     <aside class="barra-lateral">
         <header class="logo">
-            <h1>ElPerchero</h1>
+            <a href="index.html">ElPerchero</a>
         </header>
 
         <nav class="menu" aria-label="Menú principal">
@@ -25,7 +25,8 @@
     </aside>
     
     <main class="zona-principal">
-        <form class="formulario-prenda" action="#" method="post" enctype="multipart/form-data">
+        <h1>Añadir prenda</h1>
+        <form class="formulario-prenda" action="anadir-prenda.html" method="get">
             
             <label class="zona-subida">
                 <input type="file" name="imagen_prenda" accept=".jpg, .jpeg, .png, .webp" required>
@@ -33,16 +34,18 @@
                 <small class="formatos-aceptados">Formatos: JPG,PNG, WEBP</small>
             </label>
 
-            <fieldset class="campo-tipo">
+            <div class="campo-tipo">
                 <label for="tipo-prenda">Tipo de prenda:</label>
                 <input type="text" id="tipo-prenda" name="tipo_prenda" placeholder="Camisa, chaqueta,etc" required>
-            </fieldset>
+            </div>
 
             <label class="opcion-favorito">
                 <input type="checkbox" name="favorita">
                 <span>Marcar como prenda favorita</span>
             </label>
 
+            <p>Formulario de demostración: los datos no se guardan.</p>
+            <button type="submit">Comprobar datos</button>
         </form>
     </main>
 

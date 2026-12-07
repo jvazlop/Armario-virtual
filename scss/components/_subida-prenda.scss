@@ -18,7 +18,11 @@
   }
 
   input[type="file"] {
-    display: none;
+    display: block;
+  }
+
+  &:focus-within {
+    border-color: s.$color-primary;
   }
 }
 

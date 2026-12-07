@@ -20,3 +20,9 @@
     @include focus-visible;
   }
 }
+
+.menu a.menu__enlace--actual {
+  font-weight: s.$font-weight-bold;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
