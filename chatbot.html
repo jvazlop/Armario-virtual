@@ -30,20 +30,23 @@
             <h1>ChatBot</h1>
         </header>
 
-        <section class="caja-chat" aria-label="Conversación con el asistente">
-            <section class="historial-mensajes">
-                <article class="mensaje usuario">
-                    <p>¿Que me pongo hoy?</p>
-                </article>
+        <section class="caja-chat">
+            <h2>Conversación de ejemplo</h2>
+            <ol class="historial-mensajes">
+                <li class="mensaje usuario">
+                    <p><strong>Usuario:</strong> ¿Qué me pongo hoy?</p>
+                </li>
 
-                <article class="mensaje bot">
-                    <p>Buenos dias hoy deberias ponerte este conjunto</p>
-                </article>
-            </section>
+                <li class="mensaje bot">
+                    <p><strong>Asistente (ejemplo):</strong> Buenos días, hoy podrías ponerte este conjunto.</p>
+                </li>
+            </ol>
 
-            <form class="barra-envio" action="#" method="get">
-                <input type="text" name="mensaje" placeholder="Mensaje" aria-label="Escribe un mensaje" required>
-                <button type="submit" aria-label="Enviar mensaje">➤</button>
+            <form class="barra-envio" action="chatbot.html" method="get">
+                <label for="mensaje">Escribe un mensaje:</label>
+                <input type="text" id="mensaje" name="mensaje" placeholder="Mensaje" required>
+                <button type="submit">Enviar mensaje</button>
+                <p>Demostración: el mensaje no se envía al asistente ni obtiene respuesta.</p>
             </form>
         </section>
     </main>

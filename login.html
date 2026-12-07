@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElPerchero - Iniciar sesión</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <main class="pantalla-acceso">
+        <section class="acceso">
+            <h1>Iniciar sesión</h1>
+            <nav>
+                <ul>
+                    <li><a href="login.html">Iniciar sesión</a></li>
+                    <li><a href="registro.html">Registrarse</a></li>
+                </ul>
+            </nav>
+            <form action="login.html" method="get">
+                <p>
+                    <label for="login-correo">Correo electrónico:</label>
+                    <input type="email" id="login-correo" autocomplete="email" placeholder="ejemplo@gmail.com" required>
+                </p>
+                <p>
+                    <label for="login-contrasena">Contraseña:</label>
+                    <input type="password" id="login-contrasena" autocomplete="current-password" required>
+                </p>
+                <p>
+                    <label>
+                        <input type="checkbox">
+                        Recuérdame
+                    </label>
+                </p>
+                <p>Demostración: no se envían credenciales ni se inicia sesión. No introduzcas datos reales.</p>
+                <button type="submit">Comprobar datos</button>
+            </form>
+            <section class="acceso-social">
+                <h2>Otras opciones de acceso</h2>
+                <button type="button" disabled>Continuar con Google (no disponible)</button>
+                <button type="button" disabled>Continuar con Apple (no disponible)</button>
+            </section>
+        </section>
+        <figure class="imagen-acceso">
+            <figcaption>Fotografía de prendas pendiente de incorporar.</figcaption>
+        </figure>
+    </main>
+</body>
+</html>
