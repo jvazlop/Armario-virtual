@@ -1,32 +1,31 @@
-@use '../settings' as s;
 @use '../tools' as *;
 
 input,
 textarea,
 select {
   width: 100%;
-  padding: s.$space-3 s.$space-4;
-  font-family: s.$font-family-secondary;
-  font-size: s.$font-size-body;
-  line-height: s.$line-height-body;
-  color: s.$color-text-primary;
-  background-color: s.$color-surface;
-  border: 1px solid s.$color-border;
-  border-radius: s.$radius-sm;
-  @include transition-fast(border-color, box-shadow);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-family-secondary);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  @include transition-fast(border-color);
 
   &:hover {
-    border-color: s.$color-primary;
+    border-color: var(--color-primary);
   }
 
   &:focus {
-    outline: none;
-    border-color: s.$color-primary;
-    box-shadow: 0 0 0 3px color-mix(in srgb, s.$color-primary 20%, transparent);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-color: var(--color-primary);
   }
 
   &::placeholder {
-    color: s.$color-text-secondary;
+    color: var(--color-text-secondary);
   }
 
   &:disabled {
@@ -36,44 +35,44 @@ select {
 }
 
 input[type="file"] {
-  padding: s.$space-2;
+  padding: var(--space-2);
 }
 
 input[type="checkbox"],
 input[type="radio"] {
   height: 1.25rem;
   width: 1.25rem;
-  accent-color: s.$color-primary;
+  accent-color: var(--color-primary);
   cursor: pointer;
 }
 
 fieldset {
-  border: 1px solid s.$color-border;
-  border-radius: s.$radius-sm;
-  padding: s.$space-4;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
   margin: 0;
 
   legend {
-    font-family: s.$font-family-secondary;
-    font-size: s.$font-size-label;
-    font-weight: s.$font-weight-bold;
-    color: s.$color-text-primary;
-    padding: 0 s.$space-2;
+    font-family: var(--font-family-secondary);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    padding: 0 var(--space-2);
   }
 }
 
 label {
   display: block;
-  margin-bottom: s.$space-2;
+  margin-bottom: var(--space-2);
 }
 
 button {
-  font-family: s.$font-family-secondary;
-  font-size: s.$font-size-body;
-  font-weight: s.$font-weight-medium;
-  padding: s.$space-3 s.$space-6;
+  font-family: var(--font-family-secondary);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  padding: var(--space-3) var(--space-6);
   border: none;
-  border-radius: s.$radius-sm;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   @include transition-fast(background-color, transform);
 

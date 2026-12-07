@@ -1,10 +1,4 @@
-.c-catalog {
-  display: grid;
-  min-block-size: 100vh;
-}
-
 .c-catalog__main {
-  min-inline-size: 0;
   padding: var(--space-6);
 }
 
@@ -74,10 +68,4 @@
 .c-sidebar__link:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
-}
-
-@media (min-width: 48rem) {
-  .c-catalog {
-    grid-template-columns: max-content minmax(0, 1fr);
-  }
 }

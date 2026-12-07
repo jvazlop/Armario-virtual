@@ -26,25 +26,25 @@ $blue-400:   #60a5fa;
 
 $pink-500: #ff4fa3;
 
-$color-background:         light-dark($neutral-50, $neutral-950);
-$color-surface:            light-dark($white, $neutral-900);
-$color-surface-secondary:  light-dark($neutral-150, $neutral-800);
+$color-background:         light-dark(var(--neutral-50), var(--neutral-950));
+$color-surface:            light-dark(var(--white), var(--neutral-900));
+$color-surface-secondary:  light-dark(var(--neutral-150), var(--neutral-800));
 
-$color-primary:        light-dark($purple-700, $purple-300);
-$color-primary-hover:  light-dark($purple-900, $purple-700);
-$color-primary-pressed: light-dark($purple-900, $purple-700);
-$color-accent:         $pink-500;
-$color-on-primary:     light-dark($neutral-50, $neutral-950);
+$color-primary:        light-dark(var(--purple-700), var(--purple-300));
+$color-primary-hover:  light-dark(var(--purple-900), var(--purple-300));
+$color-primary-pressed: light-dark(var(--purple-900), var(--purple-300));
+$color-accent:         var(--pink-500);
+$color-on-primary:     light-dark(var(--neutral-50), var(--neutral-950));
 
-$color-text-primary:   light-dark($purple-900, $neutral-50);
-$color-text-secondary: light-dark($neutral-600, $neutral-200);
+$color-text-primary:   light-dark(var(--purple-900), var(--neutral-50));
+$color-text-secondary: light-dark(var(--neutral-600), var(--neutral-200));
 
-$color-border: light-dark($neutral-300, $neutral-700);
+$color-border: light-dark(var(--neutral-300), var(--neutral-700));
 
-$color-success: light-dark($green-700, $green-400);
-$color-error:   light-dark($red-600, $red-400);
-$color-warning: light-dark($amber-700, $amber-400);
-$color-info:    light-dark($blue-700, $blue-400);
+$color-success: light-dark(var(--green-700), var(--green-400));
+$color-error:   light-dark(var(--red-600), var(--red-400));
+$color-warning: light-dark(var(--amber-700), var(--amber-400));
+$color-info:    light-dark(var(--blue-700), var(--blue-400));
 
 :root {
   --neutral-50:  #{$neutral-50};

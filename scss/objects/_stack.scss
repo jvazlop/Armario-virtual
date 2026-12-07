@@ -1,26 +1,25 @@
-@use '../settings' as s;
-
 .o-stack {
   display: flex;
   flex-direction: column;
+  gap: var(--space-4);
 }
 
-.o-stack--xs > * + * {
-  margin-top: s.$space-1;
+.o-stack--xs {
+  gap: var(--space-1);
 }
 
-.o-stack--sm > * + * {
-  margin-top: s.$space-2;
+.o-stack--sm {
+  gap: var(--space-2);
 }
 
-.o-stack--md > * + * {
-  margin-top: s.$space-4;
+.o-stack--md {
+  gap: var(--space-4);
 }
 
-.o-stack--lg > * + * {
-  margin-top: s.$space-6;
+.o-stack--lg {
+  gap: var(--space-6);
 }
 
-.o-stack--xl > * + * {
-  margin-top: s.$space-8;
+.o-stack--xl {
+  gap: var(--space-8);
 }

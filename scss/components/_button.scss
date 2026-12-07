@@ -21,6 +21,7 @@
 
   &:hover {
     background-color: s.$color-primary-hover;
+    text-decoration: underline;
     transform: translateY(-1px);
   }
 
@@ -47,7 +48,7 @@
 }
 
 .c-button--dark {
-  color: s.$color-on-primary;
+  color: var(--neutral-50);
   background-color: s.$purple-900;
 
   &:hover {

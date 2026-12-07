@@ -1,19 +1,7 @@
 @use '../settings' as *;
 
-@mixin desktop {
-  @media (max-width: $bp-desktop) {
-    @content;
-  }
-}
-
-@mixin tablet {
-  @media (max-width: $bp-tablet) {
-    @content;
-  }
-}
-
-@mixin mobile {
-  @media (max-width: $bp-mobile) {
+@mixin from($breakpoint) {
+  @media (min-width: $breakpoint) {
     @content;
   }
 }
@@ -54,10 +42,8 @@
 }
 
 @mixin focus-visible {
-  &:focus-visible {
-    outline: 2px solid $color-primary;
-    outline-offset: 2px;
-  }
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 @mixin container($max-width: 1200px) {

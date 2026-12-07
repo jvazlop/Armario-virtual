@@ -1,6 +1,6 @@
-$bp-desktop:  1024px;
-$bp-tablet:   768px;
-$bp-mobile:   480px;
+$bp-desktop:  64rem;
+$bp-tablet:   48rem;
+$bp-mobile:   30rem;
 
 :root {
   --bp-desktop:  #{$bp-desktop};

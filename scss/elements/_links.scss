@@ -1,13 +1,12 @@
-@use '../settings' as s;
 @use '../tools' as *;
 
 a {
-  color: s.$color-primary;
+  color: var(--color-primary);
   text-decoration: none;
   @include transition-fast(color);
 
   &:hover {
-    color: s.$color-primary-hover;
+    color: var(--color-primary-hover);
     text-decoration: underline;
   }
 
