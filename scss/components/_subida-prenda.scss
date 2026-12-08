@@ -1,6 +1,7 @@
 @use '../settings' as s;
 @use '../tools' as *;
 
+@layer components {
 .zona-subida {
   display: flex;
   flex-direction: column;
@@ -37,4 +38,5 @@
   font-family: s.$font-family-secondary;
   font-size: s.$font-size-caption;
   color: s.$color-text-secondary;
+}
 }

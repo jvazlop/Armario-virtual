@@ -1,3 +1,4 @@
+@layer settings {
 @font-face {
   font-family: "Jacques Francois";
   src: url("https://fonts.gstatic.com/s/jacquesfrancois/v26/ZXu9e04ZvKeOOHIe1TMahbcIU2cgqcTgoA.woff2") format("woff2");
@@ -12,6 +13,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
+}
+
 }
 
 $font-family-primary:   "Jacques Francois", serif;
@@ -49,6 +52,7 @@ $font-weight-normal: 400;
 $font-weight-medium: 500;
 $font-weight-bold:   700;
 
+@layer settings {
 :root {
   --font-family-primary:   #{$font-family-primary};
   --font-family-secondary: #{$font-family-secondary};
@@ -77,4 +81,5 @@ $font-weight-bold:   700;
   --font-weight-normal: #{$font-weight-normal};
   --font-weight-medium: #{$font-weight-medium};
   --font-weight-bold:   #{$font-weight-bold};
+}
 }

@@ -1,6 +1,7 @@
 @use '../settings' as s;
 @use '../tools' as *;
 
+@layer objects {
 .o-container {
   width: 100%;
   max-inline-size: 75rem;
@@ -18,4 +19,5 @@
 
 .o-container--wide {
   max-inline-size: 87.5rem;
+}
 }

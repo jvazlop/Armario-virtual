@@ -1,6 +1,7 @@
 @use '../settings' as s;
 @use '../tools' as *;
 
+@layer components {
 .menu a {
   color: s.$color-text-primary;
   font-family: s.$font-family-secondary;
@@ -25,4 +26,5 @@
   font-weight: s.$font-weight-bold;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
 }

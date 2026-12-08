@@ -1,6 +1,7 @@
 @use '../settings' as s;
 @use '../tools' as *;
 
+@layer components {
 .c-button {
   display: inline-flex;
   align-items: center;
@@ -79,4 +80,5 @@
 .c-button--lg {
   min-height: 4.25rem;
   padding: s.$space-5 s.$space-8;
+}
 }

@@ -1,6 +1,7 @@
 @use '../settings' as s;
 @use '../tools' as *;
 
+@layer objects {
 .o-grid {
   display: grid;
   gap: var(--space-4);
@@ -49,4 +50,5 @@
   .o-grid--cols-4-desktop {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
 }

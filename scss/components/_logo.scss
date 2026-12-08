@@ -1,5 +1,6 @@
 @use '../settings' as s;
 
+@layer components {
 .logo a {
   color: s.$color-text-primary;
   font-family: s.$font-family-primary;
@@ -10,4 +11,5 @@
   &:hover {
     color: s.$color-primary;
   }
+}
 }

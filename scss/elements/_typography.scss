@@ -1,3 +1,4 @@
+@layer elements {
 h1 {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-h1);
@@ -51,4 +52,5 @@ small,
   line-height: var(--line-height-display);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
+}
 }

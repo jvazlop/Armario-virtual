@@ -1,3 +1,4 @@
+@layer elements {
 body {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-body);
@@ -10,4 +11,5 @@ body {
 
 :root {
   color-scheme: light dark;
+}
 }

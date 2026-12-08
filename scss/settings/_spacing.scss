@@ -10,6 +10,7 @@ $space-12: 3rem;
 $space-15: 3.5rem;
 $space-16: 4rem;
 
+@layer settings {
 :root {
   --space-1:  #{$space-1};
   --space-2:  #{$space-2};
@@ -22,4 +23,5 @@ $space-16: 4rem;
   --space-12: #{$space-12};
   --space-15: #{$space-15};
   --space-16: #{$space-16};
+}
 }

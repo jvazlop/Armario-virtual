@@ -1,6 +1,7 @@
 @use '../settings' as s;
 @use '../tools' as *;
 
+@layer components {
 .c-card {
   position: relative;
   display: flex;
@@ -61,4 +62,5 @@
   color: s.$white;
   font-size: 0.875rem;
   line-height: 1;
+}
 }

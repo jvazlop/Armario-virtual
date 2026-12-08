@@ -1,6 +1,7 @@
 @use '../settings' as s;
 @use '../tools' as *;
 
+@layer objects {
 .o-layout {
   display: grid;
   min-block-size: 100vh;
@@ -14,4 +15,5 @@
   .o-layout {
     grid-template-columns: max-content minmax(0, 1fr);
   }
+}
 }

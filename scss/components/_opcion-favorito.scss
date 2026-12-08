@@ -1,5 +1,6 @@
 @use '../settings' as s;
 
+@layer components {
 .opcion-favorito {
   display: flex;
   align-items: center;
@@ -12,4 +13,5 @@
   input[type="checkbox"] {
     margin: 0;
   }
+}
 }

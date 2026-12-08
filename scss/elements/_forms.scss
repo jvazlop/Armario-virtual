@@ -1,5 +1,6 @@
 @use '../tools' as *;
 
+@layer elements {
 input,
 textarea,
 select {
@@ -93,4 +94,5 @@ button {
     cursor: not-allowed;
     transform: none;
   }
+}
 }

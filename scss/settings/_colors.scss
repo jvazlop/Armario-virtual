@@ -1,3 +1,5 @@
+@layer settings, generic, elements, objects, components, utilities;
+
 $neutral-50:  #f8f7fc;
 $neutral-100: #f5f3fa;
 $neutral-150: #f0edf7;
@@ -46,6 +48,7 @@ $color-error:   light-dark(var(--red-600), var(--red-400));
 $color-warning: light-dark(var(--amber-700), var(--amber-400));
 $color-info:    light-dark(var(--blue-700), var(--blue-400));
 
+@layer settings {
 :root {
   --neutral-50:  #{$neutral-50};
   --neutral-100: #{$neutral-100};
@@ -94,4 +97,5 @@ $color-info:    light-dark(var(--blue-700), var(--blue-400));
   --color-error:   #{$color-error};
   --color-warning: #{$color-warning};
   --color-info:    #{$color-info};
+}
 }

@@ -2,8 +2,10 @@ $bp-desktop:  64rem;
 $bp-tablet:   48rem;
 $bp-mobile:   30rem;
 
+@layer settings {
 :root {
   --bp-desktop:  #{$bp-desktop};
   --bp-tablet:   #{$bp-tablet};
   --bp-mobile:   #{$bp-mobile};
+}
 }
