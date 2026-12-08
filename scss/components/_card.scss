@@ -16,6 +16,10 @@
     border-color: s.$color-primary;
     transform: translateY(-0.25rem);
   }
+
+  &:focus-within {
+    @include focus-visible;
+  }
 }
 
 .c-card__media {
@@ -49,18 +53,4 @@
   color: s.$color-text-secondary;
 }
 
-.c-card__badge {
-  position: absolute;
-  top: s.$space-3;
-  right: s.$space-3;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background-color: s.$color-accent;
-  color: s.$white;
-  font-size: 0.875rem;
-  line-height: 1;
-}
 }
