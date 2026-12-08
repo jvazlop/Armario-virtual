@@ -66,6 +66,14 @@
   text-decoration: none;
 }
 
+.c-sidebar__link[aria-current="page"] {
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-secondary);
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .c-sidebar__link:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;

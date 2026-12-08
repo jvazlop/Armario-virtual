@@ -589,6 +589,22 @@
   }
 }
 @layer components {
+  .c-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-h3);
+    text-decoration: none;
+  }
+  .c-logo__symbol {
+    inline-size: var(--space-15);
+    aspect-ratio: 116/69;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: url("../img/logo.png") center/contain no-repeat;
+  }
   .logo a {
     color: light-dark(var(--purple-900), var(--neutral-50));
     font-family: "Jacques Francois", serif;
@@ -868,6 +884,13 @@
     color: var(--color-text-primary);
     background-color: var(--color-surface-secondary);
     text-decoration: none;
+  }
+  .c-sidebar__link[aria-current=page] {
+    color: var(--color-text-primary);
+    background-color: var(--color-surface-secondary);
+    font-weight: var(--font-weight-bold);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   .c-sidebar__link:focus-visible {
     outline: 2px solid var(--color-primary);
