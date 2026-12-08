@@ -28,72 +28,93 @@
             <h1>Componentes</h1>
         </header>
 
-        <div class="o-stack o-stack--xl">
+        <section class="o-stack o-stack--xl" aria-label="Catálogo de componentes">
 
             <section class="o-stack o-stack--md">
                 <h2>Botones</h2>
-                <div class="o-grid o-grid--cols-2 o-grid--cols-4-desktop">
-                    <button class="c-button">Registrarse</button>
-                    <button class="c-button">Iniciar sesión</button>
-                    <button class="c-button">Cancelar</button>
-                    <button class="c-button" disabled>No disponible</button>
-                </div>
+                <p>Ejemplos estáticos: usa el teclado o el ratón para comprobar sus estados.</p>
+                <ul class="c-catalog__list o-grid o-grid--cols-1 o-grid--cols-2-desktop">
+                    <li>
+                    <section class="c-catalog__theme c-catalog__theme--light o-stack o-stack--md">
+                        <h3>Modo claro</h3>
+                        <button class="c-button" type="button">Botón principal</button>
+                        <button class="c-button c-button--dark" type="button">Botón oscuro</button>
+                        <button class="c-button c-button--ghost" type="button">Botón de contorno</button>
+                        <button class="c-button" type="button" disabled>No disponible</button>
+                    </section>
+                    </li>
+                    <li>
+                    <section class="c-catalog__theme c-catalog__theme--dark o-stack o-stack--md">
+                        <h3>Modo oscuro</h3>
+                        <button class="c-button" type="button">Botón principal</button>
+                        <button class="c-button c-button--dark" type="button">Botón oscuro</button>
+                        <button class="c-button c-button--ghost" type="button">Botón de contorno</button>
+                        <button class="c-button" type="button" disabled>No disponible</button>
+                    </section>
+                    </li>
+                </ul>
             </section>
 
             <section class="o-stack o-stack--md">
                 <h2>Botones con icono</h2>
-                <div class="o-grid o-grid--cols-1 o-grid--cols-2-desktop">
-                    <button class="c-button">
+                <ul class="c-catalog__list o-grid o-grid--cols-1 o-grid--cols-2-desktop">
+                    <li><button class="c-button c-button--block" type="button">
                         <span class="c-button__icon c-icon c-icon--google" aria-hidden="true"></span>
                         Continuar con Google
-                    </button>
-                    <button class="c-button">
+                    </button></li>
+                    <li><button class="c-button c-button--block" type="button">
                         <span class="c-button__icon c-icon c-icon--apple" aria-hidden="true"></span>
                         Continuar con Apple
-                    </button>
-                </div>
+                    </button></li>
+                </ul>
             </section>
 
             <section class="o-stack o-stack--md">
                 <h2>Botones a ancho completo</h2>
-                <div class="o-grid o-grid--cols-1 o-grid--cols-2-desktop">
-                    <button class="c-button c-button--lg c-button--block">Registrarse</button>
-                    <button class="c-button c-button--lg c-button--block">Iniciar sesión</button>
-                </div>
+                <ul class="c-catalog__list o-grid o-grid--cols-1 o-grid--cols-2-desktop">
+                    <li><button class="c-button c-button--lg c-button--block" type="button">Registrarse</button></li>
+                    <li><button class="c-button c-button--lg c-button--block" type="button">Iniciar sesión</button></li>
+                </ul>
             </section>
 
             <section class="o-stack o-stack--md">
                 <h2>Tarjeta de prenda</h2>
-                <div class="o-grid o-grid--cols-1 o-grid--cols-3-desktop">
+                <ul class="c-catalog__list o-grid o-grid--cols-1 o-grid--cols-3-desktop">
+                    <li>
                     <article class="c-card">
                         <img class="c-card__media" src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=340&fit=crop" alt="Jeans slim fit azul oscuro">
-                        <div class="c-card__body">
+                        <header class="c-card__body">
                             <h3 class="c-card__title">Jeans slim fit azul oscuro</h3>
                             <p class="c-card__meta">Azul marino · Talla 32</p>
-                        </div>
+                        </header>
                         <span class="c-card__badge" role="img" aria-label="Favorita">★</span>
                     </article>
+                    </li>
 
+                    <li>
                     <article class="c-card">
                         <img class="c-card__media" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=340&fit=crop" alt="Camiseta básica blanca">
-                        <div class="c-card__body">
+                        <header class="c-card__body">
                             <h3 class="c-card__title">Camiseta básica blanca</h3>
                             <p class="c-card__meta">Blanco · Talla M</p>
-                        </div>
+                        </header>
                     </article>
+                    </li>
 
+                    <li>
                     <article class="c-card">
                         <img class="c-card__media" src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=400&h=340&fit=crop" alt="Botas chelsea marrones">
-                        <div class="c-card__body">
+                        <header class="c-card__body">
                             <h3 class="c-card__title">Botas chelsea marrones</h3>
                             <p class="c-card__meta">Marrón · Talla 41</p>
-                        </div>
+                        </header>
                         <span class="c-card__badge" role="img" aria-label="Favorita">★</span>
                     </article>
-                </div>
+                    </li>
+                </ul>
             </section>
 
-        </div>
+        </section>
     </main>
 </body>
 </html>

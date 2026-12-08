@@ -650,6 +650,13 @@
 }
 @layer components {
   .c-button {
+    --button-color: var(--color-on-primary);
+    --button-background: var(--color-primary);
+    --button-border: transparent;
+    --button-hover-color: var(--button-color);
+    --button-hover-background: var(--color-primary-hover);
+    --button-hover-border: var(--button-border);
+    --button-active-background: var(--color-primary-pressed);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -662,18 +669,20 @@
     font-size: 1rem;
     line-height: 1.5;
     font-weight: 500;
-    color: light-dark(var(--neutral-50), var(--neutral-950));
-    background-color: light-dark(var(--purple-700), var(--purple-300));
+    color: var(--button-color);
+    background-color: var(--button-background);
     cursor: pointer;
     transition: background-color, border-color, transform 150ms ease;
   }
-  .c-button:hover {
-    background-color: light-dark(var(--purple-900), var(--purple-300));
+  .c-button:hover:not(:disabled) {
+    color: var(--button-hover-color);
+    background-color: var(--button-hover-background);
+    border-color: var(--button-hover-border);
     text-decoration: underline;
     transform: translateY(-1px);
   }
-  .c-button:active {
-    background-color: light-dark(var(--purple-900), var(--purple-300));
+  .c-button:active:not(:disabled) {
+    background-color: var(--button-active-background);
     transform: translateY(0);
   }
   .c-button:focus-visible {
@@ -691,24 +700,20 @@
     flex-shrink: 0;
   }
   .c-button--dark {
-    color: var(--neutral-50);
-    background-color: #211a35;
-  }
-  .c-button--dark:hover {
-    background-color: #5b35b5;
-  }
-  .c-button--dark:active {
-    background-color: #5b35b5;
+    --button-color: var(--neutral-50);
+    --button-background: var(--purple-900);
+    --button-hover-background: var(--purple-700);
+    --button-active-background: var(--purple-700);
   }
   .c-button--ghost {
-    color: light-dark(var(--purple-900), var(--neutral-50));
-    background-color: transparent;
-    border: 1px solid light-dark(var(--neutral-300), var(--neutral-700));
-  }
-  .c-button--ghost:hover {
-    color: light-dark(var(--purple-700), var(--purple-300));
-    border-color: light-dark(var(--purple-700), var(--purple-300));
-    background-color: transparent;
+    --button-color: var(--color-text-primary);
+    --button-background: transparent;
+    --button-border: var(--color-border);
+    --button-hover-color: var(--color-primary);
+    --button-hover-background: transparent;
+    --button-hover-border: var(--color-primary);
+    --button-active-background: transparent;
+    border: 1px solid var(--button-border);
   }
   .c-button--block {
     width: 100%;
@@ -867,6 +872,23 @@
   .c-sidebar__link:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+  }
+}
+@layer components {
+  .c-catalog__list {
+    list-style: none;
+  }
+  .c-catalog__theme {
+    padding: var(--space-4);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+  }
+  .c-catalog__theme--light {
+    color-scheme: light;
+  }
+  .c-catalog__theme--dark {
+    color-scheme: dark;
   }
 }
 

@@ -3,6 +3,14 @@
 
 @layer components {
 .c-button {
+  --button-color: var(--color-on-primary);
+  --button-background: var(--color-primary);
+  --button-border: transparent;
+  --button-hover-color: var(--button-color);
+  --button-hover-background: var(--color-primary-hover);
+  --button-hover-border: var(--button-border);
+  --button-active-background: var(--color-primary-pressed);
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -15,19 +23,21 @@
   font-size: s.$font-size-body;
   line-height: s.$line-height-body;
   font-weight: s.$font-weight-medium;
-  color: s.$color-on-primary;
-  background-color: s.$color-primary;
+  color: var(--button-color);
+  background-color: var(--button-background);
   cursor: pointer;
   @include transition-fast(background-color, border-color, transform);
 
-  &:hover {
-    background-color: s.$color-primary-hover;
+  &:hover:not(:disabled) {
+    color: var(--button-hover-color);
+    background-color: var(--button-hover-background);
+    border-color: var(--button-hover-border);
     text-decoration: underline;
     transform: translateY(-1px);
   }
 
-  &:active {
-    background-color: s.$color-primary-pressed;
+  &:active:not(:disabled) {
+    background-color: var(--button-active-background);
     transform: translateY(0);
   }
 
@@ -49,28 +59,21 @@
 }
 
 .c-button--dark {
-  color: var(--neutral-50);
-  background-color: s.$purple-900;
-
-  &:hover {
-    background-color: s.$purple-700;
-  }
-
-  &:active {
-    background-color: s.$purple-700;
-  }
+  --button-color: var(--neutral-50);
+  --button-background: var(--purple-900);
+  --button-hover-background: var(--purple-700);
+  --button-active-background: var(--purple-700);
 }
 
 .c-button--ghost {
-  color: s.$color-text-primary;
-  background-color: transparent;
-  border: 1px solid s.$color-border;
-
-  &:hover {
-    color: s.$color-primary;
-    border-color: s.$color-primary;
-    background-color: transparent;
-  }
+  --button-color: var(--color-text-primary);
+  --button-background: transparent;
+  --button-border: var(--color-border);
+  --button-hover-color: var(--color-primary);
+  --button-hover-background: transparent;
+  --button-hover-border: var(--color-primary);
+  --button-active-background: transparent;
+  border: 1px solid var(--button-border);
 }
 
 .c-button--block {
