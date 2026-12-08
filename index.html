@@ -6,53 +6,39 @@
     <title>ElPerchero - Inicio</title>
     <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
+<body class="o-layout">
 
-    <aside class="barra-lateral">
-        <header class="logo">
-            <a href="index.html">ElPerchero</a>
+    <aside class="c-sidebar">
+        <header class="c-sidebar__brand">
+            <a class="c-logo" href="index.html"><span class="c-logo__symbol"></span><span>ElPerchero</span></a>
         </header>
 
-        <nav class="menu">
-            <ul>
-                <li><a class="menu__enlace--actual" href="index.html">Inicio</a></li>
-                <li><a href="armario.html">Armario</a></li>
-                <li><a href="favoritos.html">Favoritos</a></li>
-                <li><a href="chatbot.html">Chat bot</a></li>
-                <li><a href="perfil.html">Perfil</a></li>
+        <nav>
+            <ul class="c-sidebar__list">
+                <li><a class="c-sidebar__link c-sidebar__link--actual" href="index.html"><span class="c-icon c-icon--home"></span>Inicio<span class="c-sidebar__actual"> (página actual)</span></a></li>
+                <li><a class="c-sidebar__link" href="armario.html"><span class="c-icon c-icon--hanger"></span>Armario</a></li>
+                <li><a class="c-sidebar__link" href="favoritos.html"><span class="c-icon c-icon--star"></span>Favoritos</a></li>
+                <li><a class="c-sidebar__link" href="chatbot.html"><span class="c-icon c-icon--chat"></span>Chat bot</a></li>
+                <li><a class="c-sidebar__link" href="perfil.html"><span class="c-icon c-icon--profile"></span>Perfil</a></li>
             </ul>
         </nav>
     </aside>
 
-    <main class="zona-principal">
-        <h1>Inicio</h1>
-        <section class="cuadricula-tarjetas">
-            <h2>Accesos rápidos</h2>
-            
-            <article class="tarjeta">
-                <a href="anadir-prenda.html">
-                    <h3>Añadir Prenda</h3>
-                </a>
-            </article>
-
-            <article class="tarjeta">
-                <a href="armario.html">
-                    <h3>Ver mi armario</h3>
-                </a>
-            </article>
-
-            <article class="tarjeta">
-                <a href="chatbot.html">
-                    <h3>ChatBot</h3>
-                </a>
-            </article>
-
-            <article class="tarjeta">
-                <a href="favoritos.html">
-                    <h3>Ver mis favoritos</h3>
-                </a>
-            </article>
-
+    <main class="o-layout__main c-contenido">
+        <section class="o-container o-container--narrow o-stack o-stack--lg">
+            <h1>Inicio</h1>
+            <figure class="c-imagen-destacada">
+                <figcaption>Imagen del armario pendiente de añadir.</figcaption>
+            </figure>
+            <section class="o-stack o-stack--md">
+                <h2>Accesos rápidos</h2>
+                <ul class="o-grid o-grid--cols-1 o-grid--cols-2-tablet c-accesos">
+                    <li><a class="c-tarjeta-acceso" href="anadir-prenda.html"><span class="c-tarjeta-acceso__icono">+</span>Añadir prenda</a></li>
+                    <li><a class="c-tarjeta-acceso" href="armario.html"><span class="c-tarjeta-acceso__icono c-icon c-icon--hanger"></span>Ver mi armario</a></li>
+                    <li><a class="c-tarjeta-acceso" href="chatbot.html"><span class="c-tarjeta-acceso__icono c-icon c-icon--chat"></span>ChatBot</a></li>
+                    <li><a class="c-tarjeta-acceso" href="favoritos.html"><span class="c-tarjeta-acceso__icono c-icon c-icon--star"></span>Ver mis favoritos</a></li>
+                </ul>
+            </section>
         </section>
     </main>
 

@@ -1,3 +1,5 @@
+@use '../tools' as *;
+
 @layer components {
 .c-catalog__main {
   padding: var(--space-6);
@@ -72,6 +74,10 @@
   font-weight: var(--font-weight-bold);
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.c-sidebar__actual {
+  @include visually-hidden;
 }
 
 .c-sidebar__link:focus-visible {

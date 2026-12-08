@@ -1,0 +1,22 @@
+@layer components {
+  .c-mensaje {
+    max-inline-size: 100%;
+    padding: var(--space-3) var(--space-4);
+    color: var(--color-on-primary);
+    background-color: var(--color-primary);
+    border-radius: var(--radius-md);
+    overflow-wrap: anywhere;
+  }
+
+  .c-mensaje--usuario {
+    margin-inline-start: auto;
+  }
+
+  .c-mensaje--asistente {
+    margin-inline-end: auto;
+  }
+
+  .c-mensaje__texto {
+    color: inherit;
+  }
+}

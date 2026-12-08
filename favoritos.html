@@ -6,25 +6,25 @@
     <title>ElPerchero - Favoritos</title>
     <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
+<body class="o-layout">
 
-    <aside class="barra-lateral">
-        <header class="logo">
-            <a href="index.html">ElPerchero</a>
+    <aside class="c-sidebar">
+        <header class="c-sidebar__brand">
+            <a class="c-logo" href="index.html"><span class="c-logo__symbol"></span><span>ElPerchero</span></a>
         </header>
 
-        <nav class="menu">
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="armario.html">Armario</a></li>
-                <li><a class="menu__enlace--actual" href="favoritos.html">Favoritos</a></li>
-                <li><a href="chatbot.html">Chat bot</a></li>
-                <li><a href="perfil.html">Perfil</a></li>
+        <nav>
+            <ul class="c-sidebar__list">
+                <li><a class="c-sidebar__link" href="index.html"><span class="c-icon c-icon--home"></span>Inicio</a></li>
+                <li><a class="c-sidebar__link" href="armario.html"><span class="c-icon c-icon--hanger"></span>Armario</a></li>
+                <li><a class="c-sidebar__link c-sidebar__link--actual" href="favoritos.html"><span class="c-icon c-icon--star"></span>Favoritos<span class="c-sidebar__actual"> (página actual)</span></a></li>
+                <li><a class="c-sidebar__link" href="chatbot.html"><span class="c-icon c-icon--chat"></span>Chat bot</a></li>
+                <li><a class="c-sidebar__link" href="perfil.html"><span class="c-icon c-icon--profile"></span>Perfil</a></li>
             </ul>
         </nav>
     </aside>
 
-    <main class="zona-principal">
+    <main class="o-layout__main c-contenido zona-principal">
         <header class="cabecera-seccion">
             <h1>Favoritos</h1>
         </header>

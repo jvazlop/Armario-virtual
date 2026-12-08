@@ -1,0 +1,19 @@
+@layer components {
+  .c-contenido {
+    padding-block: var(--space-6);
+    padding-inline: var(--space-4);
+  }
+
+  .c-imagen-destacada {
+    display: grid;
+    place-items: center;
+    padding: var(--space-16);
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface-secondary);
+    text-align: center;
+  }
+
+  .c-accesos {
+    list-style: none;
+  }
+}

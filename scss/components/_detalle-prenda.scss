@@ -1,0 +1,16 @@
+@layer components {
+  .c-detalle-prenda {
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+
+  .c-detalle-prenda__imagen {
+    display: grid;
+    place-items: center;
+    padding: var(--space-8);
+    background-color: var(--color-surface-secondary);
+    text-align: center;
+  }
+}
