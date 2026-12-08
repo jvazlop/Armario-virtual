@@ -19,7 +19,7 @@
   padding: s.$space-3 s.$space-6;
   border: none;
   border-radius: s.$radius-md;
-  font-family: s.$font-family-secondary;
+  font-family: var(--font-family-primary);
   font-size: s.$font-size-body;
   line-height: s.$line-height-body;
   font-weight: s.$font-weight-medium;

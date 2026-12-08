@@ -332,13 +332,13 @@
     color: var(--color-text-primary);
   }
   p {
-    font-family: var(--font-family-secondary);
+    font-family: var(--font-family-primary);
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
     color: var(--color-text-primary);
   }
   label {
-    font-family: var(--font-family-secondary);
+    font-family: var(--font-family-primary);
     font-size: var(--font-size-label);
     line-height: var(--line-height-label);
     font-weight: var(--font-weight-medium);
@@ -380,7 +380,7 @@
   select {
     width: 100%;
     padding: var(--space-3) var(--space-4);
-    font-family: var(--font-family-secondary);
+    font-family: var(--font-family-primary);
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
     color: var(--color-text-primary);
@@ -404,6 +404,7 @@
   input::placeholder,
   textarea::placeholder,
   select::placeholder {
+    font-family: var(--font-family-secondary);
     color: var(--color-text-secondary);
   }
   input:disabled,
@@ -429,7 +430,7 @@
     margin: 0;
   }
   fieldset legend {
-    font-family: var(--font-family-secondary);
+    font-family: var(--font-family-primary);
     font-size: var(--font-size-label);
     font-weight: var(--font-weight-bold);
     color: var(--color-text-primary);
@@ -440,7 +441,7 @@
     margin-bottom: var(--space-2);
   }
   button {
-    font-family: var(--font-family-secondary);
+    font-family: var(--font-family-primary);
     font-size: var(--font-size-body);
     font-weight: var(--font-weight-medium);
     padding: var(--space-3) var(--space-6);
@@ -566,7 +567,7 @@
 @layer components {
   .menu a {
     color: light-dark(var(--purple-900), var(--neutral-50));
-    font-family: "Itim", cursive;
+    font-family: var(--font-family-primary);
     font-size: 1rem;
     font-weight: 500;
     padding: 0.5rem 0.75rem;
@@ -622,7 +623,7 @@
     align-items: center;
     gap: var(--space-2);
     cursor: pointer;
-    font-family: var(--font-family-secondary);
+    font-family: var(--font-family-primary);
     font-size: var(--font-size-body);
     color: var(--color-text-primary);
   }
@@ -656,7 +657,7 @@
     border-color: var(--color-primary);
   }
   .texto-principal {
-    font-family: var(--font-family-secondary);
+    font-family: var(--font-family-primary);
     font-size: var(--font-size-body);
     color: var(--color-text-primary);
     margin-bottom: var(--space-1);
@@ -684,7 +685,7 @@
     padding: 0.75rem 1.5rem;
     border: none;
     border-radius: 3.125rem;
-    font-family: "Itim", cursive;
+    font-family: var(--font-family-primary);
     font-size: 1rem;
     line-height: 1.5;
     font-weight: 500;
@@ -776,7 +777,7 @@
     border-top: 2px solid light-dark(var(--neutral-300), var(--neutral-700));
   }
   .c-card__title {
-    font-family: "Itim", cursive;
+    font-family: var(--font-family-primary);
     font-size: 1rem;
     line-height: 1.5;
     font-weight: 700;
@@ -789,6 +790,14 @@
     color: light-dark(var(--neutral-600), var(--neutral-200));
   }
 }
+.c-card__placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
 @layer components {
   .c-icon {
     display: inline-block;
@@ -800,6 +809,9 @@
   }
   .c-icon--home {
     --icon: url('../img/icons/home.svg');
+  }
+  .c-icon--add {
+    --icon: url('../img/icons/add.svg');
   }
   .c-icon--hanger {
     --icon: url('../img/icons/hanger.svg');
@@ -868,7 +880,7 @@
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-sm);
     color: var(--color-text-primary);
-    font-family: var(--font-family-secondary);
+    font-family: var(--font-family-primary);
   }
   .c-sidebar__link .c-icon {
     color: var(--color-accent);
@@ -930,7 +942,7 @@
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--space-6);
-    font-family: var(--font-family-secondary);
+    font-family: var(--font-family-primary);
     text-align: center;
     text-decoration: none;
   }

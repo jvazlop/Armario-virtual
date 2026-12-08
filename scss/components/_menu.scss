@@ -4,7 +4,7 @@
 @layer components {
 .menu a {
   color: s.$color-text-primary;
-  font-family: s.$font-family-secondary;
+  font-family: var(--font-family-primary);
   font-size: s.$font-size-body;
   font-weight: s.$font-weight-medium;
   padding: s.$space-2 s.$space-3;

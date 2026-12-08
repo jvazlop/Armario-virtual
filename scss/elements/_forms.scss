@@ -6,7 +6,7 @@ textarea,
 select {
   width: 100%;
   padding: var(--space-3) var(--space-4);
-  font-family: var(--font-family-secondary);
+  font-family: var(--font-family-primary);
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
   color: var(--color-text-primary);
@@ -26,6 +26,7 @@ select {
   }
 
   &::placeholder {
+    font-family: var(--font-family-secondary);
     color: var(--color-text-secondary);
   }
 
@@ -54,7 +55,7 @@ fieldset {
   margin: 0;
 
   legend {
-    font-family: var(--font-family-secondary);
+    font-family: var(--font-family-primary);
     font-size: var(--font-size-label);
     font-weight: var(--font-weight-bold);
     color: var(--color-text-primary);
@@ -68,7 +69,7 @@ label {
 }
 
 button {
-  font-family: var(--font-family-secondary);
+  font-family: var(--font-family-primary);
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-medium);
   padding: var(--space-3) var(--space-6);

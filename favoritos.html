@@ -25,12 +25,18 @@
     </aside>
 
     <main class="o-layout__main c-contenido zona-principal">
-        <header class="cabecera-seccion">
-            <h1>Favoritos</h1>
-        </header>
-        <section id="contenedor-favoritos" class="cuadricula-prendas">
-            <h2>Prendas favoritas</h2>
-            <p>Aún no hay prendas favoritas.</p>
+        <section class="o-container o-stack o-stack--lg">
+            <header class="cabecera-seccion">
+                <h1>Favoritos</h1>
+            </header>
+            <section id="contenedor-favoritos" class="cuadricula-prendas o-stack o-stack--md">
+                <h2>Prendas favoritas de ejemplo</h2>
+                <p>Los cambios en favoritos no se guardan.</p>
+                <ul class="o-grid o-grid--cols-1 o-grid--cols-2-tablet o-grid--cols-4-desktop c-accesos">
+                    <li><article class="c-card"><figure class="c-card__media c-card__placeholder"><figcaption>Imagen pendiente</figcaption></figure><header class="c-card__body"><h3 class="c-card__title">Prenda de ejemplo 1</h3><a href="prendaespecifica.html">Ver detalle de ejemplo: chaqueta</a><label class="c-favorito"><input class="c-favorito__input" type="checkbox" checked><span>Favorito</span><span class="c-favorito__sin-marcar">☆</span><span class="c-favorito__marcada">★</span></label></header></article></li>
+                    <li><article class="c-card"><figure class="c-card__media c-card__placeholder"><figcaption>Imagen pendiente</figcaption></figure><header class="c-card__body"><h3 class="c-card__title">Prenda de ejemplo 3</h3><a href="prendaespecifica.html">Ver detalle de ejemplo: chaqueta</a><label class="c-favorito"><input class="c-favorito__input" type="checkbox" checked><span>Favorito</span><span class="c-favorito__sin-marcar">☆</span><span class="c-favorito__marcada">★</span></label></header></article></li>
+                </ul>
+            </section>
         </section>
     </main>
 

@@ -39,7 +39,7 @@
 }
 
 .c-card__title {
-  font-family: s.$font-family-secondary;
+  font-family: var(--font-family-primary);
   font-size: s.$font-size-body;
   line-height: s.$line-height-body;
   font-weight: s.$font-weight-bold;
@@ -53,4 +53,12 @@
   color: s.$color-text-secondary;
 }
 
+}
+
+.c-card__placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  color: var(--color-text-secondary);
+  text-align: center;
 }
