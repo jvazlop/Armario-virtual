@@ -1092,28 +1092,41 @@
 }
 @layer components {
   .c-perfil {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-    padding: var(--space-4);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-6);
   }
   .c-perfil__avatar {
     display: grid;
     place-items: center;
-    inline-size: var(--space-16);
-    block-size: var(--space-16);
-    color: var(--color-on-primary);
-    background-color: var(--color-primary);
-    border-radius: var(--radius-md);
+    inline-size: 7rem;
+    aspect-ratio: 1;
+    color: var(--color-text-primary);
+    background-color: var(--color-surface-secondary);
+    border-radius: 1rem;
+    font-size: var(--font-size-h1);
   }
   .c-perfil__datos {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
+  .c-perfil__datos dt,
+  .c-perfil__datos dd {
+    padding-block: var(--space-3);
+    border-block-end: 1px solid var(--color-accent);
+  }
+  .c-perfil__datos dt {
+    padding-inline-end: var(--space-2);
+  }
+  .c-perfil__datos dd {
+    min-inline-size: 0;
+  }
   .c-perfil__opciones {
     list-style: none;
+    gap: var(--space-2) var(--space-6);
   }
   .c-perfil__imagen-armario {
     display: grid;
@@ -1129,10 +1142,34 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
+    width: 100%;
     padding: var(--space-2);
+    color: var(--color-text-primary);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-body);
+    text-align: start;
+    text-decoration: none;
+  }
+  .c-opcion-perfil:hover:not(:disabled) {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+  .c-opcion-perfil:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
   }
   .c-opcion-perfil__icono {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
     color: var(--color-accent);
+    font-size: var(--font-size-h2);
+    line-height: 1;
   }
 }
 @layer components {
@@ -1173,6 +1210,12 @@
   }
   .c-accesos {
     list-style: none;
+  }
+}
+@layer utilities {
+  .u-subtitulo {
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-h3);
   }
 }
 

@@ -25,33 +25,30 @@
     </aside>
 
     <main class="o-layout__main c-contenido">
-        <section class="o-container o-stack o-stack--lg">
+        <section class="o-container o-stack o-stack--md">
             <header class="cabecera-seccion">
                 <h1>Perfil</h1>
             </header>
-            <section class="c-perfil">
+            <article class="c-perfil">
                 <figure class="c-perfil__avatar">
                     <span>PE</span>
                 </figure>
-                <section class="c-perfil__datos o-stack o-stack--sm">
-                    <h2>Datos de ejemplo</h2>
-                    <dl>
-                        <dt>Nombre</dt>
-                        <dd>Persona de ejemplo</dd>
-                        <dt>Correo</dt>
-                        <dd>persona@example.com</dd>
-                    </dl>
-                </section>
-            </section>
-            <nav class="o-stack o-stack--md">
-                <h2>Opciones de cuenta</h2>
+                <dl class="c-perfil__datos">
+                    <dt>Nombre:</dt>
+                    <dd>Persona de ejemplo</dd>
+                    <dt>Correo:</dt>
+                    <dd>persona@example.com</dd>
+                </dl>
+            </article>
+            <section class="o-stack o-stack--sm">
+                <h2 class="u-subtitulo">Opciones de cuenta</h2>
                 <ul class="c-perfil__opciones o-grid o-grid--cols-1 o-grid--cols-2-tablet">
                     <li><a class="c-opcion-perfil" href="favoritos.html"><span class="c-icon c-icon--star c-opcion-perfil__icono"></span>Favoritos</a></li>
-                    <li><span class="c-opcion-perfil">Ayuda y soporte (no disponible)</span></li>
-                    <li><span class="c-opcion-perfil">Configuración (no disponible)</span></li>
-                    <li><span class="c-opcion-perfil">Cerrar sesión (no disponible en esta demostración)</span></li>
+                    <li><button class="c-opcion-perfil" type="button" disabled><span class="c-opcion-perfil__icono">?</span>Ayuda y soporte</button></li>
+                    <li><button class="c-opcion-perfil" type="button" disabled><span class="c-opcion-perfil__icono">⚙</span>Configuración</button></li>
+                    <li><button class="c-opcion-perfil" type="button" disabled><span class="c-opcion-perfil__icono">↪</span>Cerrar sesión</button></li>
                 </ul>
-            </nav>
+            </section>
             <figure class="c-perfil__imagen-armario">
                 <figcaption>Imagen del armario pendiente de añadir.</figcaption>
             </figure>
