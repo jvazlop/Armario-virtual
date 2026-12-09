@@ -7,10 +7,16 @@
   .c-imagen-destacada {
     display: grid;
     place-items: center;
-    padding: var(--space-16);
+    overflow: hidden;
     color: var(--color-text-secondary);
     background-color: var(--color-surface-secondary);
     text-align: center;
+  }
+
+  .c-imagen-destacada__imagen {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .c-accesos {
