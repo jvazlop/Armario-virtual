@@ -316,6 +316,7 @@
     line-height: var(--line-height-h1);
     font-weight: var(--font-weight-bold);
     color: var(--color-text-primary);
+    text-align: center;
   }
   h2 {
     font-family: var(--font-family-primary);
@@ -533,6 +534,9 @@
   @media (min-width: 48rem) {
     .o-grid--cols-2-tablet {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .o-grid--cols-4-tablet {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
     .o-grid--cols-3-tablet {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -764,30 +768,45 @@
   }
   .c-card__media {
     width: 100%;
-    aspect-ratio: 133/113;
+    aspect-ratio: 1;
     object-fit: cover;
     background-color: light-dark(var(--neutral-150), var(--neutral-800));
   }
   .c-card__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 1rem;
-    background-color: light-dark(var(--neutral-150), var(--neutral-800));
-    border-top: 2px solid light-dark(var(--neutral-300), var(--neutral-700));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 0 0.25rem;
+    padding: 0.5rem;
+    background-color: light-dark(var(--white), var(--neutral-900));
+    border-top: 1px solid light-dark(var(--neutral-300), var(--neutral-700));
   }
   .c-card__title {
+    grid-column: 1;
+    grid-row: 2;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     font-family: var(--font-family-primary);
-    font-size: 1rem;
-    line-height: 1.5;
+    font-size: 0.875rem;
+    line-height: 1.428571;
     font-weight: 700;
     color: light-dark(var(--purple-900), var(--neutral-50));
   }
+  .c-card__title a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.1em;
+  }
   .c-card__meta {
+    grid-column: 1;
+    grid-row: 1;
+    min-inline-size: 0;
     font-family: "Itim", cursive;
     font-size: 0.875rem;
     line-height: 1.428571;
     color: light-dark(var(--neutral-600), var(--neutral-200));
+    overflow-wrap: anywhere;
   }
 }
 .c-card__placeholder {
@@ -977,6 +996,31 @@
   }
   .c-favorito:hover {
     background-color: var(--color-surface-secondary);
+  }
+  .c-favorito--compacto {
+    grid-column: 2;
+    grid-row: 1/span 2;
+    align-self: center;
+    justify-self: end;
+    gap: 0;
+    padding: 0;
+    color: var(--color-accent);
+    background: transparent;
+    border: 0;
+  }
+  .c-favorito--compacto:hover {
+    background: transparent;
+  }
+  .c-favorito__texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
   .c-favorito__input {
     position: absolute;
