@@ -24,30 +24,32 @@
         </nav>
     </aside>
 
-
-    <main class="o-layout__main c-contenido zona-principal">
-        <header class="cabecera-chat">
-            <h1>ChatBot</h1>
-        </header>
-
-        <section class="caja-chat">
-            <h2>Conversación de ejemplo</h2>
-            <ol class="historial-mensajes">
-                <li class="mensaje usuario">
-                    <p><strong>Usuario:</strong> ¿Qué me pongo hoy?</p>
-                </li>
-
-                <li class="mensaje bot">
-                    <p><strong>Asistente (ejemplo):</strong> Buenos días, hoy podrías ponerte este conjunto.</p>
-                </li>
-            </ol>
-
-            <form class="barra-envio" action="chatbot.html" method="get">
-                <label for="mensaje">Escribe un mensaje:</label>
-                <input type="text" id="mensaje" name="mensaje" placeholder="Mensaje" required>
-                <button type="submit">Enviar mensaje</button>
+    <main class="o-layout__main c-contenido">
+        <section class="o-container o-stack o-stack--lg">
+            <header class="cabecera-seccion">
+                <h1>ChatBot</h1>
+            </header>
+            <article class="c-chat o-stack o-stack--lg">
+                <header>
+                    <h2>Conversación de ejemplo</h2>
+                </header>
+                <ol class="c-chat__historial o-stack o-stack--md">
+                    <li class="c-mensaje c-mensaje--usuario">
+                        <p class="c-mensaje__texto"><strong>Usuario:</strong> ¿Qué me pongo hoy?</p>
+                    </li>
+                    <li class="c-mensaje c-mensaje--asistente">
+                        <p class="c-mensaje__texto"><strong>Asistente (ejemplo):</strong> Buenos días, hoy podrías ponerte este conjunto.</p>
+                    </li>
+                </ol>
+                <footer class="c-barra-envio">
+                    <label class="c-barra-envio__campo">
+                        Escribe un mensaje:
+                        <input type="text" id="mensaje" name="mensaje" placeholder="Mensaje">
+                    </label>
+                    <button class="c-button" type="button">Enviar mensaje</button>
+                </footer>
                 <p>Demostración: el mensaje no se envía al asistente ni obtiene respuesta.</p>
-            </form>
+            </article>
         </section>
     </main>
 

@@ -22,4 +22,17 @@
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
+
+  .c-perfil__opciones {
+    list-style: none;
+  }
+
+  .c-perfil__imagen-armario {
+    display: grid;
+    place-items: center;
+    padding: var(--space-8);
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface-secondary);
+    text-align: center;
+  }
 }

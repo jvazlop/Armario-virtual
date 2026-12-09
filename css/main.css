@@ -1044,6 +1044,7 @@
 }
 @layer components {
   .c-mensaje {
+    inline-size: fit-content;
     max-inline-size: 100%;
     padding: var(--space-3) var(--space-4);
     color: var(--color-on-primary);
@@ -1069,8 +1070,12 @@
     gap: var(--space-2);
   }
   .c-barra-envio__campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
     flex: 1 1 auto;
     min-inline-size: 0;
+    margin: 0;
   }
 }
 @layer components {
@@ -1106,6 +1111,17 @@
   .c-perfil__datos {
     min-inline-size: 0;
     overflow-wrap: anywhere;
+  }
+  .c-perfil__opciones {
+    list-style: none;
+  }
+  .c-perfil__imagen-armario {
+    display: grid;
+    place-items: center;
+    padding: var(--space-8);
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface-secondary);
+    text-align: center;
   }
 }
 @layer components {

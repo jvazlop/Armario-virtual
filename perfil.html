@@ -23,31 +23,39 @@
             </ul>
         </nav>
     </aside>
-    <main class="o-layout__main c-contenido zona-principal">
-        <h1>Perfil</h1>
-        <section class="datos-usuario">
-            <h2>Datos de ejemplo</h2>
-            <figure class="avatar-perfil">
-                <p>PE</p>
-                <figcaption>Avatar de ejemplo</figcaption>
-            </figure>
-            <dl class="dato-perfil">
-                <dt>Nombre</dt>
-                <dd>Persona de ejemplo</dd>
-                <dt>Correo</dt>
-                <dd>persona@example.com</dd>
-            </dl>
-        </section>
-        <nav class="opciones-perfil">
-            <h2>Opciones de cuenta</h2>
-            <ul>
-                <li><a href="favoritos.html">Favoritos</a></li>
-                <li><span>Ayuda y soporte (no disponible)</span></li>
-                <li><span>Configuración (no disponible)</span></li>
-                <li><span>Cerrar sesión (no disponible en esta demostración)</span></li>
-            </ul>
-        </nav>
 
+    <main class="o-layout__main c-contenido">
+        <section class="o-container o-stack o-stack--lg">
+            <header class="cabecera-seccion">
+                <h1>Perfil</h1>
+            </header>
+            <section class="c-perfil">
+                <figure class="c-perfil__avatar">
+                    <span>PE</span>
+                </figure>
+                <section class="c-perfil__datos o-stack o-stack--sm">
+                    <h2>Datos de ejemplo</h2>
+                    <dl>
+                        <dt>Nombre</dt>
+                        <dd>Persona de ejemplo</dd>
+                        <dt>Correo</dt>
+                        <dd>persona@example.com</dd>
+                    </dl>
+                </section>
+            </section>
+            <nav class="o-stack o-stack--md">
+                <h2>Opciones de cuenta</h2>
+                <ul class="c-perfil__opciones o-grid o-grid--cols-1 o-grid--cols-2-tablet">
+                    <li><a class="c-opcion-perfil" href="favoritos.html"><span class="c-icon c-icon--star c-opcion-perfil__icono"></span>Favoritos</a></li>
+                    <li><span class="c-opcion-perfil">Ayuda y soporte (no disponible)</span></li>
+                    <li><span class="c-opcion-perfil">Configuración (no disponible)</span></li>
+                    <li><span class="c-opcion-perfil">Cerrar sesión (no disponible en esta demostración)</span></li>
+                </ul>
+            </nav>
+            <figure class="c-perfil__imagen-armario">
+                <figcaption>Imagen del armario pendiente de añadir.</figcaption>
+            </figure>
+        </section>
     </main>
 
 </body>
