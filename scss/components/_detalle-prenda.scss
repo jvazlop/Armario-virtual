@@ -1,0 +1,56 @@
+@layer components {
+  .c-detalle-prenda {
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+
+  .c-detalle-prenda__imagen {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 12rem;
+    padding: var(--space-8);
+    background-color: var(--color-surface-secondary);
+    text-align: center;
+  }
+
+  .c-detalle-prenda__imagen.c-imagen-prenda {
+    padding: var(--space-4);
+
+    img:not([hidden]) ~ figcaption {
+      display: none;
+    }
+  }
+
+  .c-detalle-prenda__foto {
+    width: 100%;
+    max-height: 28rem;
+    object-fit: contain;
+  }
+
+  .c-detalle-prenda__insignia {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-end: var(--space-2);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    color: var(--color-accent);
+    background-color: var(--color-surface);
+  }
+
+  .c-detalle-prenda__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .c-detalle-prenda__favorito {
+    align-self: flex-start;
+  }
+
+  .c-detalle-prenda__propiedades dt {
+    font-weight: var(--font-weight-bold);
+  }
+}

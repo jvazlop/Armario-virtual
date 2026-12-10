@@ -1,0 +1,87 @@
+@use '../settings' as s;
+@use '../tools' as *;
+
+@layer components {
+.c-button {
+  --button-color: var(--color-on-primary);
+  --button-background: var(--color-primary);
+  --button-border: transparent;
+  --button-hover-color: var(--button-color);
+  --button-hover-background: var(--color-primary-hover);
+  --button-hover-border: var(--button-border);
+  --button-active-background: var(--color-primary-pressed);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: s.$space-3;
+  min-height: 2.75rem;
+  padding: s.$space-3 s.$space-6;
+  border: none;
+  border-radius: s.$radius-md;
+  font-family: var(--font-family-primary);
+  font-size: s.$font-size-body;
+  line-height: s.$line-height-body;
+  font-weight: s.$font-weight-medium;
+  color: var(--button-color);
+  background-color: var(--button-background);
+  cursor: pointer;
+  @include transition-fast(background-color, border-color, transform);
+
+  &:hover:not(:disabled) {
+    color: var(--button-hover-color);
+    background-color: var(--button-hover-background);
+    border-color: var(--button-hover-border);
+    text-decoration: underline;
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--button-active-background);
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    @include focus-visible;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.c-button__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.c-button--dark {
+  --button-color: var(--neutral-50);
+  --button-background: var(--purple-900);
+  --button-hover-background: var(--purple-700);
+  --button-active-background: var(--purple-700);
+}
+
+.c-button--ghost {
+  --button-color: var(--color-text-primary);
+  --button-background: transparent;
+  --button-border: var(--color-border);
+  --button-hover-color: var(--color-primary);
+  --button-hover-background: transparent;
+  --button-hover-border: var(--color-primary);
+  --button-active-background: transparent;
+  border: 1px solid var(--button-border);
+}
+
+.c-button--block {
+  width: 100%;
+}
+
+.c-button--lg {
+  min-height: 4.25rem;
+  padding: s.$space-5 s.$space-8;
+}
+}

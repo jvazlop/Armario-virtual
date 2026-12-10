@@ -38,3 +38,12 @@
 - **Qué se ha aprovechado:** los nombres colocados por la ia
 - **Revisión personal:** se aceptaron esos nombres
 - **¿Por qué?** Para poder identificar mejor que significa cada frame
+
+## 10/12/2026
+### Uso de IA
+
+- **Objetivo:** integrar el JavaScript de ambas ramas y adaptarlo para que sus funcionalidades trabajen juntas en el mismo proyecto.
+- **Uso realizado:** se utilizó la IA para comparar las implementaciones, adaptar los módulos a las pantallas integradas y ayudar a corregir los errores de los intentos previos.
+- **Qué se ha aprovechado:** las adaptaciones del acceso, el buscador del armario, las fichas de prendas y los favoritos.
+- **Revisión personal:** se comprobó el funcionamiento de los cambios en el navegador y se corrigieron los fallos detectados durante la integración.
+- **¿Por qué?** Para reunir el trabajo de ambas ramas en una sola aplicación y conservar sus funcionalidades.

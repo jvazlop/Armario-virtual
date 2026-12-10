@@ -1,0 +1,30 @@
+@use '../settings' as s;
+@use '../tools' as *;
+
+@layer components {
+.menu a {
+  color: s.$color-text-primary;
+  font-family: var(--font-family-primary);
+  font-size: s.$font-size-body;
+  font-weight: s.$font-weight-medium;
+  padding: s.$space-2 s.$space-3;
+  border-radius: s.$radius-sm;
+  @include transition-fast(background-color, color);
+
+  &:hover {
+    color: s.$color-primary;
+    background-color: s.$color-surface-secondary;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    @include focus-visible;
+  }
+}
+
+.menu a.menu__enlace--actual {
+  font-weight: s.$font-weight-bold;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+}

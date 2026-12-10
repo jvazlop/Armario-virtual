@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElPerchero - Iniciar sesión</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="img/logo.png" type="image/png">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+    <main class="c-acceso">
+        <section class="c-acceso__panel c-formulario-acceso o-stack o-stack--md">
+            <h1 class="c-acceso__titulo">Iniciar sesión</h1>
+            <nav>
+                <ul class="c-formulario-acceso__navegacion">
+                    <li><a class="c-acceso__enlace-actual" href="login.html">Iniciar sesión</a></li>
+                    <li><a href="registro.html">Registrarse</a></li>
+                </ul>
+            </nav>
+            <form id="form-login" class="c-acceso__contenido o-stack o-stack--md" method="post" novalidate>
+                <p class="c-campo">
+                    <label class="c-campo__etiqueta" for="login-correo">Usuario o correo electrónico</label>
+                    <input type="text" id="login-correo" name="identificador" autocomplete="username" placeholder="nombre@example.com" required>
+                    <output class="c-campo__mensaje" id="error-login-identificador" for="login-correo"></output>
+                </p>
+                <p class="c-campo">
+                    <label class="c-campo__etiqueta" for="login-contrasena">Contraseña</label>
+                    <input type="password" id="login-contrasena" name="contrasena" autocomplete="current-password" required>
+                    <output class="c-campo__mensaje" id="error-login-contrasena" for="login-contrasena"></output>
+                </p>
+                <label class="opcion-favorito">
+                    <input type="checkbox" name="recordarme">
+                    <span>Recuérdame en este navegador</span>
+                </label>
+                <button class="c-button" type="submit" disabled>Iniciar sesión</button>
+                <output id="estado-login"></output>
+            </form>
+            <section class="c-acceso__contenido c-acceso__social o-stack o-stack--sm">
+                <h2 class="c-acceso__separador">Otras opciones de acceso</h2>
+                <button class="c-button c-button--block" type="button" disabled><span class="c-button__icon c-icon c-icon--google"></span>Continuar con Google</button>
+                <button class="c-button c-button--block" type="button" disabled><span class="c-button__icon c-icon c-icon--apple"></span>Continuar con Apple</button>
+            </section>
+            <p class="c-acceso__contenido c-acceso__pie"><a href="bienvenida.html">Volver a Bienvenida</a></p>
+        </section>
+        <figure class="c-acceso__imagen c-acceso__imagen--izquierda">
+            <figcaption>Espacio para una foto de prendas</figcaption>
+        </figure>
+        <figure class="c-acceso__imagen c-acceso__imagen--derecha">
+            <figcaption>Espacio para otra foto de prendas</figcaption>
+        </figure>
+    </main>
+</body>
+</html>

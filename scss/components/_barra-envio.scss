@@ -1,0 +1,17 @@
+@layer components {
+  .c-barra-envio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-2);
+  }
+
+  .c-barra-envio__campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    margin: 0;
+  }
+}

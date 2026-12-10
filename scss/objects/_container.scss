@@ -1,0 +1,23 @@
+@use '../settings' as s;
+@use '../tools' as *;
+
+@layer objects {
+.o-container {
+  width: 100%;
+  max-inline-size: 75rem;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+
+  @include from(s.$bp-desktop) {
+    padding-inline: var(--space-6);
+  }
+}
+
+.o-container--narrow {
+  max-inline-size: 50rem;
+}
+
+.o-container--wide {
+  max-inline-size: 87.5rem;
+}
+}

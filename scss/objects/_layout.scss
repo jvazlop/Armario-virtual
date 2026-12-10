@@ -1,0 +1,19 @@
+@use '../settings' as s;
+@use '../tools' as *;
+
+@layer objects {
+.o-layout {
+  display: grid;
+  min-block-size: 100vh;
+}
+
+.o-layout__main {
+  min-inline-size: 0;
+}
+
+@include from(s.$bp-tablet) {
+  .o-layout {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+}
+}

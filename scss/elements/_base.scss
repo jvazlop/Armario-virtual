@@ -1,0 +1,21 @@
+@layer elements {
+body {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+// Las páginas privadas se muestran una vez comprobada la sesión.
+[hidden],
+html[data-acceso="privado"] body {
+  display: none !important;
+}
+}

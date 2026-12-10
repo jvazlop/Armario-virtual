@@ -1,0 +1,196 @@
+@use '../settings' as s;
+@use '../tools' as *;
+
+@layer components {
+  .c-bienvenida,
+  .c-acceso {
+    display: grid;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    color-scheme: dark;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+  }
+
+  .c-bienvenida__panel {
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    text-align: center;
+
+    h1 {
+      max-inline-size: 26ch;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+
+  .c-bienvenida__logo {
+    inline-size: min(100%, 13rem);
+    block-size: auto;
+  }
+
+  .c-bienvenida__opciones {
+    inline-size: min(100%, 14rem);
+  }
+
+  .c-bienvenida__imagen,
+  .c-acceso__imagen {
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    color: var(--neutral-700);
+    background-color: var(--neutral-300);
+    text-align: center;
+    font-size: var(--font-size-caption);
+    overflow-wrap: anywhere;
+  }
+
+  .c-bienvenida__imagen {
+    min-block-size: 13rem;
+  }
+
+  .c-acceso {
+    --radio-panel: var(--space-6);
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      'panel panel'
+      'izquierda derecha';
+
+    .c-acceso__titulo {
+      @include visually-hidden;
+    }
+
+    .c-acceso__panel {
+      grid-area: panel;
+      place-self: center;
+      inline-size: min(calc(100% - var(--space-6)), 36rem);
+      min-inline-size: 0;
+      margin-block: var(--space-4);
+      padding: 0 0 var(--space-6);
+      border: 0;
+      border-radius: var(--radio-panel);
+    }
+
+    .c-formulario-acceso__navegacion {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      overflow: hidden;
+      border-radius: var(--radio-panel) var(--radio-panel) 0 0;
+      background-color: var(--color-surface-secondary);
+
+      a {
+        display: grid;
+        place-items: center;
+        min-block-size: 3.25rem;
+        padding: var(--space-2);
+        color: var(--color-text-primary);
+        text-align: center;
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+
+        &:focus-visible {
+          outline-offset: -3px;
+        }
+      }
+
+      .c-acceso__enlace-actual {
+        background-color: var(--color-surface);
+        font-weight: var(--font-weight-bold);
+        text-decoration-color: var(--color-accent);
+      }
+    }
+
+    .c-acceso__contenido {
+      margin-inline: clamp(0.75rem, 4vw, 2rem);
+    }
+
+    .c-campo {
+      gap: var(--space-1);
+
+      input {
+        min-inline-size: 0;
+        padding: var(--space-1) 0;
+        border: 0;
+        border-block-end: 1px solid color-mix(in srgb, var(--color-accent) 48%, var(--color-border));
+        border-radius: 0;
+      }
+
+      [data-tocado]:invalid {
+        border-block-end-color: var(--color-error);
+      }
+    }
+
+    input[type='checkbox'] {
+      accent-color: var(--color-accent);
+    }
+
+    .c-button[type='submit'] {
+      align-self: center;
+    }
+
+    .c-acceso__pie,
+    .c-acceso__separador {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-caption);
+    }
+
+    .c-acceso__pie {
+      text-align: center;
+    }
+
+    .c-acceso__separador {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+
+      &::before,
+      &::after {
+        flex: 1;
+        border-block-start: 1px solid var(--color-border);
+        content: '';
+      }
+    }
+
+    .c-acceso__social .c-button {
+      align-self: center;
+      max-inline-size: 20rem;
+    }
+  }
+
+  .c-acceso__imagen {
+    min-block-size: 7rem;
+  }
+
+  .c-acceso__imagen--izquierda {
+    grid-area: izquierda;
+    background-color: var(--neutral-200);
+  }
+
+  .c-acceso__imagen--derecha {
+    grid-area: derecha;
+  }
+
+  .c-acceso--gestion {
+    padding-block: var(--space-6);
+
+    .c-acceso__imagen {
+      display: none;
+    }
+  }
+
+  @include from(s.$bp-tablet) {
+    .c-bienvenida {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    }
+
+    .c-acceso {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr) minmax(0, 1fr);
+      grid-template-rows: 1fr;
+      grid-template-areas: 'izquierda panel derecha';
+    }
+  }
+}

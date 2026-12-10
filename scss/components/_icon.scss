@@ -1,0 +1,42 @@
+@layer components {
+.c-icon {
+  display: inline-block;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.c-icon--home {
+  --icon: url('../img/icons/home.svg');
+}
+
+.c-icon--add {
+  --icon: url('../img/icons/add.svg');
+}
+
+.c-icon--hanger {
+  --icon: url('../img/icons/hanger.svg');
+}
+
+.c-icon--star {
+  --icon: url('../img/icons/star.svg');
+}
+
+.c-icon--chat {
+  --icon: url('../img/icons/chat.svg');
+}
+
+.c-icon--profile {
+  --icon: url('../img/icons/profile.svg');
+}
+
+.c-icon--google {
+  --icon: url('../img/icons/google.svg');
+}
+
+.c-icon--apple {
+  --icon: url('../img/icons/apple.svg');
+}
+}

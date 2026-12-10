@@ -1,0 +1,85 @@
+@layer settings {
+@font-face {
+  font-family: "Jacques Francois";
+  src: url("https://fonts.gstatic.com/s/jacquesfrancois/v26/ZXu9e04ZvKeOOHIe1TMahbcIU2cgqcTgoA.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Itim";
+  src: url("https://fonts.gstatic.com/s/itim/v16/0nknC9ziJOYe8ANAkA.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+}
+
+$font-family-primary:   "Jacques Francois", serif;
+$font-family-secondary: "Itim", cursive;
+
+// display: 40px / 48px
+$font-size-display:      2.5rem;   // 40px
+$line-height-display:    1.2;     // 48px con 40px de fuente
+
+// heading-1: 32px / 40px
+$font-size-h1:           2rem;     // 32px
+$line-height-h1:         1.25;    // 40px con 32px de fuente
+
+// heading-2: 28px / 36px
+$font-size-h2:           1.75rem;  // 28px
+$line-height-h2:         1.285714; // 36px con 28px de fuente
+
+// heading-3: 20px / 28px
+$font-size-h3:           1.25rem;  // 20px
+$line-height-h3:         1.4;     // 28px con 20px de fuente
+
+// body: 16px / 24px
+$font-size-body:         1rem;     // 16px
+$line-height-body:       1.5;     // 24px con 16px de fuente
+
+// label: 14px / 20px
+$font-size-label:        0.875rem; // 14px
+$line-height-label:      1.428571; // 20px con 14px de fuente
+
+// caption: 14px / 20px
+$font-size-caption:      0.875rem; // 14px
+$line-height-caption:    1.428571; // 20px con 14px de fuente
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-bold:   700;
+
+@layer settings {
+:root {
+  --font-family-primary:   #{$font-family-primary};
+  --font-family-secondary: #{$font-family-secondary};
+
+  --font-size-display: #{$font-size-display};
+  --line-height-display: #{$line-height-display};
+
+  --font-size-h1: #{$font-size-h1};
+  --line-height-h1: #{$line-height-h1};
+
+  --font-size-h2: #{$font-size-h2};
+  --line-height-h2: #{$line-height-h2};
+
+  --font-size-h3: #{$font-size-h3};
+  --line-height-h3: #{$line-height-h3};
+
+  --font-size-body: #{$font-size-body};
+  --line-height-body: #{$line-height-body};
+
+  --font-size-label: #{$font-size-label};
+  --line-height-label: #{$line-height-label};
+
+  --font-size-caption: #{$font-size-caption};
+  --line-height-caption: #{$line-height-caption};
+
+  --font-weight-normal: #{$font-weight-normal};
+  --font-weight-medium: #{$font-weight-medium};
+  --font-weight-bold:   #{$font-weight-bold};
+}
+}

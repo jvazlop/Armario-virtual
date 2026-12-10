@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" data-acceso="privado">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElPerchero - ChatBot</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="img/logo.png" type="image/png">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body class="o-layout">
+
+    <aside class="c-sidebar">
+        <header class="c-sidebar__brand">
+            <a class="c-logo" href="index.html"><span class="c-logo__symbol"></span><span>ElPerchero</span></a>
+        </header>
+
+        <nav>
+            <ul class="c-sidebar__list">
+                <li><a class="c-sidebar__link" href="index.html"><span class="c-icon c-icon--home"></span>Inicio</a></li>
+                <li><a class="c-sidebar__link" href="armario.html"><span class="c-icon c-icon--hanger"></span>Armario</a></li>
+                <li><a class="c-sidebar__link" href="favoritos.html"><span class="c-icon c-icon--star"></span>Favoritos</a></li>
+                <li><a class="c-sidebar__link c-sidebar__link--actual" href="chatbot.html"><span class="c-icon c-icon--chat"></span>Chat bot<span class="c-sidebar__actual"> (página actual)</span></a></li>
+                <li><a class="c-sidebar__link" href="perfil.html"><span class="c-icon c-icon--profile"></span>Perfil</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="o-layout__main c-contenido">
+        <section class="o-container o-stack o-stack--lg">
+            <header class="cabecera-seccion">
+                <h1>ChatBot</h1>
+            </header>
+            <article class="c-chat o-stack o-stack--lg">
+                <header>
+                    <h2 class="u-subtitulo">Conversación de ejemplo</h2>
+                </header>
+                <ol class="c-chat__historial o-stack o-stack--md">
+                    <li class="c-mensaje c-mensaje--usuario">
+                        <p class="c-mensaje__texto"><strong>Usuario:</strong> ¿Qué me pongo hoy?</p>
+                    </li>
+                    <li class="c-mensaje c-mensaje--asistente">
+                        <p class="c-mensaje__texto"><strong>Asistente (ejemplo):</strong> Buenos días, hoy podrías ponerte este conjunto.</p>
+                    </li>
+                </ol>
+                <footer class="c-barra-envio">
+                    <label class="c-barra-envio__campo">
+                        Escribe un mensaje:
+                        <input type="text" id="mensaje" name="mensaje" placeholder="Mensaje">
+                    </label>
+                    <button class="c-button" type="button">Enviar mensaje</button>
+                </footer>
+                <p>Demostración: el mensaje no se envía al asistente ni obtiene respuesta.</p>
+            </article>
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" data-acceso="privado">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElPerchero - Detalle de Prenda</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="img/logo.png" type="image/png">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body class="o-layout">
+
+    <aside class="c-sidebar">
+        <header class="c-sidebar__brand">
+            <a class="c-logo" href="index.html"><span class="c-logo__symbol"></span><span>ElPerchero</span></a>
+        </header>
+
+        <nav>
+            <ul class="c-sidebar__list">
+                <li><a class="c-sidebar__link" href="index.html"><span class="c-icon c-icon--home"></span>Inicio</a></li>
+                <li><a class="c-sidebar__link c-sidebar__link--actual" href="armario.html"><span class="c-icon c-icon--hanger"></span>Armario<span class="c-sidebar__actual"> (página actual)</span></a></li>
+                <li><a class="c-sidebar__link" href="favoritos.html"><span class="c-icon c-icon--star"></span>Favoritos</a></li>
+                <li><a class="c-sidebar__link" href="chatbot.html"><span class="c-icon c-icon--chat"></span>Chat bot</a></li>
+                <li><a class="c-sidebar__link" href="perfil.html"><span class="c-icon c-icon--profile"></span>Perfil</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="o-layout__main c-contenido zona-principal">
+        <section class="o-container o-stack o-stack--lg">
+            <header class="cabecera-seccion">
+                <p><a href="armario.html">Volver al armario</a></p>
+                <h1>Detalle de prenda</h1>
+            </header>
+            <output id="estado-detalle"></output>
+            <article id="detalle-prenda" class="c-detalle-prenda o-grid o-grid--cols-1 o-grid--cols-2-tablet" hidden>
+                <figure class="c-detalle-prenda__imagen">
+                    <span id="insignia-favorito" class="c-detalle-prenda__insignia" title="Prenda favorita" hidden>★</span>
+                    <figcaption>Imagen de la prenda pendiente de añadir.</figcaption>
+                </figure>
+                <section class="o-stack o-stack--md">
+                    <header>
+                        <h2 id="nombre-prenda">Chaqueta de ejemplo</h2>
+                    </header>
+                    <section>
+                        <h3>Tipo de prenda:</h3>
+                        <p id="categoria-prenda">Chaqueta</p>
+                    </section>
+                    <p id="descripcion-prenda">Estado de ejemplo; no se guarda.</p>
+                    <dl id="propiedades-prenda" class="o-grid o-grid--cols-2 c-detalle-prenda__propiedades" hidden>
+                        <dt>Color</dt>
+                        <dd id="detalle-color"></dd>
+                        <dt>Talla</dt>
+                        <dd id="detalle-talla"></dd>
+                        <dt>Marca</dt>
+                        <dd id="detalle-marca"></dd>
+                        <dt>Temporada</dt>
+                        <dd id="detalle-temporada"></dd>
+                        <dt>Favorita</dt>
+                        <dd id="detalle-favorita"></dd>
+                    </dl>
+                    <label id="favorito-ejemplo" class="c-favorito c-detalle-prenda__favorito">
+                        <input class="c-favorito__input" type="checkbox" name="favorita" checked>
+                        <span>Favorito</span>
+                        <span class="c-favorito__sin-marcar">☆</span>
+                        <span class="c-favorito__marcada">★</span>
+                    </label>
+                    <p id="acciones-detalle" class="c-detalle-prenda__acciones" hidden>
+                        <a class="c-button c-button--ghost" href="armario.html">Volver al armario</a>
+                        <button class="c-button" type="button" id="alternar-favorito">Añadir a favoritos</button>
+                    </p>
+                </section>
+            </article>
+        </section>
+    </main>
+
+</body>
+</html>

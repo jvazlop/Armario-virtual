@@ -1,0 +1,66 @@
+@use '../tools' as *;
+
+@layer components {
+  .c-favorito {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    color: var(--color-primary);
+    background-color: var(--color-surface);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-body);
+    line-height: 1;
+
+    &:hover {
+      background-color: var(--color-surface-secondary);
+    }
+  }
+
+  .c-favorito--compacto {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    justify-self: end;
+    gap: 0;
+    padding: 0;
+    color: var(--color-accent);
+    background: transparent;
+    border: 0;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+
+  .c-favorito__texto {
+    @include visually-hidden;
+  }
+
+  .c-favorito__input {
+    @include visually-hidden;
+  }
+
+  .c-favorito__sin-marcar,
+  .c-favorito__marcada {
+    font-size: var(--font-size-h2);
+  }
+
+  .c-favorito:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .c-favorito__marcada,
+  .c-favorito__input:checked ~ .c-favorito__sin-marcar {
+    display: none;
+  }
+
+  .c-favorito__input:checked ~ .c-favorito__marcada {
+    display: inline;
+  }
+}
