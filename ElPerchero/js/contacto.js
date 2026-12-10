@@ -38,9 +38,8 @@ function init() {
     campo.addEventListener('change', () => validarCampo(campo, campo.id));
     campo.addEventListener('blur', () => validarCampo(campo, campo.id));
     campo.addEventListener('input', () => {
-      campo.dataset.tocado = 'true';
       if (campo.id === 'mensaje-contacto') actualizarContador();
-      validarCampo(campo, campo.id);
+      if (campo.dataset.tocado === 'true') validarCampo(campo, campo.id);
     });
   });
 
@@ -68,15 +67,22 @@ async function cargarAyuda() {
 function cargarCookie() {
   const nombre = obtenerCookie('contacto_nombre');
   const correo = obtenerCookie('contacto_correo');
+  const telefono = obtenerCookie('contacto_telefono');
   if (nombre) campos.nombre.value = nombre;
   if (correo) campos.correo.value = correo;
+  if (telefono) campos.telefono.value = telefono;
 }
 
-function establecerCookie(nombre, correo) {
+function establecerCookie(nombre, correo, telefono) {
   const fecha = new Date();
   fecha.setDate(fecha.getDate() + 30);
   document.cookie = `contacto_nombre=${encodeURIComponent(nombre)}; expires=${fecha.toUTCString()}; path=/`;
   document.cookie = `contacto_correo=${encodeURIComponent(correo)}; expires=${fecha.toUTCString()}; path=/`;
+  if (telefono) {
+    document.cookie = `contacto_telefono=${encodeURIComponent(telefono)}; expires=${fecha.toUTCString()}; path=/`;
+  } else {
+    document.cookie = 'contacto_telefono=; Max-Age=0; path=/';
+  }
 }
 
 function obtenerCookie(nombre) {
@@ -105,16 +111,16 @@ function validarCampo(campo, idCampo) {
     switch (idCampo) {
     case 'nombre-contacto':
       error = validarRequerido(valor);
+      if (!error && valor.trim().length < campo.minLength) {
+        error = `Introduce al menos ${campo.minLength} caracteres`;
+      }
       break;
     case 'correo-contacto':
       error = validarEmail(valor);
       break;
     case 'telefono-contacto':
-      if (campos.llamar.checked) {
-        error = validarRequerido(valor);
-      } else {
-        error = validarTelefono(valor);
-      }
+      error = validarTelefono(valor);
+      if (campos.llamar.checked) error = validarRequerido(valor) || error;
       break;
     case 'motivo-contacto':
       error = validarRequerido(valor);
@@ -201,7 +207,7 @@ async function manejarSubmit(e) {
   const mensaje = {
     nombre: campos.nombre.value.trim(),
     correo: campos.correo.value.trim(),
-    telefono: campos.telefono.value.trim(),
+    telefono: campos.telefono.value.trim().replace(/[ -]/g, ''),
     motivo: campos.motivo.value,
     llamar: campos.llamar.checked,
     texto: campos.mensaje.value.trim(),
@@ -219,7 +225,7 @@ async function manejarSubmit(e) {
     boton.disabled = false;
   }
   estado.textContent = 'Mensaje enviado.';
-  establecerCookie(mensaje.nombre, mensaje.correo);
+  establecerCookie(mensaje.nombre, mensaje.correo, mensaje.telefono);
 
   form.reset();
   actualizarContador();

@@ -167,6 +167,9 @@ async function manejarSubmit(e) {
     terminos: campos.terminos.checked,
     notificaciones: campos.notificaciones.checked
   };
+  if (!modoEdicion && campos.contrasena.value) {
+    dato.contrasena = campos.contrasena.value;
+  }
 
   boton.disabled = true;
   estado.textContent = 'Guardando...';

@@ -56,6 +56,7 @@
                 <li><a href="favoritos.html">Favoritos</a></li>
                 <li><a href="ayuda-soporte.html">Ayuda y soporte</a></li>
                 <li><a href="configuracion.html">Configuración</a></li>
+                <li><button type="button" class="opcion-cerrar-sesion">Cerrar sesión</button></li>
             </ul>
         </nav>
 
@@ -65,10 +66,17 @@
     <script type="module">
       import { renderizarMenu, marcarNavActivo } from './js/ui.js';
       import { MENU_ITEMS } from './js/nav-items.js';
+      import { obtenerValor, borrarValor } from './js/sesion.js';
 
       const menuUl = document.querySelector('.menu ul');
       renderizarMenu(menuUl, MENU_ITEMS);
       marcarNavActivo('perfil.html');
+      const botonCerrarSesion = document.querySelector('.opcion-cerrar-sesion');
+      botonCerrarSesion.hidden = !obtenerValor('sesion')?.usuario;
+      botonCerrarSesion.addEventListener('click', () => {
+        borrarValor('sesion');
+        window.location.href = 'login.html';
+      });
 
     </script>
 

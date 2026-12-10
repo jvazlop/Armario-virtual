@@ -81,9 +81,10 @@ export function validarTelefono(valor) {
     return null;
   }
 
-  const telefonoRegex = /^\+?[0-9]{7,}$/;
-  if (!telefonoRegex.test(valor.trim())) {
-    return 'Introduce un número de teléfono válido (+ y números, sin espacios)';
+  const telefono = valor.trim();
+  const telefonoRegex = /^\+?[0-9](?:[ -]?[0-9]){6,}$/;
+  if (!telefonoRegex.test(telefono)) {
+    return 'Introduce al menos 7 dígitos. Puedes usar espacios o guiones y un + al principio';
   }
   return null;
 }
