@@ -1,7 +1,5 @@
 # Changelog
 
-
-
 ## No recuerdo la fecha
 ## Uso de IA
 - **Objetivo:** Creación de los User personas en base a la encuesta a 12 personas.
