@@ -1,5 +1,5 @@
 import { obtenerPorId } from './almacen.js';
-import { esperarCambiosFavorito, guardarFavorito, obtenerCategorias } from './estado.js';
+import { esperarCambiosPrendas, guardarFavorito, obtenerCategorias } from './estado.js';
 import { mostrarImagen } from './ui.js';
 
 export async function montar({ principal, parametros, signal }) {
@@ -18,7 +18,7 @@ export async function montar({ principal, parametros, signal }) {
     estado.textContent = 'Cargando prenda…';
     let prenda;
     try {
-      await esperarCambiosFavorito();
+      await esperarCambiosPrendas();
       if (signal?.aborted) return;
       const [dato, categorias] = await Promise.all([
         obtenerPorId('prendas', id, signal),

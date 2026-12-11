@@ -1,7 +1,7 @@
-import { actualizar, obtenerTodos } from './almacen.js';
+import { actualizar, crear, obtenerTodos } from './almacen.js';
 
 let categorias;
-const cambiosFavorito = new Set();
+const cambiosPrendas = new Set();
 
 export function obtenerCategorias() {
   categorias ??= obtenerTodos('categorias').catch(error => {
@@ -11,16 +11,23 @@ export function obtenerCategorias() {
   return categorias;
 }
 
-export async function guardarFavorito(id, favorita) {
-  const cambio = actualizar('prendas', id, { favorita });
-  cambiosFavorito.add(cambio);
+async function registrarCambio(cambio) {
+  cambiosPrendas.add(cambio);
   try {
     return await cambio;
   } finally {
-    cambiosFavorito.delete(cambio);
+    cambiosPrendas.delete(cambio);
   }
 }
 
-export function esperarCambiosFavorito() {
-  return Promise.allSettled(cambiosFavorito);
+export function guardarFavorito(id, favorita) {
+  return registrarCambio(actualizar('prendas', id, { favorita }));
+}
+
+export function guardarPrenda(prenda) {
+  return registrarCambio(crear('prendas', prenda));
+}
+
+export function esperarCambiosPrendas() {
+  return Promise.allSettled(cambiosPrendas);
 }

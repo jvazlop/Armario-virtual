@@ -7,6 +7,7 @@ export const rutas = {
   '/usuarios': { archivo: 'usuarios.html', privada: true, cargar: () => import('./usuarios.js') },
   '/armario': { archivo: 'armario.html', privada: true, cargar: () => import('./armario.js') },
   '/favoritos': { archivo: 'favoritos.html', privada: true, modo: 'favoritos', cargar: () => import('./armario.js') },
+  '/anadir-prenda': { archivo: 'anadir-prenda.html', privada: true, cargar: () => import('./anadir-prenda.js') },
   '/prendas': { archivo: 'prendaespecifica.html', privada: true, cargar: () => import('./detalle.js') },
   '/chatbot': { archivo: 'chatbot.html', privada: true }
 };

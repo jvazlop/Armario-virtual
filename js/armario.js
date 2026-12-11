@@ -1,5 +1,5 @@
 import { obtenerTodos } from './almacen.js';
-import { esperarCambiosFavorito, guardarFavorito, obtenerCategorias } from './estado.js';
+import { esperarCambiosPrendas, guardarFavorito, obtenerCategorias } from './estado.js';
 import { renderizarListadoPrendas } from './ui.js';
 
 export async function montar({ principal, modo, signal, enlace }) {
@@ -27,7 +27,7 @@ export async function montar({ principal, modo, signal, enlace }) {
     }
     estado.textContent = 'Cargando prendas…';
     try {
-      await esperarCambiosFavorito();
+      await esperarCambiosPrendas();
       if (signal?.aborted || peticion !== ultimaPeticion) return;
       const prendas = await obtenerTodos('prendas', parametros, signal);
       if (signal?.aborted || peticion !== ultimaPeticion) return;
