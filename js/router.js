@@ -1,5 +1,5 @@
 import { mostrarPantalla } from './layout.js';
-import { adaptarEnlaces, rutas } from './rutas.js';
+import { adaptarEnlaces, enlaceSpa, rutas } from './rutas.js';
 import { obtenerSesion } from './sesion.js';
 
 export class Router {
@@ -25,7 +25,10 @@ export class Router {
   }
 
   #revisarAcceso() {
-    if (obtenerSesion()) return;
+    if (obtenerSesion()) {
+      if (rutas[this.#rutaActual()]?.soloInvitados) this.#resolver();
+      return;
+    }
     if (document.body.classList.contains('o-layout')) {
       document.documentElement.dataset.acceso = 'privado';
     }
@@ -39,11 +42,20 @@ export class Router {
     const ruta = this.#rutaActual();
     const destino = Object.hasOwn(rutas, ruta) ? rutas[ruta] : null;
 
+    if (!obtenerSesion() && document.body.classList.contains('o-layout')) {
+      document.documentElement.dataset.acceso = 'privado';
+    }
+
     if (destino?.privada && !obtenerSesion()) {
       document.documentElement.dataset.acceso = 'privado';
       location.replace(ruta === '/' && location.pathname === '/' && !location.hash
         ? '#/bienvenida'
-        : '/login.html');
+        : '#/login');
+      return;
+    }
+
+    if (destino?.soloInvitados && obtenerSesion()) {
+      location.replace('#/');
       return;
     }
 
@@ -56,14 +68,24 @@ export class Router {
       const pantalla = ruta === '/'
         ? { ...this.#inicio, principal: this.#inicio.principal.cloneNode(true) }
         : await this.#cargar(destino.archivo, visita.signal);
+      const controlador = await destino.cargar?.();
       if (visita.signal.aborted || ruta !== this.#rutaActual()) return;
-      if (destino.privada && !obtenerSesion()) {
+      if ((destino.privada && !obtenerSesion()) || (destino.soloInvitados && obtenerSesion())) {
         this.#resolver();
         return;
       }
 
       adaptarEnlaces(pantalla.principal);
       mostrarPantalla(pantalla, ruta);
+      await controlador?.montar({
+        principal: pantalla.principal,
+        signal: visita.signal,
+        navegar: enlace => {
+          if (!visita.signal.aborted && ruta === this.#rutaActual()) {
+            location.replace(enlaceSpa(enlace) ?? enlace);
+          }
+        }
+      });
     } catch {
       if (!visita.signal.aborted && ruta === this.#rutaActual()) {
         this.#mostrarError('No se pudo cargar la pantalla', ruta, true);

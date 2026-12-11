@@ -1,4 +1,4 @@
-import { obtenerSesion, cerrarSesion } from './sesion.js';
+import { obtenerSesion } from './sesion.js';
 import { Router } from './router.js';
 
 const entrada = location.pathname.endsWith('/');
@@ -46,6 +46,7 @@ if (document.documentElement.hasAttribute('data-spa')) {
   }
   const modulos = {
     'login.html': () => import('./login-form.js'),
+    'perfil.html': () => import('./perfil.js'),
     'registro.html': () => import('./registro.js'),
     'armario.html': () => import('./armario.js'),
     'favoritos.html': () => import('./armario.js'),
@@ -54,13 +55,10 @@ if (document.documentElement.hasAttribute('data-spa')) {
     'usuarios.html': () => import('./usuarios.js'),
     'ayuda-soporte.html': () => import('./contacto.js')
   };
-  await modulos[pagina]?.();
-
-  if (pagina === 'perfil.html') {
-    const sesion = obtenerSesion();
-    document.querySelector('#nombre-perfil').textContent = sesion.usuario;
-    document.querySelector('#correo-perfil').textContent = sesion.correo;
-    document.querySelector('#avatar-perfil').textContent = sesion.usuario.slice(0, 2).toUpperCase();
-    document.querySelector('.opcion-cerrar-sesion').addEventListener('click', cerrarSesion);
-  }
+  const controlador = await modulos[pagina]?.();
+  await controlador?.montar?.({
+    principal: document.querySelector('body > main'),
+    parametros,
+    navegar: enlace => location.replace(enlace)
+  });
 }
