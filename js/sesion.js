@@ -30,9 +30,3 @@ export function cerrarSesion() {
   localStorage.removeItem(CLAVE);
   location.replace('login.html');
 }
-
-export async function resumirContrasena(contrasena) {
-  const bytes = new TextEncoder().encode(contrasena);
-  const resumen = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(resumen), byte => byte.toString(16).padStart(2, '0')).join('');
-}

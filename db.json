@@ -253,22 +253,13 @@
   ],
   "usuarios": [
     {
-      "usuario": "sadasdasdasda",
+      "usuario": "armario-demo",
       "correo": "armario@example.com",
-      "fechaNacimiento": "2001-01-12",
+      "fechaNacimiento": "2000-01-01",
       "terminos": true,
-      "notificaciones": true,
-      "contrasenaHash": "fa79617b33b61ca39d46be61e83a0db8aa09f3f9b3d72415187c9287d869d59d",
+      "notificaciones": false,
+      "contrasenaHash": "edc59aed4e63b47531ec5003a53e4a2b:5c2b997491471dea3bd65469cb48cc0eb23970f6f417ff77cd881a93735928e7184f0c2a6e0e2177c6d117f60662446efef49bc105346e037d2ec8135491ebc3",
       "id": 1
-    },
-    {
-      "usuario": "asdasd",
-      "correo": "dsada@gmail.com",
-      "fechaNacimiento": "2004-01-12",
-      "terminos": true,
-      "notificaciones": true,
-      "contrasenaHash": "021490258c3137ae531b732e2d79951f312d14f403a62739ae43c9e602bb4593",
-      "id": 2
     }
   ],
   "mensajes": []

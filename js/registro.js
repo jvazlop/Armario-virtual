@@ -1,5 +1,5 @@
 import { obtenerTodos, obtenerPorId, crear, actualizar } from './almacen.js';
-import { obtenerSesion, guardarSesion, actualizarSesion, resumirContrasena } from './sesion.js';
+import { obtenerSesion, guardarSesion, actualizarSesion } from './sesion.js';
 import {
   validarRequerido, validarEmail, validarPassword, validarRepetirPassword,
   validarFechaNacimiento, validarCheckbox
@@ -116,7 +116,7 @@ form.addEventListener('submit', async evento => {
       return;
     }
 
-    if (!edicion) dato.contrasenaHash = await resumirContrasena(campos.contrasena.value);
+    if (!edicion) dato.contrasena = campos.contrasena.value;
     const usuario = edicion ? await actualizar('usuarios', id, dato) : await crear('usuarios', dato);
     if (edicion && String(obtenerSesion()?.id) === id) actualizarSesion(usuario);
     if (!gestion) guardarSesion(usuario);

@@ -1,5 +1,5 @@
-import { obtenerTodos } from './almacen.js';
-import { guardarSesion, resumirContrasena } from './sesion.js';
+import { crear } from './almacen.js';
+import { guardarSesion } from './sesion.js';
 import { validarRequerido } from './validacion.js';
 
 const form = document.querySelector('#form-login');
@@ -34,22 +34,13 @@ form.addEventListener('submit', async evento => {
   boton.disabled = true;
   estado.textContent = 'Comprobando usuario…';
   try {
-    const [porNombre, porCorreo, resumen] = await Promise.all([
-      obtenerTodos('usuarios', { usuario: identificador }),
-      obtenerTodos('usuarios', { correo: identificador }),
-      resumirContrasena(contrasena)
-    ]);
-    const usuario = [...porNombre, ...porCorreo].find(item =>
-      item.contrasenaHash ? item.contrasenaHash === resumen : item.contrasena === contrasena
-    );
-    if (!usuario) {
-      estado.textContent = 'El usuario, correo o contraseña no son correctos.';
-      return;
-    }
+    const usuario = await crear('sesion', { identificador, contrasena });
     guardarSesion(usuario, form.elements.recordarme.checked);
     location.replace('index.html');
-  } catch {
-    estado.textContent = 'No se pudo iniciar sesión. Comprueba que la API de demostración está activa.';
+  } catch (error) {
+    estado.textContent = error.status === 401
+      ? 'El usuario, correo o contraseña no son correctos.'
+      : 'No se pudo iniciar sesión. Comprueba que la API de demostración está activa.';
   } finally {
     boton.disabled = false;
   }

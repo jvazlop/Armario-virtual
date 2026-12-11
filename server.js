@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import jsonServer from 'json-server';
+import { configurarUsuarios } from './server/usuarios.js';
 
 const raiz = fileURLToPath(new URL('.', import.meta.url));
 const app = jsonServer.create();
@@ -28,9 +29,10 @@ app.get(archivosPublicos, (req, res, next) => {
 });
 
 api.render = (_req, res) => res.json(res.locals.data);
+configurarUsuarios(app, api.db, jsonServer.bodyParser);
 
 // Exponer solo las colecciones de la demo. JSON Server también incluye /db y relaciones.
-app.all(/^\/(?:prendas|categorias|mensajes|usuarios)(?:\/[^/]+)?\/?$/, (req, res, next) => {
+app.all(/^\/(?:prendas|categorias|mensajes)(?:\/[^/]+)?\/?$/, (req, res, next) => {
   if ('_embed' in req.query || '_expand' in req.query || req.get('X-HTTP-Method-Override')) {
     return res.status(400).json({ error: 'Petición no admitida.' });
   }
