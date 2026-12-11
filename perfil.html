@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-acceso="privado">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ElPerchero - Perfil</title>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="img/logo.png" type="image/png">
+    <script type="module" src="js/main.js"></script>
 </head>
 <body class="o-layout">
 
@@ -31,22 +33,23 @@
             </header>
             <article class="c-perfil">
                 <figure class="c-perfil__avatar">
-                    <span>PE</span>
+                    <span id="avatar-perfil"></span>
                 </figure>
                 <dl class="c-perfil__datos">
                     <dt>Nombre:</dt>
-                    <dd>Persona de ejemplo</dd>
+                    <dd id="nombre-perfil"></dd>
                     <dt>Correo:</dt>
-                    <dd>persona@example.com</dd>
+                    <dd id="correo-perfil"></dd>
                 </dl>
             </article>
             <section class="o-stack o-stack--sm">
                 <h2 class="u-subtitulo">Opciones de cuenta</h2>
                 <ul class="c-perfil__opciones o-grid o-grid--cols-1 o-grid--cols-2-tablet">
                     <li><a class="c-opcion-perfil" href="favoritos.html"><span class="c-icon c-icon--star c-opcion-perfil__icono"></span>Favoritos</a></li>
-                    <li><button class="c-opcion-perfil" type="button" disabled><span class="c-opcion-perfil__icono">?</span>Ayuda y soporte</button></li>
+                    <li><a class="c-opcion-perfil" href="ayuda-soporte.html"><span class="c-opcion-perfil__icono">?</span>Ayuda y soporte</a></li>
+                    <li><a class="c-opcion-perfil" href="usuarios.html"><span class="c-icon c-icon--profile c-opcion-perfil__icono"></span>Usuarios</a></li>
                     <li><button class="c-opcion-perfil" type="button" disabled><span class="c-opcion-perfil__icono">⚙</span>Configuración</button></li>
-                    <li><button class="c-opcion-perfil" type="button" disabled><span class="c-opcion-perfil__icono">↪</span>Cerrar sesión</button></li>
+                    <li><button class="c-opcion-perfil opcion-cerrar-sesion" type="button"><span class="c-opcion-perfil__icono">↪</span>Cerrar sesión</button></li>
                 </ul>
             </section>
             <figure class="c-perfil__imagen-armario">

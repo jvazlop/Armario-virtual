@@ -1,12 +1,129 @@
 # Armario-virtual
 
-## Demo
-- **GitHub Pages:** https://jvazlop.github.io/Armario-virtual/
+## Puesta en marcha
+
+Desde la raíz del proyecto, con Node.js 24 y npm instalados:
+
+```bash
+npm ci
+npm start
+```
+
+Abre [http://localhost:3000/](http://localhost:3000/). Sin sesión se muestra Bienvenida, donde puedes elegir iniciar sesión o registrarte. Con una sesión activa se abre directamente Inicio. Puedes usar la cuenta de prueba:
+
+- Usuario: `armario-demo`
+- Correo alternativo: `armario@example.com`
+- Contraseña: `ArmarioDemo1`
+
+`npm start` sirve el frontend y la API con JSON Server `0.17.4` en el mismo puerto. El servidor escucha en `0.0.0.0` y usa `PORT` si está definida o `3000` en local. Las peticiones del navegador son relativas al mismo sitio.
+
+La demo parte de 18 prendas precargadas. Los registros, las prendas añadidas, los cambios en favoritos y los mensajes de soporte se guardan en `db.json` y se conservan al reiniciar en local. Si editas el archivo a mano, reinicia el servidor para cargar los cambios. GitHub Pages no ejecuta esta API.
+
+Para comprobar JavaScript, ejecuta `npm run lint`. Para recompilar SCSS, usa `npm run sass`, `npm run sass:watch` para recompilación automática, o `npm run sass:prod` para la salida minificada.
+
+## Despliegue en Render
+
+Cuando quieras desplegar, sube `feat/render-deployment` a GitHub (`git push -u origin feat/render-deployment`). En Render, elige **New → Web Service → Git Provider**, conecta el repositorio y rellena estos campos:
+
+| Campo en Render | Valor |
+|---|---|
+| Repository | `jvazlop/Armario-virtual` |
+| Name | `elperchero` (si está disponible) |
+| Language / Runtime | `Node` |
+| Branch | `feat/render-deployment` |
+| Region | `Frankfurt (EU Central)` |
+| Root Directory | Déjalo vacío: `package.json` está en la raíz. |
+| Build Command | `npm ci --omit=dev` |
+| Start Command | `npm start` |
+| Instance Type | `Free` |
+| Environment Variables | `NODE_VERSION` = `24.21.0`. Render proporciona `PORT` (`10000` por defecto). |
+| Health Check Path (Advanced) | `/` |
+| Auto-Deploy | `Off`, para decidir cuándo volver a desplegar. |
+
+El CSS compilado ya está en el repositorio. Usa un solo Web Service, sin servicios adicionales ni disco. Tras pulsar **Deploy Web Service** y ver el estado **Live**, abre la URL HTTPS `*.onrender.com` que indica Render y comparte ese enlace con el profesor.
+
+El plan [Free](https://render.com/docs/free#free-web-services) usa almacenamiento temporal. **Al reiniciar, suspender (también por inactividad) o redesplegar se pierden las altas, las prendas añadidas, los cambios en favoritos y los mensajes.** El servicio vuelve a partir del `db.json` del commit desplegado. Render pausa el servicio tras 15 minutos sin tráfico; la primera visita después de la pausa puede tardar alrededor de un minuto.
+
+Usa solo datos ficticios: correos de `example.com`, fechas de prueba, imágenes de muestra y contraseñas exclusivas de la demo. Los registros de usuarios (nombre, correo y fecha de nacimiento), las prendas y los mensajes son compartidos y consultables a través de la API. El inicio de sesión no protege esas operaciones ni separa los datos por visitante. El servidor no publica `db.json`, `/db`, `.git`, `.env` ni archivos de configuración.
 
 ## Descripción
 
-Este proyecto consiste en diseñar una aplicación de armario virtual que permita organizar las prendas de ropa y crear combinaciones mediante IA.
-La idea es ayudar a las personas a aprovechar mejor la ropa que ya tienen, descubrir nuevas combinaciones y perder menos tiempo decidiendo qué ponerse.
+ElPerchero es un armario virtual para organizar tus prendas y aprovechar mejor la ropa que ya tienes. La demo permite consultar, añadir y marcar prendas como favoritas. Recomendar combinaciones con IA sigue pendiente.
+
+## Backlog
+
+| Prioridad | Funcionalidad | Qué hace ahora | Estado |
+|---|---|---|---|
+| Alta | Listado de prendas | Cuadrícula con tarjetas que enlazan a una ficha independiente. | Implementada |
+| Alta | Añadir prenda | Formulario con imagen y datos de la prenda, disponible con sesión iniciada. | Implementada |
+| Alta | Editar y eliminar prendas | La ficha permite cambiar el favorito, pero no editar ni borrar la prenda. | Pendiente |
+| Alta | Favoritos | Se pueden marcar y desmarcar desde las tarjetas o la ficha. Favoritos muestra las prendas marcadas. | Implementada |
+| Media | Filtro por categoría | El selector filtra las prendas por tipo. | Implementada |
+| Media | Búsqueda | El listado consulta la API al escribir. | Implementada |
+| Media | Ordenación | La API ordena las prendas por nombre de A a Z o al revés. | Implementada |
+| Media | API de demostración | `json-server` guarda prendas, categorías, usuarios y mensajes en `db.json`. | Implementada |
+| Media | Registro e inicio de sesión | Acceso con nombre de usuario **o** correo y contraseña. La sesión se puede cerrar desde Perfil. | Implementada |
+| Media | Gestión de usuarios | Listado, alta, edición y borrado con confirmación. | Implementada |
+| Baja | Ayuda y contacto | Carga `ayuda.txt` y permite enviar, consultar y borrar mensajes en la demo. | Implementada |
+| Baja | ChatBot de conjuntos | Conversación de ejemplo y barra de envío; no llama a una IA. | Pendiente |
+| Baja | Perfil | Muestra los datos de la sesión y da acceso a Favoritos, Ayuda y Usuarios. Configuración está desactivada. | Parcial |
+| Baja | Navegación sin recargas (SPA) | La aplicación navega entre páginas HTML. | Pendiente |
+
+## Mapa de pantallas
+
+| Vista | Ruta | Qué muestra |
+|---|---|---|
+| Bienvenida | `bienvenida.html` | Entrada a Iniciar sesión o Registrarse. |
+| Inicio | `index.html` | Foto del armario y cuatro accesos rápidos: Añadir prenda, Armario, ChatBot y Favoritos. |
+| Armario | `armario.html` | Prendas, búsqueda, filtro por categoría y orden por nombre. |
+| Detalle | `prendaespecifica.html?id=X` | Ficha enlazada desde Armario o Favoritos: imagen, nombre, categoría, color, talla, marca, temporada, descripción y favorito. |
+| Favoritos | `favoritos.html` | Prendas marcadas como favoritas. |
+| Añadir prenda | `anadir-prenda.html` | Formulario con imagen JPG, PNG o WebP de hasta 1 MB y los datos de la prenda, incluido si es favorita. |
+| ChatBot | `chatbot.html` | Conversación de ejemplo y barra de envío de demostración. |
+| Perfil | `perfil.html` | Nombre, correo, Favoritos, Ayuda, Usuarios y Cerrar sesión. Configuración aparece desactivada. |
+| Iniciar sesión | `login.html` | Nombre de usuario o correo, contraseña y opción «Recordarme». |
+| Registro | `registro.html` | Alta con validaciones. El mismo formulario se reutiliza para gestionar usuarios. |
+| Usuarios | `usuarios.html` | Listado con opciones de registro, edición y borrado. |
+| Ayuda y soporte | `ayuda-soporte.html` | Texto de ayuda, formulario de contacto e historial de mensajes. |
+| Componentes | `componentes.html` | Catálogo de componentes con ejemplos en claro y oscuro. |
+
+## Hito 2 · Formularios
+
+Registro y Contacto usan `novalidate` para que JavaScript gestione la validación y muestre los mensajes junto a cada campo. Las reglas comunes están en `js/validacion.js`.
+
+### Mapa de validación
+
+| Formulario | Campo | Regla | Mensaje o indicación de error |
+|---|---|---|---|
+| Registro | Nombre de usuario | Obligatorio, de 3 a 30 caracteres. | «Este campo es obligatorio» o «Usa entre 3 y 30 caracteres». |
+| Registro | Correo electrónico | Obligatorio, con formato válido. | «Introduce un correo electrónico válido» si el formato no es correcto. |
+| Registro | Contraseña | Obligatoria, al menos 8 caracteres, una mayúscula y un número. | Se indica qué condición falta. |
+| Registro | Confirmar contraseña | Obligatoria y debe coincidir con la contraseña. | «Las contraseñas no coinciden» si son distintas. |
+| Registro | Fecha de nacimiento | Obligatoria, válida, no futura y edad mínima de 14 años. | Se indica si la fecha no es válida, es futura o no alcanza la edad mínima. |
+| Registro | Términos y condiciones | Hay que marcar la casilla. | «Este campo es obligatorio». |
+| Registro | Notificaciones | Casilla opcional. | — |
+| Contacto | Nombre | Obligatorio, de 2 a 50 caracteres. | Se indica si falta el nombre o no tiene la longitud permitida. |
+| Contacto | Correo | Obligatorio, con formato válido. | «Introduce un correo electrónico válido» si el formato no es correcto. |
+| Contacto | Teléfono | Obligatorio si se marca «Prefiero que me llaméis». Si se rellena, admite al menos 7 dígitos, espacios o guiones y un `+` inicial. | Se indica si falta el teléfono o si el formato no es válido. |
+| Contacto | Motivo | Hay que seleccionar una opción del desplegable. | Se pide seleccionar un motivo. |
+| Contacto | Mensaje | Obligatorio, de 10 a 500 caracteres. | Se avisa si tiene menos de 10 o más de 500 caracteres. |
+
+### Qué está hecho y qué queda por comprobar
+
+- Registro comprueba si el nombre o el correo ya están en uso. El mismo formulario permite editar un usuario y carga sus datos sin volver a pedir la contraseña. La vista Usuarios pide confirmación antes de borrar.
+- Contacto incluye un contador de caracteres. Tras enviar un mensaje, guarda en cookies el nombre, el correo y, si se indicó, el teléfono durante 30 días para rellenarlos en la siguiente visita.
+- Lo más delicado es validar el teléfono solo cuando corresponda y conservar los datos al cambiar entre alta y edición. Falta completar la revisión de casos de error y del flujo de edición y borrado.
+
+## Hito 3 · API y sesión
+
+`js/almacen.js` reúne las operaciones para consultar, crear, actualizar y borrar datos usando `fetch`. Las prendas, los usuarios y los mensajes se guardan en `db.json`, así que los cambios pueden verse desde otro navegador conectado a la misma API. Las operaciones son asíncronas: el código espera la respuesta con `await` y maneja los fallos con `try/catch`.
+
+- **`POST /mensajes`** envía los datos de contacto como JSON. La API devuelve el mensaje guardado con su identificador.
+- **`GET ayuda.txt`** pide un archivo estático y lee la respuesta como texto.
+
+Después de registrarte, la aplicación inicia sesión automáticamente. Si ya tienes cuenta, puedes entrar con el nombre de usuario o el correo y tu contraseña. La sesión se guarda en `sessionStorage` por defecto y en `localStorage` con «Recordarme». Ese almacenamiento conserva la sesión del navegador; los datos de la aplicación se guardan a través de la API.
+
+`POST /sesion` comprueba la contraseña en el servidor y devuelve solo el identificador de usuario, el nombre y el correo para la sesión del navegador. Las cuentas nuevas guardan un hash scrypt con sal en `db.json`; las respuestas de la API no incluyen contraseñas ni hashes. Las cuentas de copias locales antiguas siguen siendo compatibles.
 
 ## Enlaces del proyecto
 

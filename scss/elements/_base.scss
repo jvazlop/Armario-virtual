@@ -12,4 +12,10 @@ body {
 :root {
   color-scheme: light dark;
 }
+
+// Las páginas privadas se muestran una vez comprobada la sesión.
+[hidden],
+html[data-acceso="privado"] body {
+  display: none !important;
+}
 }

@@ -60,14 +60,14 @@
 @layer settings {
   @font-face {
     font-family: "Jacques Francois";
-    src: url("https://fonts.gstatic.com/s/jacquesfrancois/v26/ZXu9e04ZvKeOOHIe1TMahbcIU2cgqcTgoA.woff2") format("woff2");
+    src: url("../fonts/jacques-francois.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
   }
   @font-face {
     font-family: "Itim";
-    src: url("https://fonts.gstatic.com/s/itim/v16/0nknC9ziJOYe8ANAkA.woff2") format("woff2");
+    src: url("../fonts/itim.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
@@ -307,6 +307,10 @@
   }
   :root {
     color-scheme: light dark;
+  }
+  [hidden],
+  html[data-acceso=privado] body {
+    display: none !important;
   }
 }
 @layer elements {
@@ -808,6 +812,33 @@
     color: light-dark(var(--neutral-600), var(--neutral-200));
     overflow-wrap: anywhere;
   }
+  .c-card--enlazable .c-card__title a::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+  .c-card--enlazable .c-favorito--compacto {
+    z-index: 1;
+  }
+  .c-card__propiedades {
+    grid-column: 1/-1;
+    font-size: var(--font-size-caption);
+    color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
+  }
+  .c-imagen-prenda {
+    position: relative;
+  }
+  .c-imagen-prenda img:not([hidden]) + figcaption {
+    visibility: hidden;
+  }
+  .c-card__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 .c-card__placeholder {
   display: grid;
@@ -1071,6 +1102,15 @@
   .c-campo__control:invalid:not(:placeholder-shown) + .c-campo__error {
     display: block;
   }
+  [data-tocado]:invalid {
+    border-color: var(--color-error);
+  }
+  .c-campo__mensaje {
+    color: var(--color-error);
+  }
+  .c-campo__mensaje:empty {
+    display: none;
+  }
 }
 @layer components {
   .c-formulario-acceso {
@@ -1078,12 +1118,184 @@
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
+    overflow-wrap: anywhere;
   }
   .c-formulario-acceso__navegacion {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
     list-style: none;
+  }
+  .c-formulario-acceso__campos {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+@layer components {
+  .c-bienvenida,
+  .c-acceso {
+    display: grid;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    color-scheme: dark;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+  }
+  .c-bienvenida__panel {
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    text-align: center;
+  }
+  .c-bienvenida__panel h1 {
+    max-inline-size: 26ch;
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: var(--font-weight-medium);
+  }
+  .c-bienvenida__logo {
+    inline-size: min(100%, 13rem);
+    block-size: auto;
+  }
+  .c-bienvenida__opciones {
+    inline-size: min(100%, 14rem);
+  }
+  .c-bienvenida__imagen,
+  .c-acceso__imagen {
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    color: var(--neutral-700);
+    background-color: var(--neutral-300);
+    text-align: center;
+    font-size: var(--font-size-caption);
+    overflow-wrap: anywhere;
+  }
+  .c-bienvenida__imagen {
+    min-block-size: 13rem;
+  }
+  .c-acceso {
+    --radio-panel: var(--space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+    grid-template-areas: "panel panel" "izquierda derecha";
+  }
+  .c-acceso .c-acceso__titulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .c-acceso .c-acceso__panel {
+    grid-area: panel;
+    place-self: center;
+    inline-size: min(100% - var(--space-6), 36rem);
+    min-inline-size: 0;
+    margin-block: var(--space-4);
+    padding: 0 0 var(--space-6);
+    border: 0;
+    border-radius: var(--radio-panel);
+  }
+  .c-acceso .c-formulario-acceso__navegacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--radio-panel) var(--radio-panel) 0 0;
+    background-color: var(--color-surface-secondary);
+  }
+  .c-acceso .c-formulario-acceso__navegacion a {
+    display: grid;
+    place-items: center;
+    min-block-size: 3.25rem;
+    padding: var(--space-2);
+    color: var(--color-text-primary);
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .c-acceso .c-formulario-acceso__navegacion a:focus-visible {
+    outline-offset: -3px;
+  }
+  .c-acceso .c-formulario-acceso__navegacion .c-acceso__enlace-actual {
+    background-color: var(--color-surface);
+    font-weight: var(--font-weight-bold);
+    text-decoration-color: var(--color-accent);
+  }
+  .c-acceso .c-acceso__contenido {
+    margin-inline: clamp(0.75rem, 4vw, 2rem);
+  }
+  .c-acceso .c-campo {
+    gap: var(--space-1);
+  }
+  .c-acceso .c-campo input {
+    min-inline-size: 0;
+    padding: var(--space-1) 0;
+    border: 0;
+    border-block-end: 1px solid color-mix(in srgb, var(--color-accent) 48%, var(--color-border));
+    border-radius: 0;
+  }
+  .c-acceso .c-campo [data-tocado]:invalid {
+    border-block-end-color: var(--color-error);
+  }
+  .c-acceso input[type=checkbox] {
+    accent-color: var(--color-accent);
+  }
+  .c-acceso .c-button[type=submit] {
+    align-self: center;
+  }
+  .c-acceso .c-acceso__pie,
+  .c-acceso .c-acceso__separador {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-caption);
+  }
+  .c-acceso .c-acceso__pie {
+    text-align: center;
+  }
+  .c-acceso .c-acceso__separador {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .c-acceso .c-acceso__separador::before, .c-acceso .c-acceso__separador::after {
+    flex: 1;
+    border-block-start: 1px solid var(--color-border);
+    content: "";
+  }
+  .c-acceso .c-acceso__social .c-button {
+    align-self: center;
+    max-inline-size: 20rem;
+  }
+  .c-acceso__imagen {
+    min-block-size: 7rem;
+  }
+  .c-acceso__imagen--izquierda {
+    grid-area: izquierda;
+    background-color: var(--neutral-200);
+  }
+  .c-acceso__imagen--derecha {
+    grid-area: derecha;
+  }
+  .c-acceso--gestion {
+    padding-block: var(--space-6);
+  }
+  .c-acceso--gestion .c-acceso__imagen {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .c-bienvenida {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    }
+    .c-acceso {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr) minmax(0, 1fr);
+      grid-template-rows: 1fr;
+      grid-template-areas: "izquierda panel derecha";
+    }
   }
 }
 @layer components {
@@ -1224,14 +1436,44 @@
     overflow-wrap: anywhere;
   }
   .c-detalle-prenda__imagen {
+    position: relative;
     display: grid;
     place-items: center;
+    min-height: 12rem;
     padding: var(--space-8);
     background-color: var(--color-surface-secondary);
     text-align: center;
   }
+  .c-detalle-prenda__imagen.c-imagen-prenda {
+    padding: var(--space-4);
+  }
+  .c-detalle-prenda__imagen.c-imagen-prenda img:not([hidden]) ~ figcaption {
+    display: none;
+  }
+  .c-detalle-prenda__foto {
+    width: 100%;
+    max-height: 28rem;
+    object-fit: contain;
+  }
+  .c-detalle-prenda__insignia {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-end: var(--space-2);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    color: var(--color-accent);
+    background-color: var(--color-surface);
+  }
+  .c-detalle-prenda__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
   .c-detalle-prenda__favorito {
     align-self: flex-start;
+  }
+  .c-detalle-prenda__propiedades dt {
+    font-weight: var(--font-weight-bold);
   }
 }
 @layer components {
@@ -1254,6 +1496,25 @@
   }
   .c-accesos {
     list-style: none;
+  }
+}
+@layer components {
+  .c-tabla-usuarios {
+    overflow-x: auto;
+  }
+  .c-tabla-usuarios table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+  }
+  .c-tabla-usuarios th,
+  .c-tabla-usuarios td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    text-align: start;
+  }
+  .c-tabla-usuarios th {
+    background-color: var(--color-surface-secondary);
   }
 }
 @layer utilities {

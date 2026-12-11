@@ -25,4 +25,16 @@
   .c-campo__control:invalid:not(:placeholder-shown) + .c-campo__error {
     display: block;
   }
+
+  [data-tocado]:invalid {
+    border-color: var(--color-error);
+  }
+
+  .c-campo__mensaje {
+    color: var(--color-error);
+  }
+
+  .c-campo__mensaje:empty {
+    display: none;
+  }
 }

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" data-acceso="privado">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElPerchero - Usuarios</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="img/logo.png" type="image/png">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body class="o-layout">
+    <aside class="c-sidebar">
+        <header class="c-sidebar__brand">
+            <a class="c-logo" href="index.html"><span class="c-logo__symbol"></span><span>ElPerchero</span></a>
+        </header>
+        <nav>
+            <ul class="c-sidebar__list">
+                <li><a class="c-sidebar__link" href="index.html"><span class="c-icon c-icon--home"></span>Inicio</a></li>
+                <li><a class="c-sidebar__link" href="armario.html"><span class="c-icon c-icon--hanger"></span>Armario</a></li>
+                <li><a class="c-sidebar__link" href="favoritos.html"><span class="c-icon c-icon--star"></span>Favoritos</a></li>
+                <li><a class="c-sidebar__link" href="chatbot.html"><span class="c-icon c-icon--chat"></span>Chat bot</a></li>
+                <li><a class="c-sidebar__link" href="perfil.html"><span class="c-icon c-icon--profile"></span>Perfil</a></li>
+                <li><a class="c-sidebar__link c-sidebar__link--actual" href="usuarios.html"><span class="c-icon c-icon--profile"></span>Usuarios</a></li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="o-layout__main c-contenido">
+        <section class="o-container o-stack o-stack--lg">
+            <header class="cabecera-seccion">
+                <p><a href="perfil.html">Perfil</a></p>
+                <h1>Usuarios</h1>
+            </header>
+            <p><a class="c-button" href="registro.html?gestion=1">Registrar usuario</a></p>
+            <output id="estado-usuarios">Cargando usuarios…</output>
+            <section class="c-tabla-usuarios">
+                <table id="lista-usuarios" hidden>
+                    <caption>Usuarios registrados</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Correo</th>
+                            <th scope="col">Fecha de nacimiento</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

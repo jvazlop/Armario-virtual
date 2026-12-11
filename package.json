@@ -3,11 +3,19 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "start": "node server.js",
+    "api": "npm start",
+    "lint": "eslint js/",
+    "lint:fix": "eslint js/ --fix",
     "sass": "sass scss/main.scss css/main.css --style=expanded",
     "sass:watch": "sass --watch scss/main.scss css/main.css",
     "sass:prod": "sass scss/main.scss css/main.css --style=compressed --no-source-map"
   },
+  "dependencies": {
+    "json-server": "0.17.4"
+  },
   "devDependencies": {
+    "eslint": "^8.57.0",
     "sass": "^1.70.0"
   }
 }

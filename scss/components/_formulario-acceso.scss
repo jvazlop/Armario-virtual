@@ -4,6 +4,7 @@
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
+    overflow-wrap: anywhere;
   }
 
   .c-formulario-acceso__navegacion {
@@ -11,5 +12,11 @@
     flex-wrap: wrap;
     gap: var(--space-4);
     list-style: none;
+  }
+
+  .c-formulario-acceso__campos {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
   }
 }

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" data-acceso="privado">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElPerchero - Ayuda y soporte</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="img/logo.png" type="image/png">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body class="o-layout">
+    <aside class="c-sidebar">
+        <header class="c-sidebar__brand">
+            <a class="c-logo" href="index.html"><span class="c-logo__symbol"></span><span>ElPerchero</span></a>
+        </header>
+        <nav>
+            <ul class="c-sidebar__list">
+                <li><a class="c-sidebar__link" href="index.html"><span class="c-icon c-icon--home"></span>Inicio</a></li>
+                <li><a class="c-sidebar__link" href="armario.html"><span class="c-icon c-icon--hanger"></span>Armario</a></li>
+                <li><a class="c-sidebar__link" href="favoritos.html"><span class="c-icon c-icon--star"></span>Favoritos</a></li>
+                <li><a class="c-sidebar__link" href="chatbot.html"><span class="c-icon c-icon--chat"></span>Chat bot</a></li>
+                <li><a class="c-sidebar__link" href="perfil.html"><span class="c-icon c-icon--profile"></span>Perfil</a></li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="o-layout__main c-contenido">
+        <section class="o-container o-stack o-stack--lg">
+            <header class="cabecera-seccion">
+                <p><a href="perfil.html">Perfil</a></p>
+                <h1>Ayuda y soporte</h1>
+            </header>
+            <p id="texto-ayuda">Cargando texto de ayuda…</p>
+            <section class="o-grid o-grid--cols-1 o-grid--cols-2-desktop">
+                <section class="c-formulario-acceso o-stack o-stack--md">
+                    <h2 class="u-subtitulo">Envíanos un mensaje</h2>
+                    <form id="form-contacto" class="o-stack o-stack--md" method="post" novalidate>
+                        <p class="c-campo">
+                            <label class="c-campo__etiqueta" for="nombre-contacto">Nombre</label>
+                            <input id="nombre-contacto" name="nombre" autocomplete="name" required minlength="2" maxlength="50">
+                            <output class="c-campo__mensaje" id="error-nombre-contacto" for="nombre-contacto"></output>
+                        </p>
+                        <p class="c-campo">
+                            <label class="c-campo__etiqueta" for="correo-contacto">Correo</label>
+                            <input id="correo-contacto" type="email" name="correo" autocomplete="email" required>
+                            <output class="c-campo__mensaje" id="error-correo-contacto" for="correo-contacto"></output>
+                        </p>
+                        <p class="c-campo">
+                            <label class="c-campo__etiqueta" for="telefono-contacto">Teléfono (opcional)</label>
+                            <input id="telefono-contacto" type="tel" name="telefono" autocomplete="tel" placeholder="+34 600 000 000">
+                            <output class="c-campo__mensaje" id="error-telefono-contacto" for="telefono-contacto"></output>
+                        </p>
+                        <p class="c-campo">
+                            <label class="c-campo__etiqueta" for="motivo-contacto">Motivo</label>
+                            <select id="motivo-contacto" name="motivo" required>
+                                <option value="">Selecciona un motivo</option>
+                                <option value="consulta-prenda">Consulta sobre una prenda</option>
+                                <option value="problema-armario">Problema con mi armario virtual</option>
+                                <option value="sugerencia">Sugerencia o mejora</option>
+                            </select>
+                            <output class="c-campo__mensaje" id="error-motivo-contacto" for="motivo-contacto"></output>
+                        </p>
+                        <label class="opcion-favorito">
+                            <input id="llamar-contacto" type="checkbox" name="llamar">
+                            <span>Prefiero que me llaméis</span>
+                        </label>
+                        <p class="c-campo">
+                            <label class="c-campo__etiqueta" for="mensaje-contacto">Mensaje</label>
+                            <textarea id="mensaje-contacto" name="mensaje" rows="5" required minlength="10" maxlength="500"></textarea>
+                            <output id="contador-mensaje" class="c-campo__ayuda" for="mensaje-contacto">0 / 500</output>
+                            <output class="c-campo__mensaje" id="error-mensaje-contacto" for="mensaje-contacto"></output>
+                        </p>
+                        <button class="c-button" type="submit">Enviar mensaje</button>
+                    </form>
+                </section>
+                <section class="o-stack o-stack--md">
+                    <h2 class="u-subtitulo">Mensajes enviados</h2>
+                    <section id="lista-mensajes" class="o-stack o-stack--md"></section>
+                </section>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

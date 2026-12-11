@@ -69,6 +69,42 @@
   overflow-wrap: anywhere;
 }
 
+.c-card--enlazable {
+  // El enlace cubre la tarjeta sin capturar el clic del favorito.
+  .c-card__title a::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .c-favorito--compacto {
+    z-index: 1;
+  }
+}
+
+.c-card__propiedades {
+  grid-column: 1 / -1;
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.c-imagen-prenda {
+  position: relative;
+
+  img:not([hidden]) + figcaption {
+    visibility: hidden;
+  }
+}
+
+.c-card__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 }
 
 .c-card__placeholder {
