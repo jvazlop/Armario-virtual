@@ -2,7 +2,7 @@
 
 ## Puesta en marcha
 
-Desde la raíz del proyecto, en la rama `ManuelTarea`, con Node.js y npm instalados:
+Desde la raíz del proyecto, con Node.js 24 y npm instalados:
 
 ```bash
 npm ci
@@ -11,15 +11,40 @@ npm start
 
 Abre [http://localhost:3000/](http://localhost:3000/). Sin sesión se muestra Bienvenida, donde puedes elegir iniciar sesión o registrarte. Con una sesión activa se abre directamente Inicio. Puedes usar la cuenta de prueba:
 
-- Usuario: `sadasdasdasda`
+- Usuario: `armario-demo`
 - Correo alternativo: `armario@example.com`
 - Contraseña: `ArmarioDemo1`
 
-`npm start` sirve las páginas y la API de demostración con `json-server`. Mantén el servidor en marcha mientras usas la aplicación. La demo parte de 18 prendas precargadas. Los registros, las prendas añadidas, los cambios en favoritos y los mensajes de soporte modifican el archivo local `db.json`. GitHub Pages no ejecuta esta API.
+`npm start` sirve el frontend y la API con JSON Server `0.17.4` en el mismo puerto. El servidor escucha en `0.0.0.0` y usa `PORT` si está definida o `3000` en local. Las peticiones del navegador son relativas al mismo sitio.
 
-Usa únicamente datos de prueba.
+La demo parte de 18 prendas precargadas. Los registros, las prendas añadidas, los cambios en favoritos y los mensajes de soporte se guardan en `db.json` y se conservan al reiniciar en local. Si editas el archivo a mano, reinicia el servidor para cargar los cambios. GitHub Pages no ejecuta esta API.
 
 Para comprobar JavaScript, ejecuta `npm run lint`. Para recompilar SCSS, usa `npm run sass`, `npm run sass:watch` para recompilación automática, o `npm run sass:prod` para la salida minificada.
+
+## Despliegue en Render
+
+Cuando quieras desplegar, sube `feat/render-deployment` a GitHub (`git push -u origin feat/render-deployment`). En Render, elige **New → Web Service → Git Provider**, conecta el repositorio y rellena estos campos:
+
+| Campo en Render | Valor |
+|---|---|
+| Repository | `jvazlop/Armario-virtual` |
+| Name | `elperchero` (si está disponible) |
+| Language / Runtime | `Node` |
+| Branch | `feat/render-deployment` |
+| Region | `Frankfurt (EU Central)` |
+| Root Directory | Déjalo vacío: `package.json` está en la raíz. |
+| Build Command | `npm ci --omit=dev` |
+| Start Command | `npm start` |
+| Instance Type | `Free` |
+| Environment Variables | `NODE_VERSION` = `24.21.0`. Render proporciona `PORT` (`10000` por defecto). |
+| Health Check Path (Advanced) | `/` |
+| Auto-Deploy | `Off`, para decidir cuándo volver a desplegar. |
+
+El CSS compilado ya está en el repositorio. Usa un solo Web Service, sin servicios adicionales ni disco. Tras pulsar **Deploy Web Service** y ver el estado **Live**, abre la URL HTTPS `*.onrender.com` que indica Render y comparte ese enlace con el profesor.
+
+El plan [Free](https://render.com/docs/free#free-web-services) usa almacenamiento temporal. **Al reiniciar, suspender (también por inactividad) o redesplegar se pierden las altas, las prendas añadidas, los cambios en favoritos y los mensajes.** El servicio vuelve a partir del `db.json` del commit desplegado. Render pausa el servicio tras 15 minutos sin tráfico; la primera visita después de la pausa puede tardar alrededor de un minuto.
+
+Usa solo datos ficticios: correos de `example.com`, fechas de prueba, imágenes de muestra y contraseñas exclusivas de la demo. Los registros de usuarios (nombre, correo y fecha de nacimiento), las prendas y los mensajes son compartidos y consultables a través de la API. El inicio de sesión no protege esas operaciones ni separa los datos por visitante. El servidor no publica `db.json`, `/db`, `.git`, `.env` ni archivos de configuración.
 
 ## Descripción
 
@@ -98,7 +123,7 @@ Registro y Contacto usan `novalidate` para que JavaScript gestione la validació
 
 Después de registrarte, la aplicación inicia sesión automáticamente. Si ya tienes cuenta, puedes entrar con el nombre de usuario o el correo y tu contraseña. La sesión se guarda en `sessionStorage` por defecto y en `localStorage` con «Recordarme». Ese almacenamiento conserva la sesión del navegador; los datos de la aplicación se guardan a través de la API.
 
-Las cuentas nuevas guardan un resumen SHA-256 sin sal de la contraseña. Se conserva compatibilidad con cuentas de prueba antiguas. La API de demostración no comprueba credenciales ni permisos en el servidor, por lo que este sistema no es apto para producción.
+`POST /sesion` comprueba la contraseña en el servidor y devuelve solo el identificador de usuario, el nombre y el correo para la sesión del navegador. Las cuentas nuevas guardan un hash scrypt con sal en `db.json`; las respuestas de la API no incluyen contraseñas ni hashes. Las cuentas de copias locales antiguas siguen siendo compatibles.
 
 ## Enlaces del proyecto
 
