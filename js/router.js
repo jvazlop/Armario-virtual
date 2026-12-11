@@ -86,6 +86,7 @@ export class Router {
       await controlador?.montar({
         principal: pantalla.principal,
         parametros: destino.parametros,
+        modo: destino.modo,
         signal: visita.signal,
         enlace: enlace => enlaceSpa(enlace) ?? enlace,
         navegar: enlace => {

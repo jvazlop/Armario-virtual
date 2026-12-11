@@ -59,6 +59,7 @@ if (document.documentElement.hasAttribute('data-spa')) {
   await controlador?.montar?.({
     principal: document.querySelector('body > main'),
     parametros,
+    modo: pagina === 'favoritos.html' ? 'favoritos' : undefined,
     navegar: enlace => location.replace(enlace)
   });
 }

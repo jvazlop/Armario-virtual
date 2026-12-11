@@ -5,6 +5,9 @@ export const rutas = {
   '/perfil': { archivo: 'perfil.html', privada: true, cargar: () => import('./perfil.js') },
   '/registro': { archivo: 'registro.html', privada: false, cargar: () => import('./registro.js') },
   '/usuarios': { archivo: 'usuarios.html', privada: true, cargar: () => import('./usuarios.js') },
+  '/armario': { archivo: 'armario.html', privada: true, cargar: () => import('./armario.js') },
+  '/favoritos': { archivo: 'favoritos.html', privada: true, modo: 'favoritos', cargar: () => import('./armario.js') },
+  '/prendas': { archivo: 'prendaespecifica.html', privada: true, cargar: () => import('./detalle.js') },
   '/chatbot': { archivo: 'chatbot.html', privada: true }
 };
 
@@ -13,10 +16,19 @@ export function esGestionUsuarios(parametros) {
 }
 
 export function resolverRuta(ruta) {
-  const [camino, consulta] = ruta.split('?', 2);
+  const [trayecto, consulta] = ruta.split('?', 2);
+  const ficha = /^\/prendas\/([^/]+)$/.exec(trayecto);
+  const camino = ficha ? '/prendas' : trayecto;
   if (!Object.hasOwn(rutas, camino)) return null;
 
   const parametros = new URLSearchParams(consulta);
+  if (ficha) {
+    try {
+      parametros.set('id', decodeURIComponent(ficha[1]));
+    } catch {
+      return null;
+    }
+  }
   const gestion = camino === '/registro' && esGestionUsuarios(parametros);
   return { ...rutas[camino], parametros, gestion, privada: gestion || rutas[camino].privada };
 }
@@ -24,6 +36,10 @@ export function resolverRuta(ruta) {
 export function enlaceSpa(enlace) {
   const url = new URL(enlace, location.href);
   if (url.origin !== location.origin || url.hash) return null;
+  if (url.pathname === '/prendaespecifica.html') {
+    const id = url.searchParams.get('id');
+    return id ? `#/prendas/${encodeURIComponent(id)}` : `#/prendas${url.search}`;
+  }
   if (url.search && url.pathname !== '/registro.html') return null;
 
   const ruta = Object.entries(rutas).find(([, { archivo }]) => url.pathname === `/${archivo}`);

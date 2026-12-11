@@ -1,5 +1,5 @@
-async function pedir(ruta, method, dato) {
-  const opciones = { method };
+async function pedir(ruta, method, dato, signal) {
+  const opciones = { method, signal };
   if (dato !== undefined) {
     opciones.headers = { 'Content-Type': 'application/json' };
     opciones.body = JSON.stringify(dato);
@@ -13,13 +13,13 @@ async function pedir(ruta, method, dato) {
   if (respuesta.status !== 204) return respuesta.json();
 }
 
-export async function obtenerTodos(coleccion, parametros) {
+export async function obtenerTodos(coleccion, parametros, signal) {
   const consulta = new URLSearchParams(parametros).toString();
-  return await pedir(consulta ? `${coleccion}?${consulta}` : coleccion, 'GET');
+  return await pedir(consulta ? `${coleccion}?${consulta}` : coleccion, 'GET', undefined, signal);
 }
 
-export async function obtenerPorId(coleccion, id) {
-  return await pedir(`${coleccion}/${encodeURIComponent(id)}`, 'GET');
+export async function obtenerPorId(coleccion, id, signal) {
+  return await pedir(`${coleccion}/${encodeURIComponent(id)}`, 'GET', undefined, signal);
 }
 
 export async function crear(coleccion, dato) {
