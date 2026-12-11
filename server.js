@@ -20,7 +20,9 @@ const archivosPublicos = [
   '/componentes.html', '/ayuda.txt', '/css/main.css', '/css/main.css.map',
   '/img/icons/LICENSE-bootstrap.txt', '/img/icons/LICENSE-tabler.txt',
   /^\/js\/[a-z-]+\.js$/,
-  /^\/img\/(?:icons\/|prendas\/)?[a-z0-9-]+\.(?:png|jpe?g|webp|svg)$/
+  /^\/img\/(?:icons\/|prendas\/)?[a-z0-9-]+\.(?:png|jpe?g|webp|svg)$/,
+  '/fonts/jacques-francois.woff2', '/fonts/itim.woff2',
+  '/fonts/OFL-jacques-francois.txt', '/fonts/OFL-itim.txt'
 ];
 
 app.get(archivosPublicos, (req, res, next) => {

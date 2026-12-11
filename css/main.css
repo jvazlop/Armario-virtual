@@ -60,14 +60,14 @@
 @layer settings {
   @font-face {
     font-family: "Jacques Francois";
-    src: url("https://fonts.gstatic.com/s/jacquesfrancois/v26/ZXu9e04ZvKeOOHIe1TMahbcIU2cgqcTgoA.woff2") format("woff2");
+    src: url("../fonts/jacques-francois.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
   }
   @font-face {
     font-family: "Itim";
-    src: url("https://fonts.gstatic.com/s/itim/v16/0nknC9ziJOYe8ANAkA.woff2") format("woff2");
+    src: url("../fonts/itim.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
