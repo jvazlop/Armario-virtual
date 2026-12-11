@@ -1,4 +1,5 @@
 import { obtenerSesion, cerrarSesion } from './sesion.js';
+import { Router } from './router.js';
 
 const entrada = location.pathname.endsWith('/');
 const pagina = location.pathname.split('/').pop() || 'index.html';
@@ -20,7 +21,9 @@ function comprobarAcceso() {
   return true;
 }
 
-if (comprobarAcceso()) {
+if (document.documentElement.hasAttribute('data-spa')) {
+  new Router().iniciar();
+} else if (comprobarAcceso()) {
   if (gestionUsuarios) {
     document.body.classList.add('o-layout');
     document.querySelector('.c-sidebar').hidden = false;
