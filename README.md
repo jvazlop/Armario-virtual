@@ -23,14 +23,14 @@ Para comprobar JavaScript, ejecuta `npm run lint`. Para recompilar SCSS, usa `np
 
 ## Despliegue en Render
 
-Cuando quieras desplegar, sube `feat/render-deployment` a GitHub (`git push -u origin feat/render-deployment`). En Render, elige **New → Web Service → Git Provider**, conecta el repositorio y rellena estos campos:
+Para desplegar la versión del Hito 4, usa la rama `ManuelTarea`. En Render, elige **New → Web Service → Git Provider**, conecta el repositorio y rellena estos campos:
 
 | Campo en Render | Valor |
 |---|---|
 | Repository | `jvazlop/Armario-virtual` |
 | Name | `elperchero` (si está disponible) |
 | Language / Runtime | `Node` |
-| Branch | `feat/render-deployment` |
+| Branch | `ManuelTarea` |
 | Region | `Frankfurt (EU Central)` |
 | Root Directory | Déjalo vacío: `package.json` está en la raíz. |
 | Build Command | `npm ci --omit=dev` |
@@ -41,6 +41,8 @@ Cuando quieras desplegar, sube `feat/render-deployment` a GitHub (`git push -u o
 | Auto-Deploy | `Off`, para decidir cuándo volver a desplegar. |
 
 El CSS compilado ya está en el repositorio. Usa un solo Web Service, sin servicios adicionales ni disco. Tras pulsar **Deploy Web Service** y ver el estado **Live**, abre la URL HTTPS `*.onrender.com` que indica Render y comparte ese enlace con el profesor.
+
+Para comprobar la SPA en Render, inicia sesión, abre una ficha desde Armario y recarga su URL `/#/prendas/<id>`. Debe volver a abrir la misma ficha. Con la sesión activa, abre también `/prendaespecifica.html?id=<id>`: debe mostrar la ficha como documento independiente. Render recibe `/` al recargar la ruta con hash, así que no hace falta configurar redirecciones para la SPA.
 
 El plan [Free](https://render.com/docs/free#free-web-services) usa almacenamiento temporal. **Al reiniciar, suspender (también por inactividad) o redesplegar se pierden las altas, las prendas añadidas, los cambios en favoritos y los mensajes.** El servicio vuelve a partir del `db.json` del commit desplegado. Render pausa el servicio tras 15 minutos sin tráfico; la primera visita después de la pausa puede tardar alrededor de un minuto.
 
@@ -67,25 +69,35 @@ ElPerchero es un armario virtual para organizar tus prendas y aprovechar mejor l
 | Baja | Ayuda y contacto | Carga `ayuda.txt` y permite enviar, consultar y borrar mensajes en la demo. | Implementada |
 | Baja | ChatBot de conjuntos | Conversación de ejemplo y barra de envío; no llama a una IA. | Pendiente |
 | Baja | Perfil | Muestra los datos de la sesión y da acceso a Favoritos, Ayuda y Usuarios. Configuración está desactivada. | Parcial |
-| Baja | Navegación sin recargas (SPA) | La aplicación navega entre páginas HTML. | Pendiente |
+| Baja | Navegación sin recargas (SPA) | `index.html` cambia de pantalla mediante rutas hash. Los HTML conservan sus URL directas. | Implementada |
 
-## Mapa de pantallas
+## Hito 4 · Navegación SPA
 
-| Vista | Ruta | Qué muestra |
-|---|---|---|
-| Bienvenida | `bienvenida.html` | Entrada a Iniciar sesión o Registrarse. |
-| Inicio | `index.html` | Foto del armario y cuatro accesos rápidos: Añadir prenda, Armario, ChatBot y Favoritos. |
-| Armario | `armario.html` | Prendas, búsqueda, filtro por categoría y orden por nombre. |
-| Detalle | `prendaespecifica.html?id=X` | Ficha enlazada desde Armario o Favoritos: imagen, nombre, categoría, color, talla, marca, temporada, descripción y favorito. |
-| Favoritos | `favoritos.html` | Prendas marcadas como favoritas. |
-| Añadir prenda | `anadir-prenda.html` | Formulario con imagen JPG, PNG o WebP de hasta 1 MB y los datos de la prenda, incluido si es favorita. |
-| ChatBot | `chatbot.html` | Conversación de ejemplo y barra de envío de demostración. |
-| Perfil | `perfil.html` | Nombre, correo, Favoritos, Ayuda, Usuarios y Cerrar sesión. Configuración aparece desactivada. |
-| Iniciar sesión | `login.html` | Nombre de usuario o correo, contraseña y opción «Recordarme». |
-| Registro | `registro.html` | Alta con validaciones. El mismo formulario se reutiliza para gestionar usuarios. |
-| Usuarios | `usuarios.html` | Listado con opciones de registro, edición y borrado. |
-| Ayuda y soporte | `ayuda-soporte.html` | Texto de ayuda, formulario de contacto e historial de mensajes. |
-| Componentes | `componentes.html` | Catálogo de componentes con ejemplos en claro y oscuro. |
+Entra desde `/` para navegar por la SPA. El router en `js/router.js` lee el hash, comprueba la sesión y carga el HTML de la pantalla con `fetch`. Extrae su `<main>` con `DOMParser` y lo monta junto al menú de `index.html`. Las pantallas con lógica reutilizan el mismo controlador al abrirse en la SPA o como documento independiente.
+
+Para Diseño, abre el archivo HTML por su URL directa en el mismo servidor. Cada documento conserva su estructura y su propio menú lateral cuando corresponde. Las pantallas privadas requieren una sesión activa en ambos modos.
+
+Las rutas hash identifican pantallas del navegador; las peticiones a la API siguen usando rutas como `/prendas/17`. Las categorías se reutilizan en memoria durante la sesión de navegación, y JSON Server sigue guardando prendas, favoritos, usuarios y mensajes.
+
+### Mapa de pantallas
+
+| Vista | Ruta SPA | URL del HTML | Qué muestra |
+|---|---|---|---|
+| Bienvenida | `/#/bienvenida` | `/bienvenida.html` | Entrada a Iniciar sesión o Registrarse. |
+| Inicio | `/#/` | `/index.html` (entrada SPA) | Foto del armario y accesos rápidos. |
+| Armario | `/#/armario` | `/armario.html` | Listado, búsqueda, filtro y orden. |
+| Detalle | `/#/prendas/17` | `/prendaespecifica.html?id=17` | Ficha de la prenda y su estado de favorito. |
+| Favoritos | `/#/favoritos` | `/favoritos.html` | Prendas marcadas como favoritas. |
+| Añadir prenda | `/#/anadir-prenda` | `/anadir-prenda.html` | Formulario con vista previa y validación de la imagen. |
+| ChatBot | `/#/chatbot` | `/chatbot.html` | Conversación de demostración. |
+| Perfil | `/#/perfil` | `/perfil.html` | Datos de sesión, accesos y cierre de sesión. |
+| Iniciar sesión | `/#/login` | `/login.html` | Acceso con nombre de usuario o correo y contraseña. |
+| Registro | `/#/registro` | `/registro.html` | Alta pública con validaciones. |
+| Usuarios | `/#/usuarios` | `/usuarios.html` | Listado y gestión de usuarios. |
+| Ayuda y soporte | `/#/ayuda-soporte` | `/ayuda-soporte.html` | Texto de ayuda, contacto e historial de mensajes. |
+| Componentes | `/#/componentes` | `/componentes.html` | Catálogo de componentes en claro y oscuro. |
+
+El alta desde Gestión usa `/#/registro?gestion=1` y la edición usa `/#/registro?id=<id>`. Sus equivalentes directos son `/registro.html?gestion=1` y `/registro.html?id=<id>`.
 
 ## Hito 2 · Formularios
 
