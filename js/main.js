@@ -1,10 +1,12 @@
 import { obtenerSesion } from './sesion.js';
 import { Router } from './router.js';
+import { prepararGestion } from './layout.js';
+import { esGestionUsuarios } from './rutas.js';
 
 const entrada = location.pathname.endsWith('/');
 const pagina = location.pathname.split('/').pop() || 'index.html';
 const parametros = new URLSearchParams(location.search);
-const gestionUsuarios = pagina === 'registro.html' && (parametros.has('id') || parametros.has('gestion'));
+const gestionUsuarios = pagina === 'registro.html' && esGestionUsuarios(parametros);
 const publica = ['login.html', 'registro.html', 'bienvenida.html'].includes(pagina) && !gestionUsuarios;
 
 function comprobarAcceso() {
@@ -27,9 +29,7 @@ if (document.documentElement.hasAttribute('data-spa')) {
   if (gestionUsuarios) {
     document.body.classList.add('o-layout');
     document.querySelector('.c-sidebar').hidden = false;
-    const principal = document.querySelector('main');
-    principal.classList.replace('c-acceso', 'o-layout__main');
-    principal.classList.add('o-container', 'o-container--narrow', 'c-acceso--gestion');
+    prepararGestion(document.querySelector('main'));
   }
   delete document.documentElement.dataset.acceso;
   window.addEventListener('pageshow', comprobarAcceso);

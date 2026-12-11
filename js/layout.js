@@ -1,3 +1,8 @@
+export function prepararGestion(principal) {
+  principal.classList.replace('c-acceso', 'o-layout__main');
+  principal.classList.add('o-container', 'o-container--narrow', 'c-acceso--gestion');
+}
+
 export function mostrarPantalla(pantalla, ruta) {
   const lateral = document.querySelector('body > .c-sidebar');
   document.body.className = pantalla.clases;

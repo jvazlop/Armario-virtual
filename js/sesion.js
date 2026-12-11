@@ -29,8 +29,3 @@ export function borrarSesion() {
   sessionStorage.removeItem(CLAVE);
   localStorage.removeItem(CLAVE);
 }
-
-export function cerrarSesion() {
-  borrarSesion();
-  location.replace('login.html');
-}

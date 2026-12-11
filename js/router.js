@@ -1,5 +1,5 @@
-import { mostrarPantalla } from './layout.js';
-import { adaptarEnlaces, enlaceSpa, rutas } from './rutas.js';
+import { mostrarPantalla, prepararGestion } from './layout.js';
+import { adaptarEnlaces, enlaceSpa, resolverRuta } from './rutas.js';
 import { obtenerSesion } from './sesion.js';
 
 export class Router {
@@ -16,6 +16,7 @@ export class Router {
 
     window.addEventListener('hashchange', () => this.#resolver());
     window.addEventListener('storage', () => this.#revisarAcceso());
+    window.addEventListener('sesion:borrada', () => this.#revisarAcceso());
     window.addEventListener('pageshow', () => this.#revisarAcceso());
     this.#resolver();
   }
@@ -25,14 +26,15 @@ export class Router {
   }
 
   #revisarAcceso() {
+    const destino = resolverRuta(this.#rutaActual());
     if (obtenerSesion()) {
-      if (rutas[this.#rutaActual()]?.soloInvitados) this.#resolver();
+      if (destino?.soloInvitados) this.#resolver();
       return;
     }
     if (document.body.classList.contains('o-layout')) {
       document.documentElement.dataset.acceso = 'privado';
     }
-    if (rutas[this.#rutaActual()]?.privada) this.#resolver();
+    if (destino?.privada) this.#resolver();
   }
 
   async #resolver() {
@@ -40,7 +42,7 @@ export class Router {
     const visita = new AbortController();
     this.#visita = visita;
     const ruta = this.#rutaActual();
-    const destino = Object.hasOwn(rutas, ruta) ? rutas[ruta] : null;
+    const destino = resolverRuta(ruta);
 
     if (!obtenerSesion() && document.body.classList.contains('o-layout')) {
       document.documentElement.dataset.acceso = 'privado';
@@ -76,10 +78,16 @@ export class Router {
       }
 
       adaptarEnlaces(pantalla.principal);
-      mostrarPantalla(pantalla, ruta);
+      if (destino.gestion) {
+        pantalla.clases = 'o-layout';
+        prepararGestion(pantalla.principal);
+      }
+      mostrarPantalla(pantalla, destino.gestion ? '/usuarios' : ruta);
       await controlador?.montar({
         principal: pantalla.principal,
+        parametros: destino.parametros,
         signal: visita.signal,
+        enlace: enlace => enlaceSpa(enlace) ?? enlace,
         navegar: enlace => {
           if (!visita.signal.aborted && ruta === this.#rutaActual()) {
             location.replace(enlaceSpa(enlace) ?? enlace);
