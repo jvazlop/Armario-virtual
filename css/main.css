@@ -931,10 +931,16 @@
       gap: var(--space-4);
     }
     .c-armario__listado {
+      container: listado-prendas/inline-size;
       gap: var(--space-4);
     }
     .c-armario__estado:empty {
       display: block;
+    }
+  }
+  @container listado-prendas (min-width: 64rem) {
+    .c-armario__prendas {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 }
@@ -1193,6 +1199,15 @@
     padding: var(--space-6) var(--space-4);
     background-color: var(--color-surface);
     border-inline-end: 1px solid var(--color-border);
+  }
+  @media (min-width: 64rem) {
+    .o-layout > .c-sidebar {
+      position: sticky;
+      inset-block-start: 0;
+      align-self: start;
+      block-size: 100dvh;
+      overflow-y: auto;
+    }
   }
   .c-sidebar__brand {
     display: flex;

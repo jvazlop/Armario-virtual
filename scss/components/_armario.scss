@@ -57,11 +57,18 @@
     }
 
     .c-armario__listado {
+      container: listado-prendas / inline-size;
       gap: var(--space-4);
     }
 
     .c-armario__estado:empty {
       display: block;
+    }
+  }
+
+  @container listado-prendas (min-width: 64rem) {
+    .c-armario__prendas {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 }
