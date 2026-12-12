@@ -4,7 +4,7 @@
 
 | Qué | Enlace |
 |---|---|
-| Aplicación publicada  |[elperchero.onrender.com ](https://elperchero.onrender.com) ) |
+| Aplicación publicada  |[elperchero.onrender.com ](https://elperchero.onrender.com) |
 | Página de componentes | [elperchero.onrender.com ](https://elperchero.onrender.com/index.html#/perfil) dentro del modal de configuración|
 | Archivo de Figma (versión «Entrega Órbita 2») | [Diseño de ElPerchero](https://www.figma.com/design/p5Lmh3AxWE67HLhqqP1ANf/Interfaz-web-Armario-virtual?node-id=177-508) |
 
