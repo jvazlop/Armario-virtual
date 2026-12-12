@@ -4,11 +4,10 @@
 
 | Qué | Enlace |
 |---|---|
-| Aplicación publicada |(elperchero.onrender.com) |
-| Página de componentes |  |
+| Aplicación publicada  |[elperchero.onrender.com ](https://elperchero.onrender.com) |
+| Página de componentes | [elperchero.onrender.com ](https://elperchero.onrender.com/index.html#/perfil) dentro del modal de configuración|
 | Archivo de Figma (versión «Entrega Órbita 2») | [Diseño de ElPerchero](https://www.figma.com/design/p5Lmh3AxWE67HLhqqP1ANf/Interfaz-web-Armario-virtual?node-id=177-508) |
 
-GitHub Pages sirve la parte estática. Para probar el registro, el inicio de sesión y los cambios en el armario con la API, sigue la [puesta en marcha del README](README.md#puesta-en-marcha). Comprobamos que Inicio y Componentes responden en Pages; falta confirmar que la publicación recoge todos los últimos ajustes y probar el recorrido en una ventana privada.
 
 ## Decisiones
 
@@ -32,7 +31,7 @@ La tarjeta también usa una *container query* en `scss/components/_card.scss`. C
 
 ### Justificaciones de los cambios respecto al diseño original
 
-- **Inicio.** En móvil y tablet se mantiene la composición del mockup: cabecera morada, foto del armario, cuatro accesos en cuadrícula y navegación inferior. Las tarjetas aprovechan el alto disponible y sus iconos son más grandes para que los accesos destaquen. En escritorio se conserva el menú lateral.
+- **Inicio.** En móvil y tablet se mantiene la composición del mockup: cabecera morada, foto del armario, cuatro accesos en cuadrícula y navegación inferior. En escritorio se conserva el menú lateral y se coloca la foto con un texto debajo a la izquierda y los accesos rápidos en una columna a la derecha para aprovechar mejor el ancho.
 - **Armario y Favoritos.** El mockup móvil muestra dos prendas por fila y la web conserva esa distribución en móvil. En tablet se muestran tres: con dos columnas y fotos cuadradas, las tarjetas ocupaban demasiado alto y se veían menos prendas de un vistazo. En escritorio hay cuatro columnas.
 - **Añadir prenda.** La web necesita más campos que los que se ven en el mockup. Se agruparon la fotografía y los datos en dos paneles en escritorio para que el formulario sea más corto. En pantallas estrechas los paneles se apilan para que los campos tengan espacio.
 - **Perfil.** Configuración abre un modal pequeño que reúne Usuarios, Componentes y el selector de tema. Así, las opciones de gestión quedan agrupadas dentro de Configuración y no ocupan una fila cada una en el perfil.

@@ -13,6 +13,10 @@
     padding: 0 0 var(--space-16);
   }
 
+  .c-inicio__pie {
+    display: none;
+  }
+
   .c-inicio__atajos,
   .c-inicio__accesos {
     flex: 1;
@@ -50,14 +54,23 @@
   }
 
   @include from(s.$bp-desktop) {
-    .c-inicio__principal {
+    .c-inicio .c-inicio__principal {
       display: block;
+      padding-block-start: var(--space-4);
     }
 
     .c-inicio__contenido {
-      gap: var(--space-6);
-      max-width: 50rem;
-      padding: 0 var(--space-6);
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: start;
+      gap: var(--space-4);
+      max-inline-size: 75rem;
+      padding: 0;
+    }
+
+    .c-inicio__contenido h1 {
+      grid-column: 1 / -1;
+      margin: 0;
     }
 
     .c-inicio__titulo-atajos {
@@ -71,22 +84,39 @@
     }
 
     .c-inicio .c-imagen-destacada {
-      border-radius: 0;
+      display: block;
+      background-color: transparent;
+      border-radius: var(--radius-none);
+      text-align: start;
     }
 
     .c-inicio .c-imagen-destacada__imagen {
-      aspect-ratio: auto;
-      max-height: none;
+      aspect-ratio: 4 / 3;
+      max-height: 22rem;
+      border-radius: var(--space-4);
+    }
+
+    .c-inicio__pie {
+      display: flex;
+      margin-block-start: var(--space-3);
+    }
+
+    .c-inicio__atajos {
+      gap: var(--space-3);
     }
 
     .c-inicio__accesos {
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto;
-      gap: var(--space-4);
+      gap: var(--space-3);
     }
 
     .c-inicio__accesos .c-tarjeta-acceso {
+      flex-direction: row;
+      justify-content: flex-start;
       height: auto;
-      padding: var(--space-6);
+      padding: var(--space-4);
+      text-align: start;
     }
 
     .c-inicio__accesos .c-tarjeta-acceso__icono {
