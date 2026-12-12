@@ -835,6 +835,10 @@
     display: flex;
     padding: var(--space-2) var(--space-4);
   }
+  .c-navegacion-movil__cabecera .c-logo {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
   .c-navegacion-movil__barra {
     position: fixed;
     inset: auto 0 0;
@@ -903,6 +907,11 @@
   }
   .c-armario__estado:empty {
     display: none;
+  }
+  @media (min-width: 48rem) {
+    .c-armario__prendas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
   @media (min-width: 64rem) {
     .c-armario {
@@ -1006,6 +1015,7 @@
 }
 @layer components {
   .c-card {
+    container: tarjeta-prenda/inline-size;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -1078,6 +1088,15 @@
     font-size: var(--font-size-caption);
     color: var(--color-text-secondary);
     overflow-wrap: anywhere;
+  }
+  @container tarjeta-prenda (max-width: 10rem) {
+    .c-card__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .c-card__body .c-favorito--compacto {
+      grid-column: 1;
+      grid-row: 3;
+    }
   }
   .c-imagen-prenda {
     position: relative;
@@ -1663,15 +1682,16 @@
 }
 @layer components {
   .c-perfil {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-6);
   }
   .c-perfil__avatar {
     display: grid;
+    flex-shrink: 0;
     place-items: center;
-    inline-size: 7rem;
+    inline-size: min(100%, 7rem);
     aspect-ratio: 1;
     color: var(--color-text-primary);
     background-color: var(--color-surface-secondary);
@@ -1680,6 +1700,7 @@
   }
   .c-perfil__datos {
     display: grid;
+    flex: 1 1 12rem;
     grid-template-columns: max-content minmax(0, 1fr);
     min-inline-size: 0;
     overflow-wrap: anywhere;
@@ -1711,11 +1732,12 @@
   .c-opcion-perfil__configuracion {
     width: min(22rem, 100% - var(--space-8));
     margin: auto;
-    padding: var(--space-4);
+    padding: min(var(--space-4), 4vw);
     color: var(--color-text-primary);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
+    overflow-wrap: anywhere;
   }
   .c-opcion-perfil__configuracion::backdrop {
     background-color: rgba(0, 0, 0, 0.55);
@@ -1734,6 +1756,7 @@
     font-size: var(--font-size-body);
     text-align: start;
     text-decoration: none;
+    overflow-wrap: anywhere;
   }
   .c-opcion-perfil:hover:not(:disabled) {
     color: var(--color-primary);

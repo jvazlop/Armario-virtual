@@ -3,6 +3,7 @@
 
 @layer components {
 .c-card {
+  container: tarjeta-prenda / inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -87,6 +88,17 @@
   font-size: var(--font-size-caption);
   color: var(--color-text-secondary);
   overflow-wrap: anywhere;
+}
+
+@container tarjeta-prenda (max-width: 10rem) {
+  .c-card__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c-card__body .c-favorito--compacto {
+    grid-column: 1;
+    grid-row: 3;
+  }
 }
 
 .c-imagen-prenda {

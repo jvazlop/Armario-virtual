@@ -269,6 +269,15 @@
       "notificaciones": true,
       "contrasenaHash": "4c229ffdeb38090bd0ba11f1469cced8:beb62663306b8d7cc2196f605efbafccc714252f6bd261acfaa4a4a0ed84afe0cf636a77ce88eb3d22133e83980bfb288417b85e4b7e4a70f65578245222c1ba",
       "id": 2
+    },
+    {
+      "usuario": "vazquezjordiantonio@gmail.com",
+      "correo": "vazquezjordiantonio@gmail.com",
+      "fechaNacimiento": "2001-01-12",
+      "terminos": true,
+      "notificaciones": false,
+      "contrasenaHash": "73701aecb625e12a12c05f3bc9bd3645:77c870d62aceaa53c48d146c7f100c8df00b6ed25100b80061f4345164a979fad8de5a93127317e6c68564fb96e671d130de8e991f6f02258bc4d1ad74c405d4",
+      "id": 3
     }
   ],
   "mensajes": []

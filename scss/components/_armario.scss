@@ -25,6 +25,12 @@
     display: none;
   }
 
+  @include from(s.$bp-tablet) {
+    .c-armario__prendas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   @include from(s.$bp-desktop) {
     .c-armario {
       gap: var(--space-6);
