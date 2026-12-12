@@ -13,6 +13,14 @@ body {
   color-scheme: light dark;
 }
 
+:root[data-tema='claro'] {
+  color-scheme: light;
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+}
+
 // Las páginas privadas se muestran una vez comprobada la sesión.
 [hidden],
 html[data-acceso="privado"] body {

@@ -11,8 +11,7 @@ const camposFicha = {
   color: campos.color,
   talla: campos.talla,
   marca: campos.marca,
-  temporada: campos.temporada,
-  descripcion: campos.descripcion
+  temporada: campos.temporada
 };
 
 try {
@@ -46,6 +45,7 @@ form.addEventListener('submit', async evento => {
     return;
   }
 
+  prenda.descripcion = campos.descripcion.value.trim();
   prenda.categoriaId = Number(campos.categoria.value);
   prenda.favorita = campos.favorita.checked;
   boton.disabled = true;

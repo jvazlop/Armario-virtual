@@ -308,6 +308,12 @@
   :root {
     color-scheme: light dark;
   }
+  :root[data-tema=claro] {
+    color-scheme: light;
+  }
+  :root[data-tema=oscuro] {
+    color-scheme: dark;
+  }
   [hidden],
   html[data-acceso=privado] body {
     display: none !important;
@@ -677,6 +683,52 @@
   }
 }
 @layer components {
+  .c-alta-prenda__cabecera h1 {
+    text-align: start;
+  }
+  .c-alta-prenda__principal {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .c-alta-prenda__panel {
+    min-width: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--space-3);
+    background-color: var(--color-surface);
+  }
+  .c-alta-prenda__panel legend {
+    padding-inline: var(--space-2);
+    font-weight: var(--font-weight-bold);
+  }
+  .c-alta-prenda__subida {
+    flex: 1;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    text-align: center;
+  }
+  .c-alta-prenda__subida input {
+    max-width: 100%;
+  }
+  .c-alta-prenda__datos {
+    gap: var(--space-2);
+  }
+  .c-alta-prenda__campo-completo {
+    grid-column: 1/-1;
+  }
+  .c-alta-prenda__pie {
+    align-items: end;
+  }
+  @media (min-width: 64rem) {
+    .c-alta-prenda__principal {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+    .c-alta-prenda__pie {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+}
+@layer components {
   .c-button {
     --button-color: var(--color-on-primary);
     --button-background: var(--color-primary);
@@ -874,6 +926,9 @@
   }
   .c-icon--profile {
     --icon: url('../img/icons/profile.svg');
+  }
+  .c-icon--componentes {
+    --icon: url('../img/icons/componentes.svg');
   }
   .c-icon--google {
     --icon: url('../img/icons/google.svg');
@@ -1394,6 +1449,18 @@
   }
 }
 @layer components {
+  .c-opcion-perfil__configuracion {
+    width: min(22rem, 100% - var(--space-8));
+    margin: auto;
+    padding: var(--space-4);
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+  .c-opcion-perfil__configuracion::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+  }
   .c-opcion-perfil {
     display: flex;
     align-items: center;

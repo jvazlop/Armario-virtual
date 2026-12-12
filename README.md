@@ -66,7 +66,7 @@ ElPerchero es un armario virtual para organizar tus prendas y aprovechar mejor l
 | Media | Gestión de usuarios | Listado, alta, edición y borrado con confirmación. | Implementada |
 | Baja | Ayuda y contacto | Carga `ayuda.txt` y permite enviar, consultar y borrar mensajes en la demo. | Implementada |
 | Baja | ChatBot de conjuntos | Conversación de ejemplo y barra de envío; no llama a una IA. | Pendiente |
-| Baja | Perfil | Muestra los datos de la sesión y da acceso a Favoritos, Ayuda y Usuarios. Configuración está desactivada. | Parcial |
+| Baja | Perfil | Muestra los datos de la sesión y da acceso a Favoritos, Ayuda y Configuración. | Implementada |
 | Baja | Navegación sin recargas (SPA) | La aplicación navega entre páginas HTML. | Pendiente |
 
 ## Mapa de pantallas
@@ -80,7 +80,7 @@ ElPerchero es un armario virtual para organizar tus prendas y aprovechar mejor l
 | Favoritos | `favoritos.html` | Prendas marcadas como favoritas. |
 | Añadir prenda | `anadir-prenda.html` | Formulario con imagen JPG, PNG o WebP de hasta 1 MB y los datos de la prenda, incluido si es favorita. |
 | ChatBot | `chatbot.html` | Conversación de ejemplo y barra de envío de demostración. |
-| Perfil | `perfil.html` | Nombre, correo, Favoritos, Ayuda, Usuarios y Cerrar sesión. Configuración aparece desactivada. |
+| Perfil | `perfil.html` | Nombre, correo, Favoritos, Ayuda y Cerrar sesión. Configuración contiene el enlace a Usuarios y permite elegir el tema claro, oscuro o del sistema (por defecto). |
 | Iniciar sesión | `login.html` | Nombre de usuario o correo, contraseña y opción «Recordarme». |
 | Registro | `registro.html` | Alta con validaciones. El mismo formulario se reutiliza para gestionar usuarios. |
 | Usuarios | `usuarios.html` | Listado con opciones de registro, edición y borrado. |

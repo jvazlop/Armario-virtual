@@ -27,63 +27,66 @@
     </aside>
     
     <main class="o-layout__main c-contenido zona-principal">
-        <section class="o-container o-container--narrow o-stack o-stack--lg">
-            <header class="cabecera-seccion">
+        <section class="o-container o-stack">
+            <header class="c-alta-prenda__cabecera">
                 <h1>Añadir prenda</h1>
+                <p>Incorpora una nueva prenda a tu armario virtual.</p>
             </header>
-            <form class="formulario-prenda o-stack o-stack--md" method="post">
-                <label class="zona-subida">
-                    <input type="file" name="imagen_prenda" accept=".jpg,.jpeg,.png,.webp" required>
-                    <span class="c-icon c-icon--add"></span>
-                    <span class="texto-principal">Suba la prenda que quiera añadir</span>
-                    <small class="formatos-aceptados">Formatos: JPG, PNG y WEBP (máximo 1 MB)</small>
-                </label>
-
-                <label class="c-campo">
-                    <span class="c-campo__etiqueta">Nombre de la prenda:</span>
-                    <input class="c-campo__control" type="text" id="tipo-prenda" name="tipo_prenda" placeholder="Camisa, chaqueta, etc." required>
-                </label>
-
-                <p class="c-campo">
-                    <label class="c-campo__etiqueta" for="categoria-prenda">Tipo de prenda</label>
-                    <select id="categoria-prenda" name="categoria" required>
-                        <option value="">Selecciona un tipo</option>
-                    </select>
-                </p>
-
-                <p class="c-campo">
-                    <label class="c-campo__etiqueta" for="color-prenda">Color</label>
-                    <input type="text" id="color-prenda" name="color" placeholder="Ej. Azul marino" required>
-                </p>
-
-                <p class="c-campo">
-                    <label class="c-campo__etiqueta" for="talla-prenda">Talla</label>
-                    <input type="text" id="talla-prenda" name="talla" placeholder="Ej. M, 42 o Única" required>
-                </p>
-
-                <p class="c-campo">
-                    <label class="c-campo__etiqueta" for="marca-prenda">Marca</label>
-                    <input type="text" id="marca-prenda" name="marca" placeholder="Ej. Sin marca" required>
-                </p>
-
-                <p class="c-campo">
-                    <label class="c-campo__etiqueta" for="temporada-prenda">Temporada</label>
-                    <input type="text" id="temporada-prenda" name="temporada" placeholder="Ej. Primavera/Verano" required>
-                </p>
-
-                <p class="c-campo">
-                    <label class="c-campo__etiqueta" for="descripcion-nueva-prenda">Descripción</label>
-                    <textarea id="descripcion-nueva-prenda" name="descripcion" rows="4" placeholder="Material, corte o detalles de la prenda" required></textarea>
-                </p>
-
-                <label class="opcion-favorito">
-                    <input type="checkbox" name="favorita">
-                    <span>Marcar como prenda favorita</span>
-                </label>
-
-                <button class="c-button" type="submit" disabled>Guardar prenda</button>
+            <form class="formulario-prenda c-alta-prenda o-stack" method="post">
+                <section class="c-alta-prenda__principal">
+                    <fieldset class="c-alta-prenda__panel o-stack o-stack--sm">
+                        <legend>Fotografía de la prenda</legend>
+                        <label class="zona-subida c-alta-prenda__subida">
+                            <span class="c-icon c-icon--add"></span>
+                            <span class="texto-principal">Selecciona una imagen</span>
+                            <input type="file" name="imagen_prenda" accept=".jpg,.jpeg,.png,.webp" required>
+                        </label>
+                        <small class="formatos-aceptados">JPG, PNG o WebP · Máximo 1 MB</small>
+                    </fieldset>
+                    <fieldset class="c-alta-prenda__panel c-alta-prenda__datos o-grid o-grid--cols-1 o-grid--cols-2-desktop">
+                        <legend>Información de la prenda</legend>
+                        <label class="c-campo c-alta-prenda__campo-completo">
+                            <span class="c-campo__etiqueta">Nombre de la prenda:</span>
+                            <input class="c-campo__control" type="text" id="tipo-prenda" name="tipo_prenda" placeholder="Camisa, chaqueta, etc." required>
+                        </label>
+                        <p class="c-campo">
+                            <label class="c-campo__etiqueta" for="categoria-prenda">Tipo de prenda</label>
+                            <select id="categoria-prenda" name="categoria" required>
+                                <option value="">Selecciona un tipo</option>
+                            </select>
+                        </p>
+                        <p class="c-campo">
+                            <label class="c-campo__etiqueta" for="color-prenda">Color</label>
+                            <input type="text" id="color-prenda" name="color" placeholder="Ej. Azul marino" required>
+                        </p>
+                        <p class="c-campo">
+                            <label class="c-campo__etiqueta" for="talla-prenda">Talla</label>
+                            <input type="text" id="talla-prenda" name="talla" placeholder="Ej. M, 42 o Única" required>
+                        </p>
+                        <p class="c-campo">
+                            <label class="c-campo__etiqueta" for="marca-prenda">Marca</label>
+                            <input type="text" id="marca-prenda" name="marca" placeholder="Ej. Sin marca" required>
+                        </p>
+                        <p class="c-campo c-alta-prenda__campo-completo">
+                            <label class="c-campo__etiqueta" for="temporada-prenda">Temporada</label>
+                            <input type="text" id="temporada-prenda" name="temporada" placeholder="Ej. Primavera/Verano" required>
+                        </p>
+                    </fieldset>
+                </section>
+                <section class="c-alta-prenda__pie o-grid o-grid--cols-1 o-grid--cols-2-desktop">
+                    <p class="c-campo">
+                        <label class="c-campo__etiqueta" for="descripcion-nueva-prenda">Descripción (opcional)</label>
+                        <textarea id="descripcion-nueva-prenda" name="descripcion" rows="2" placeholder="Material, corte o detalles de la prenda"></textarea>
+                    </p>
+                    <section class="o-stack o-stack--sm">
+                        <label class="opcion-favorito">
+                            <input type="checkbox" name="favorita">
+                            <span>Marcar como prenda favorita</span>
+                        </label>
+                        <button class="c-button" type="submit" disabled>Guardar prenda</button>
+                    </section>
+                </section>
                 <output id="estado-prenda">Cargando categorías…</output>
-                <p><a href="armario.html">Volver al armario</a></p>
             </form>
         </section>
     </main>

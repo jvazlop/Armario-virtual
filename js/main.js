@@ -1,4 +1,5 @@
 import { obtenerSesion, cerrarSesion } from './sesion.js';
+import './tema.js';
 
 const entrada = location.pathname.endsWith('/');
 const pagina = location.pathname.split('/').pop() || 'index.html';
@@ -59,5 +60,7 @@ if (comprobarAcceso()) {
     document.querySelector('#correo-perfil').textContent = sesion.correo;
     document.querySelector('#avatar-perfil').textContent = sesion.usuario.slice(0, 2).toUpperCase();
     document.querySelector('.opcion-cerrar-sesion').addEventListener('click', cerrarSesion);
+    const configuracion = document.querySelector('#configuracion-perfil');
+    document.querySelector('#abrir-configuracion').addEventListener('click', () => configuracion.showModal());
   }
 }

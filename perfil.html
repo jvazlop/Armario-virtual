@@ -47,8 +47,27 @@
                 <ul class="c-perfil__opciones o-grid o-grid--cols-1 o-grid--cols-2-tablet">
                     <li><a class="c-opcion-perfil" href="favoritos.html"><span class="c-icon c-icon--star c-opcion-perfil__icono"></span>Favoritos</a></li>
                     <li><a class="c-opcion-perfil" href="ayuda-soporte.html"><span class="c-opcion-perfil__icono">?</span>Ayuda y soporte</a></li>
-                    <li><a class="c-opcion-perfil" href="usuarios.html"><span class="c-icon c-icon--profile c-opcion-perfil__icono"></span>Usuarios</a></li>
-                    <li><button class="c-opcion-perfil" type="button" disabled><span class="c-opcion-perfil__icono">⚙</span>Configuración</button></li>
+                    <li>
+                        <button class="c-opcion-perfil" id="abrir-configuracion" type="button"><span class="c-opcion-perfil__icono">⚙</span>Configuración</button>
+                        <dialog class="c-opcion-perfil__configuracion" id="configuracion-perfil">
+                            <section class="o-stack">
+                                <h2 class="u-subtitulo">Configuración</h2>
+                                <a class="c-opcion-perfil" href="usuarios.html"><span class="c-icon c-icon--profile c-opcion-perfil__icono"></span>Usuarios</a>
+                                <a class="c-opcion-perfil" href="componentes.html"><span class="c-icon c-icon--componentes c-opcion-perfil__icono"></span>Componentes</a>
+                                <p class="c-campo">
+                                    <label for="tema-perfil">Tema</label>
+                                    <select id="tema-perfil">
+                                        <option value="sistema">Según el sistema</option>
+                                        <option value="claro">Claro</option>
+                                        <option value="oscuro">Oscuro</option>
+                                    </select>
+                                </p>
+                                <form method="dialog">
+                                    <button class="c-button c-button--ghost">Cerrar</button>
+                                </form>
+                            </section>
+                        </dialog>
+                    </li>
                     <li><button class="c-opcion-perfil opcion-cerrar-sesion" type="button"><span class="c-opcion-perfil__icono">↪</span>Cerrar sesión</button></li>
                 </ul>
             </section>
