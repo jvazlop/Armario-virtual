@@ -785,10 +785,6 @@
   .c-inicio .c-imagen-destacada {
     border-radius: var(--space-6);
   }
-  .c-inicio .c-imagen-destacada picture {
-    display: block;
-    width: 100%;
-  }
   .c-inicio .c-imagen-destacada__imagen {
     aspect-ratio: 1;
     max-height: 23rem;
