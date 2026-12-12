@@ -25,8 +25,7 @@ export function actualizarSesion(usuario) {
   guardarSesion(usuario, localStorage.getItem(CLAVE) !== null);
 }
 
-export function cerrarSesion() {
+export function borrarSesion() {
   sessionStorage.removeItem(CLAVE);
   localStorage.removeItem(CLAVE);
-  location.replace('login.html');
 }

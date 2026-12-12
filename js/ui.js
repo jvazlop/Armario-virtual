@@ -10,7 +10,7 @@ export function mostrarImagen(contenedor, prenda, clase) {
   contenedor.classList.add('c-imagen-prenda');
 }
 
-function crearTarjetaPrenda(prenda, categoria) {
+function crearTarjetaPrenda(prenda, categoria, enlazar) {
   const item = document.createElement('li');
   item.innerHTML = `
     <article class="c-card c-card--enlazable">
@@ -27,7 +27,7 @@ function crearTarjetaPrenda(prenda, categoria) {
       </footer>
     </article>`;
   const enlace = item.querySelector('a');
-  enlace.href = `prendaespecifica.html?id=${encodeURIComponent(prenda.id)}`;
+  enlace.href = enlazar(`prendaespecifica.html?id=${encodeURIComponent(prenda.id)}`);
   enlace.textContent = prenda.nombre;
   item.querySelector('.c-card__meta').textContent = categoria?.nombre ?? 'Sin categoría';
   const propiedades = [prenda.color, prenda.talla && prenda.talla !== '-' ? `Talla ${prenda.talla}` : '']
@@ -46,10 +46,10 @@ function crearTarjetaPrenda(prenda, categoria) {
   return item;
 }
 
-export function renderizarListadoPrendas(contenedor, prendas, categorias, pendientes) {
+export function renderizarListadoPrendas(contenedor, prendas, categorias, pendientes, enlazar = url => url) {
   const porId = new Map(categorias.map(categoria => [String(categoria.id), categoria]));
   contenedor.replaceChildren(...prendas.map(prenda => {
-    const tarjeta = crearTarjetaPrenda(prenda, porId.get(String(prenda.categoriaId)));
+    const tarjeta = crearTarjetaPrenda(prenda, porId.get(String(prenda.categoriaId)), enlazar);
     tarjeta.querySelector('input').disabled = pendientes.has(String(prenda.id));
     return tarjeta;
   }));

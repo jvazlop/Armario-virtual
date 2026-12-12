@@ -64,3 +64,11 @@
 - **Qué se ha aprovechado:** las opciones Claro, Oscuro y Según el sistema. La última es la opción por defecto; si se elige Claro u Oscuro, el navegador recuerda la preferencia.
 - **Revisión personal:** aprobé las tres opciones y que el tema siguiera al sistema por defecto. Con ayuda de la IA se comprobó en el navegador que la selección se mantiene al navegar y que elegir Según el sistema borra la preferencia guardada.
 - **¿Por qué?** Para poder elegir cómo se ve la web sin tener que cambiar el tema del dispositivo.
+
+### Uso de IA
+
+- **Objetivo:** integrar la navegación SPA de `ManuelTarea` en `main` sin perder los archivos HTML ni los diseños de la web.
+- **Uso realizado:** se utilizó la IA para comparar las ramas y adaptar el router y sus controladores. Al cambiar de ruta, el router carga el HTML de la pantalla y monta su contenido, su cabecera y su navegación.
+- **Qué se ha aprovechado:** la navegación sin recargar la página completa, manteniendo el acceso por URL directa, el menú lateral de escritorio, la barra inferior de móvil y el selector de tema.
+- **Revisión personal:** aprobé la integración con la condición de conservar los diseños de `main`. Con ayuda de la IA se comprobó en local el recorrido de Bienvenida a Armario, los botones Atrás y Adelante, los enlaces directos y el cambio de diseño entre 1023 y 1024 px.
+- **¿Por qué?** Para navegar entre las pantallas sin recargar toda la web y seguir manteniendo un archivo HTML por pantalla.

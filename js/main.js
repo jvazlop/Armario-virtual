@@ -1,10 +1,13 @@
-import { obtenerSesion, cerrarSesion } from './sesion.js';
+import { obtenerSesion } from './sesion.js';
+import { Router } from './router.js';
+import { prepararGestion, prepararMenu } from './layout.js';
+import { esGestionUsuarios } from './rutas.js';
 import './tema.js';
 
 const entrada = location.pathname.endsWith('/');
 const pagina = location.pathname.split('/').pop() || 'index.html';
 const parametros = new URLSearchParams(location.search);
-const gestionUsuarios = pagina === 'registro.html' && (parametros.has('id') || parametros.has('gestion'));
+const gestionUsuarios = pagina === 'registro.html' && esGestionUsuarios(parametros);
 const publica = ['login.html', 'registro.html', 'bienvenida.html'].includes(pagina) && !gestionUsuarios;
 
 function comprobarAcceso() {
@@ -21,13 +24,11 @@ function comprobarAcceso() {
   return true;
 }
 
-if (comprobarAcceso()) {
+if (document.documentElement.hasAttribute('data-spa')) {
+  new Router().iniciar();
+} else if (comprobarAcceso()) {
   if (gestionUsuarios) {
-    document.body.classList.add('o-layout');
-    document.querySelector('.c-sidebar').hidden = false;
-    const principal = document.querySelector('main');
-    principal.classList.replace('c-acceso', 'o-layout__main');
-    principal.classList.add('o-container', 'o-container--narrow', 'c-acceso--gestion');
+    prepararGestion(document.body);
   }
   delete document.documentElement.dataset.acceso;
   window.addEventListener('pageshow', comprobarAcceso);
@@ -35,15 +36,10 @@ if (comprobarAcceso()) {
 
   const menu = document.querySelector('.c-sidebar__list');
   if (menu && (!publica || obtenerSesion())) menu.hidden = false;
-  const favoritos = menu?.querySelector('a[href="favoritos.html"]');
-  if (favoritos) {
-    const item = document.createElement('li');
-    item.innerHTML = '<a class="c-sidebar__link" href="anadir-prenda.html"><span class="c-icon c-icon--add"></span>Añadir</a>';
-    if (pagina === 'anadir-prenda.html') item.firstElementChild.classList.add('c-sidebar__link--actual');
-    favoritos.closest('li').after(item);
-  }
+  prepararMenu(document.body, pagina);
   const modulos = {
     'login.html': () => import('./login-form.js'),
+    'perfil.html': () => import('./perfil.js'),
     'registro.html': () => import('./registro.js'),
     'armario.html': () => import('./armario.js'),
     'favoritos.html': () => import('./armario.js'),
@@ -52,15 +48,11 @@ if (comprobarAcceso()) {
     'usuarios.html': () => import('./usuarios.js'),
     'ayuda-soporte.html': () => import('./contacto.js')
   };
-  await modulos[pagina]?.();
-
-  if (pagina === 'perfil.html') {
-    const sesion = obtenerSesion();
-    document.querySelector('#nombre-perfil').textContent = sesion.usuario;
-    document.querySelector('#correo-perfil').textContent = sesion.correo;
-    document.querySelector('#avatar-perfil').textContent = sesion.usuario.slice(0, 2).toUpperCase();
-    document.querySelector('.opcion-cerrar-sesion').addEventListener('click', cerrarSesion);
-    const configuracion = document.querySelector('#configuracion-perfil');
-    document.querySelector('#abrir-configuracion').addEventListener('click', () => configuracion.showModal());
-  }
+  const controlador = await modulos[pagina]?.();
+  await controlador?.montar?.({
+    principal: document.querySelector('body > main'),
+    parametros,
+    modo: pagina === 'favoritos.html' ? 'favoritos' : undefined,
+    navegar: enlace => location.replace(enlace)
+  });
 }
