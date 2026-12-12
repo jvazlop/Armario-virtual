@@ -31,7 +31,7 @@ La tarjeta también usa una *container query* en `scss/components/_card.scss`. C
 
 ### Justificaciones de los cambios respecto al diseño original
 
-- **Inicio.** En móvil y tablet se mantiene la cabecera morada, los cuatro accesos en cuadrícula y la navegación inferior. En escritorio se conserva el menú lateral y se amplían las tarjetas de acceso, distribuidas en dos columnas.
+- **Inicio.** En móvil y tablet se mantiene la cabecera morada, los cuatro accesos en cuadrícula y la navegación inferior. En escritorio se conserva el menú lateral y se amplían las tarjetas de acceso, distribuidas en dos columnas; cuando el contenedor tiene al menos `56rem`, ocupan una sola fila de cuatro.
 - **Armario y Favoritos.** El mockup móvil muestra dos prendas por fila y la web conserva esa distribución. En tablet se muestran tres para ver más prendas de un vistazo. En escritorio, una *container query* del listado añade la quinta columna solo cuando hay ancho suficiente para las tarjetas.
 - **Añadir prenda.** La web necesita más campos que los que se ven en el mockup. Se agruparon la fotografía y los datos en dos paneles en escritorio para que el formulario sea más corto. En pantallas estrechas los paneles se apilan para que los campos tengan espacio.
 - **Perfil.** Configuración abre un modal pequeño que reúne Usuarios, Componentes y el selector de tema. Así, las opciones de gestión quedan agrupadas dentro de Configuración y no ocupan una fila cada una en el perfil.
