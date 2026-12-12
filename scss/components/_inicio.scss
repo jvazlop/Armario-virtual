@@ -1,0 +1,171 @@
+@use '../settings' as s;
+@use '../tools' as *;
+
+@layer components {
+  .c-inicio {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  .c-inicio__lateral {
+    display: none;
+  }
+
+  .c-inicio__cabecera,
+  .c-inicio__navegacion {
+    background-color: var(--purple-300);
+  }
+
+  .c-inicio__cabecera {
+    --color-text-primary: var(--neutral-950);
+    display: flex;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .c-inicio__navegacion {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1;
+  }
+
+  .c-inicio__destinos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-1);
+    padding: var(--space-1);
+    list-style: none;
+  }
+
+  .c-inicio__enlace {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    color: var(--neutral-950);
+    font-size: var(--font-size-caption);
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      color: var(--neutral-950);
+    }
+
+    &:focus-visible {
+      outline-color: var(--neutral-950);
+    }
+  }
+
+  .c-inicio__enlace--actual {
+    font-weight: var(--font-weight-bold);
+    text-decoration: underline;
+  }
+
+  .c-inicio__principal {
+    display: flex;
+    flex: 1;
+  }
+
+  .c-inicio__contenido {
+    gap: var(--space-3);
+    max-width: 34rem;
+    padding: 0 0 var(--space-16);
+  }
+
+  .c-inicio__atajos,
+  .c-inicio__accesos {
+    flex: 1;
+  }
+
+  .c-inicio__titulo {
+    @include visually-hidden;
+  }
+
+  .c-inicio .c-imagen-destacada {
+    border-radius: var(--space-6);
+  }
+
+  .c-inicio .c-imagen-destacada__imagen {
+    aspect-ratio: 1;
+    max-height: 23rem;
+    object-fit: cover;
+  }
+
+  .c-inicio__accesos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+
+  .c-inicio__accesos .c-tarjeta-acceso {
+    height: 100%;
+    padding: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+
+  .c-inicio__accesos .c-tarjeta-acceso__icono {
+    inline-size: var(--space-10);
+    block-size: var(--space-10);
+  }
+
+  @include from(s.$bp-desktop) {
+    .c-inicio {
+      display: grid;
+      min-height: 100vh;
+    }
+
+    .c-inicio__lateral {
+      display: block;
+    }
+
+    .c-inicio__cabecera,
+    .c-inicio__navegacion {
+      display: none;
+    }
+
+    .c-inicio__principal {
+      display: block;
+    }
+
+    .c-inicio__contenido {
+      gap: var(--space-6);
+      max-width: 50rem;
+      padding: 0 var(--space-6);
+    }
+
+    .c-inicio__titulo {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+    }
+
+    .c-inicio .c-imagen-destacada {
+      border-radius: 0;
+    }
+
+    .c-inicio .c-imagen-destacada__imagen {
+      aspect-ratio: auto;
+      max-height: none;
+    }
+
+    .c-inicio__accesos {
+      grid-template-rows: auto;
+      gap: var(--space-4);
+    }
+
+    .c-inicio__accesos .c-tarjeta-acceso {
+      height: auto;
+      padding: var(--space-6);
+    }
+
+    .c-inicio__accesos .c-tarjeta-acceso__icono {
+      inline-size: var(--space-6);
+      block-size: var(--space-6);
+    }
+  }
+}
