@@ -729,56 +729,6 @@
   }
 }
 @layer components {
-  .c-inicio {
-    display: flex;
-    flex-direction: column;
-    min-height: 100dvh;
-  }
-  .c-inicio__lateral {
-    display: none;
-  }
-  .c-inicio__cabecera,
-  .c-inicio__navegacion {
-    background-color: var(--purple-300);
-  }
-  .c-inicio__cabecera {
-    --color-text-primary: var(--neutral-950);
-    display: flex;
-    padding: var(--space-2) var(--space-4);
-  }
-  .c-inicio__navegacion {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 1;
-  }
-  .c-inicio__destinos {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-1);
-    padding: var(--space-1);
-    list-style: none;
-  }
-  .c-inicio__enlace {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-1);
-    padding: var(--space-1);
-    color: var(--neutral-950);
-    font-size: var(--font-size-caption);
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-  .c-inicio__enlace:hover {
-    color: var(--neutral-950);
-  }
-  .c-inicio__enlace:focus-visible {
-    outline-color: var(--neutral-950);
-  }
-  .c-inicio__enlace--actual {
-    font-weight: var(--font-weight-bold);
-    text-decoration: underline;
-  }
   .c-inicio__principal {
     display: flex;
     flex: 1;
@@ -826,17 +776,6 @@
     block-size: var(--space-10);
   }
   @media (min-width: 64rem) {
-    .c-inicio {
-      display: grid;
-      min-height: 100vh;
-    }
-    .c-inicio__lateral {
-      display: block;
-    }
-    .c-inicio__cabecera,
-    .c-inicio__navegacion {
-      display: none;
-    }
     .c-inicio__principal {
       display: block;
     }
@@ -872,6 +811,121 @@
     .c-inicio__accesos .c-tarjeta-acceso__icono {
       inline-size: var(--space-6);
       block-size: var(--space-6);
+    }
+  }
+}
+@layer components {
+  .c-navegacion-movil {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  .c-navegacion-movil__lateral {
+    display: none;
+  }
+  .c-navegacion-movil__contenido {
+    margin-bottom: var(--space-16);
+  }
+  .c-navegacion-movil__cabecera,
+  .c-navegacion-movil__barra {
+    background-color: var(--purple-300);
+  }
+  .c-navegacion-movil__cabecera {
+    --color-text-primary: var(--neutral-950);
+    display: flex;
+    padding: var(--space-2) var(--space-4);
+  }
+  .c-navegacion-movil__barra {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1;
+  }
+  .c-navegacion-movil__lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-1);
+    padding: var(--space-1);
+    list-style: none;
+  }
+  .c-navegacion-movil__enlace {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    color: var(--neutral-950);
+    font-size: var(--font-size-caption);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .c-navegacion-movil__enlace:hover {
+    color: var(--neutral-950);
+  }
+  .c-navegacion-movil__enlace:focus-visible {
+    outline-color: var(--neutral-950);
+  }
+  .c-navegacion-movil__enlace--actual {
+    font-weight: var(--font-weight-bold);
+    text-decoration: underline;
+  }
+  @media (min-width: 64rem) {
+    .c-navegacion-movil {
+      display: grid;
+      min-height: 100vh;
+    }
+    .c-navegacion-movil__lateral {
+      display: block;
+    }
+    .c-navegacion-movil__contenido {
+      margin-bottom: 0;
+    }
+    .c-navegacion-movil__cabecera,
+    .c-navegacion-movil__barra {
+      display: none;
+    }
+  }
+}
+@layer components {
+  .c-armario {
+    padding-inline: 0;
+    padding-block-end: var(--space-16);
+  }
+  .c-armario__filtros,
+  .c-armario__prendas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .c-armario__busqueda {
+    grid-column: 1/-1;
+  }
+  .c-armario__listado {
+    gap: var(--space-2);
+  }
+  .c-armario__estado:empty {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .c-armario {
+      gap: var(--space-6);
+      padding-inline: var(--space-6);
+      padding-block-end: 0;
+    }
+    .c-armario__filtros {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .c-armario__busqueda {
+      grid-column: auto;
+    }
+    .c-armario__prendas {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .c-armario__listado {
+      gap: var(--space-4);
+    }
+    .c-armario__estado:empty {
+      display: block;
     }
   }
 }
@@ -1335,6 +1389,35 @@
   }
 }
 @layer components {
+  .c-entrada__cabecera {
+    --color-text-primary: var(--neutral-950);
+    display: flex;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--purple-300);
+  }
+  .o-layout .c-entrada__cabecera {
+    display: none;
+  }
+  .c-entrada:not(.o-layout) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    border-bottom: var(--space-3) solid var(--purple-300);
+  }
+  .c-entrada:not(.o-layout) .c-bienvenida,
+  .c-entrada:not(.o-layout) .c-acceso {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr;
+  }
+  .c-entrada:not(.o-layout) .c-acceso {
+    grid-template-areas: "panel";
+  }
+  .c-entrada:not(.o-layout) .c-bienvenida__imagen,
+  .c-entrada:not(.o-layout) .c-acceso__imagen {
+    display: none;
+  }
   .c-bienvenida,
   .c-acceso {
     display: grid;
@@ -1503,6 +1586,30 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr) minmax(0, 1fr);
       grid-template-rows: 1fr;
       grid-template-areas: "izquierda panel derecha";
+    }
+  }
+  @media (min-width: 64rem) {
+    .c-entrada__cabecera {
+      display: none;
+    }
+    .c-entrada:not(.o-layout) {
+      display: block;
+      border-bottom: 0;
+    }
+    .c-entrada:not(.o-layout) .c-bienvenida,
+    .c-entrada:not(.o-layout) .c-acceso {
+      min-height: 100dvh;
+    }
+    .c-entrada:not(.o-layout) .c-bienvenida {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    }
+    .c-entrada:not(.o-layout) .c-acceso {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr) minmax(0, 1fr);
+      grid-template-areas: "izquierda panel derecha";
+    }
+    .c-entrada:not(.o-layout) .c-bienvenida__imagen,
+    .c-entrada:not(.o-layout) .c-acceso__imagen {
+      display: block;
     }
   }
 }

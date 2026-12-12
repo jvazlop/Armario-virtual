@@ -2,6 +2,41 @@
 @use '../tools' as *;
 
 @layer components {
+  .c-entrada__cabecera {
+    --color-text-primary: var(--neutral-950);
+    display: flex;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--purple-300);
+  }
+
+  .o-layout .c-entrada__cabecera {
+    display: none;
+  }
+
+  .c-entrada:not(.o-layout) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    border-bottom: var(--space-3) solid var(--purple-300);
+
+    .c-bienvenida,
+    .c-acceso {
+      flex: 1;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr;
+    }
+
+    .c-acceso {
+      grid-template-areas: 'panel';
+    }
+
+    .c-bienvenida__imagen,
+    .c-acceso__imagen {
+      display: none;
+    }
+  }
+
   .c-bienvenida,
   .c-acceso {
     display: grid;
@@ -198,6 +233,36 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr) minmax(0, 1fr);
       grid-template-rows: 1fr;
       grid-template-areas: 'izquierda panel derecha';
+    }
+  }
+
+  @include from(s.$bp-desktop) {
+    .c-entrada__cabecera {
+      display: none;
+    }
+
+    .c-entrada:not(.o-layout) {
+      display: block;
+      border-bottom: 0;
+
+      .c-bienvenida,
+      .c-acceso {
+        min-height: 100dvh;
+      }
+
+      .c-bienvenida {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      }
+
+      .c-acceso {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr) minmax(0, 1fr);
+        grid-template-areas: 'izquierda panel derecha';
+      }
+
+      .c-bienvenida__imagen,
+      .c-acceso__imagen {
+        display: block;
+      }
     }
   }
 }
