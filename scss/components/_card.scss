@@ -21,6 +21,12 @@
   &:focus-within {
     @include focus-visible;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
 }
 
 .c-card__media {
@@ -117,12 +123,12 @@
   object-fit: cover;
 }
 
-}
-
 .c-card__placeholder {
   display: grid;
   place-items: center;
   padding: var(--space-4);
   color: var(--color-text-secondary);
   text-align: center;
+}
+
 }

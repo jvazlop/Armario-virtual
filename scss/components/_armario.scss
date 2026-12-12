@@ -17,6 +17,10 @@
     grid-column: 1 / -1;
   }
 
+  .c-armario__titulo-filtros {
+    @include visually-hidden;
+  }
+
   .c-armario__listado {
     gap: var(--space-2);
   }

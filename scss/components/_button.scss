@@ -41,6 +41,13 @@
     transform: translateY(0);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    &:hover:not(:disabled),
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
+
   &:focus-visible {
     @include focus-visible;
   }

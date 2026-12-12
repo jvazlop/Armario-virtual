@@ -1,5 +1,7 @@
 # Armario-virtual
 
+[Órbita 3: decisiones de maquetación, enlaces y pendientes](ORBITA3.md)
+
 ## Puesta en marcha
 
 Desde la raíz del proyecto, con Node.js 24 y npm instalados:
