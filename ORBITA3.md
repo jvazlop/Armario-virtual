@@ -23,7 +23,7 @@
 |---|---|---|
 | Menos de `48rem` | Dos columnas para dar espacio a la foto y al nombre de cada prenda. | Barra inferior. |
 | Desde `48rem` hasta antes de `64rem` | Tres columnas para ver más prendas sin que las fotos dominen la pantalla. | Barra inferior. |
-| Desde `64rem` | Cuatro columnas en el espacio de contenido junto al menú. | Menú lateral. |
+| Desde `64rem` | Cuatro columnas; cinco si el listado tiene al menos `64rem` de ancho. | El menú lateral permanece visible al desplazarse. |
 
 La tarjeta también usa una *container query* en `scss/components/_card.scss`. Cuando su ancho interior es de `10rem` o menos, el nombre aprovecha toda la fila y la estrella pasa debajo. Con más espacio, la estrella queda a un lado. Se comprobó con dos tarjetas de 140 y 240 px en la misma ventana: cada una adoptó una distribución distinta sin cambiar el ancho de la pantalla. Esto cubre la adaptación por contenedor del criterio **RA2-f**.
 
@@ -32,7 +32,7 @@ La tarjeta también usa una *container query* en `scss/components/_card.scss`. C
 ### Justificaciones de los cambios respecto al diseño original
 
 - **Inicio.** En móvil y tablet se mantiene la cabecera morada, los cuatro accesos en cuadrícula y la navegación inferior. En escritorio se conserva el menú lateral y se amplían las tarjetas de acceso, distribuidas en dos columnas.
-- **Armario y Favoritos.** El mockup móvil muestra dos prendas por fila y la web conserva esa distribución en móvil. En tablet se muestran tres: con dos columnas y fotos cuadradas, las tarjetas ocupaban demasiado alto y se veían menos prendas de un vistazo. En escritorio hay cuatro columnas.
+- **Armario y Favoritos.** El mockup móvil muestra dos prendas por fila y la web conserva esa distribución. En tablet se muestran tres para ver más prendas de un vistazo. En escritorio, una *container query* del listado añade la quinta columna solo cuando hay ancho suficiente para las tarjetas.
 - **Añadir prenda.** La web necesita más campos que los que se ven en el mockup. Se agruparon la fotografía y los datos en dos paneles en escritorio para que el formulario sea más corto. En pantallas estrechas los paneles se apilan para que los campos tengan espacio.
 - **Perfil.** Configuración abre un modal pequeño que reúne Usuarios, Componentes y el selector de tema. Así, las opciones de gestión quedan agrupadas dentro de Configuración y no ocupan una fila cada una en el perfil.
 
