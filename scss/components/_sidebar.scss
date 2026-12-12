@@ -1,3 +1,4 @@
+@use '../settings' as s;
 @use '../tools' as *;
 
 @layer components {
@@ -13,6 +14,16 @@
   padding: var(--space-6) var(--space-4);
   background-color: var(--color-surface);
   border-inline-end: 1px solid var(--color-border);
+}
+
+@include from(s.$bp-desktop) {
+  .o-layout > .c-sidebar {
+    position: sticky;
+    inset-block-start: 0;
+    align-self: start;
+    block-size: 100dvh;
+    overflow-y: auto;
+  }
 }
 
 .c-sidebar__brand {
