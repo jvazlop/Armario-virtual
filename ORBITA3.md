@@ -4,11 +4,10 @@
 
 | Qué | Enlace |
 |---|---|
-| Aplicación publicada |(elperchero.onrender.com) |
-| Página de componentes |  |
+| Aplicación publicada  |[elperchero.onrender.com ](https://elperchero.onrender.com) ) |
+| Página de componentes | [elperchero.onrender.com ](https://elperchero.onrender.com/index.html#/perfil) dentro del modal de configuración|
 | Archivo de Figma (versión «Entrega Órbita 2») | [Diseño de ElPerchero](https://www.figma.com/design/p5Lmh3AxWE67HLhqqP1ANf/Interfaz-web-Armario-virtual?node-id=177-508) |
 
-GitHub Pages sirve la parte estática. Para probar el registro, el inicio de sesión y los cambios en el armario con la API, sigue la [puesta en marcha del README](README.md#puesta-en-marcha). Comprobamos que Inicio y Componentes responden en Pages; falta confirmar que la publicación recoge todos los últimos ajustes y probar el recorrido en una ventana privada.
 
 ## Decisiones
 
