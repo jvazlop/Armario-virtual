@@ -55,3 +55,12 @@
 - **Qué se ha aprovechado:** las modificaciones necesarias para ejecutar el proyecto tanto en local como en Render, la configuración del servidor y las instrucciones para realizar el despliegue y las actualizaciones automáticas desde GitHub.
 - **Revisión personal:** se configuró manualmente el servicio en Render siguiendo las indicaciones de la IA y se comprobó el funcionamiento de la aplicación mediante el enlace público.
 - **¿Por qué?** Porque GitHub Pages no permite ejecutar JSON Server y necesitaba que los profesores pudieran acceder a todas las funcionalidades del proyecto sin tener que instalarlo en sus ordenadores ni depender de que mi ordenador estuviera encendido.
+
+## 12/12/2026
+### Uso de IA
+
+- **Objetivo:** permitir cambiar el tema de la web desde Perfil → Configuración.
+- **Uso realizado:** se utilizó la IA para implementar el selector de tema y aplicar la preferencia al navegar entre páginas.
+- **Qué se ha aprovechado:** las opciones Claro, Oscuro y Según el sistema. La última es la opción por defecto; si se elige Claro u Oscuro, el navegador recuerda la preferencia.
+- **Revisión personal:** aprobé las tres opciones y que el tema siguiera al sistema por defecto. Con ayuda de la IA se comprobó en el navegador que la selección se mantiene al navegar y que elegir Según el sistema borra la preferencia guardada.
+- **¿Por qué?** Para poder elegir cómo se ve la web sin tener que cambiar el tema del dispositivo.
