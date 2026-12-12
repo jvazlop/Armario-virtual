@@ -59,6 +59,7 @@ async function mostrarDetalle() {
 }
 
 if (id === null) {
+  document.querySelector('#foto-prenda-ejemplo').hidden = false;
   detalle.hidden = false;
 } else if (id.trim()) {
   await mostrarDetalle();

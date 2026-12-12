@@ -44,11 +44,12 @@
   }
 
   .c-perfil__imagen-armario {
-    display: grid;
-    place-items: center;
-    padding: var(--space-8);
-    color: var(--color-text-secondary);
-    background-color: var(--color-surface-secondary);
-    text-align: center;
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 24rem;
+      object-fit: cover;
+    }
   }
 }

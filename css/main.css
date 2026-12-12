@@ -322,7 +322,7 @@
 @layer elements {
   h1 {
     font-family: var(--font-family-primary);
-    font-size: var(--font-size-h1);
+    font-size: clamp(1.5rem, 1rem + 2vw, var(--font-size-h1));
     line-height: var(--line-height-h1);
     font-weight: var(--font-weight-bold);
     color: var(--color-text-primary);
@@ -1217,17 +1217,20 @@
   }
   .c-bienvenida__imagen,
   .c-acceso__imagen {
-    display: grid;
-    place-items: center;
-    padding: var(--space-4);
-    color: var(--neutral-700);
+    position: relative;
+    overflow: hidden;
     background-color: var(--neutral-300);
-    text-align: center;
-    font-size: var(--font-size-caption);
-    overflow-wrap: anywhere;
+  }
+  .c-bienvenida__imagen img,
+  .c-acceso__imagen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .c-bienvenida__imagen {
-    min-block-size: 13rem;
+    aspect-ratio: 3/2;
   }
   .c-acceso {
     --radio-panel: var(--space-6);
@@ -1346,6 +1349,9 @@
     .c-bienvenida {
       grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
     }
+    .c-bienvenida__imagen {
+      aspect-ratio: auto;
+    }
     .c-acceso {
       grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr) minmax(0, 1fr);
       grid-template-rows: 1fr;
@@ -1439,13 +1445,12 @@
     list-style: none;
     gap: var(--space-2) var(--space-6);
   }
-  .c-perfil__imagen-armario {
-    display: grid;
-    place-items: center;
-    padding: var(--space-8);
-    color: var(--color-text-secondary);
-    background-color: var(--color-surface-secondary);
-    text-align: center;
+  .c-perfil__imagen-armario img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 24rem;
+    object-fit: cover;
   }
 }
 @layer components {
