@@ -23,14 +23,14 @@ Para comprobar JavaScript, ejecuta `npm run lint`. Para recompilar SCSS, usa `np
 
 ## Despliegue en Render
 
-Cuando quieras desplegar, sube `feat/render-deployment` a GitHub (`git push -u origin feat/render-deployment`). En Render, elige **New → Web Service → Git Provider**, conecta el repositorio y rellena estos campos:
+Así se rellenaron los campos en render:
 
 | Campo en Render | Valor |
 |---|---|
 | Repository | `jvazlop/Armario-virtual` |
-| Name | `elperchero` (si está disponible) |
+| Name | `elperchero` |
 | Language / Runtime | `Node` |
-| Branch | `feat/render-deployment` |
+| Branch | `main` |
 | Region | `Frankfurt (EU Central)` |
 | Root Directory | Déjalo vacío: `package.json` está en la raíz. |
 | Build Command | `npm ci --omit=dev` |

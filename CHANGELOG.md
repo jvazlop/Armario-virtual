@@ -45,3 +45,13 @@
 - **Qué se ha aprovechado:** las adaptaciones del acceso, el buscador del armario, las fichas de prendas y los favoritos.
 - **Revisión personal:** se comprobó el funcionamiento de los cambios en el navegador y se corrigieron los fallos detectados durante la integración.
 - **¿Por qué?** Para reunir el trabajo de ambas ramas en una sola aplicación y conservar sus funcionalidades.
+
+
+## 11/12/2026
+### Uso de IA
+
+- **Objetivo:** desplegar el proyecto en Render para que se pueda acceder a la aplicación mediante un enlace público, manteniendo el funcionamiento de JSON Server.
+- **Uso realizado:** se utilizó la IA para comparar distintas plataformas de despliegue, adaptar la configuración del proyecto y las peticiones del frontend, mejorar la seguridad de los datos de los usuarios y configurar el servicio en Render.
+- **Qué se ha aprovechado:** las modificaciones necesarias para ejecutar el proyecto tanto en local como en Render, la configuración del servidor y las instrucciones para realizar el despliegue y las actualizaciones automáticas desde GitHub.
+- **Revisión personal:** se configuró manualmente el servicio en Render siguiendo las indicaciones de la IA y se comprobó el funcionamiento de la aplicación mediante el enlace público.
+- **¿Por qué?** Porque GitHub Pages no permite ejecutar JSON Server y necesitaba que los profesores pudieran acceder a todas las funcionalidades del proyecto sin tener que instalarlo en sus ordenadores ni depender de que mi ordenador estuviera encendido.
