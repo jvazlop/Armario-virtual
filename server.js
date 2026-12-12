@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import jsonServer from 'json-server';
 import { configurarUsuarios } from './server/usuarios.js';
+import { configurarChat } from './server/chat.js';
 
 const raiz = fileURLToPath(new URL('.', import.meta.url));
 const app = jsonServer.create();
@@ -32,6 +33,7 @@ app.get(archivosPublicos, (req, res, next) => {
 
 api.render = (_req, res) => res.json(res.locals.data);
 configurarUsuarios(app, api.db, jsonServer.bodyParser);
+configurarChat(app, api.db, jsonServer.bodyParser);
 
 // Exponer solo las colecciones de la demo. JSON Server también incluye /db y relaciones.
 app.all(/^\/(?:prendas|categorias|mensajes)(?:\/[^/]+)?\/?$/, (req, res, next) => {

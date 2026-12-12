@@ -31,30 +31,31 @@
     </header>
 
     <main class="o-layout__main c-contenido c-navegacion-movil__contenido">
-        <section class="o-container o-stack o-stack--lg">
+        <section class="o-container o-container--narrow o-stack">
             <header class="cabecera-seccion">
                 <h1>ChatBot</h1>
             </header>
-            <article class="c-chat o-stack o-stack--lg">
-                <header>
-                    <h2 class="u-subtitulo">Conversación de ejemplo</h2>
+            <article class="c-chat o-stack">
+                <header class="o-stack o-stack--sm">
+                    <h2 class="u-subtitulo">Asistente de estilo</h2>
+                    <p>Pide ideas para combinar prendas de tu armario y favoritos.</p>
                 </header>
-                <ol class="c-chat__historial o-stack o-stack--md">
-                    <li class="c-mensaje c-mensaje--usuario">
-                        <p class="c-mensaje__texto"><strong>Usuario:</strong> ¿Qué me pongo hoy?</p>
-                    </li>
-                    <li class="c-mensaje c-mensaje--asistente">
-                        <p class="c-mensaje__texto"><strong>Asistente (ejemplo):</strong> Buenos días, hoy podrías ponerte este conjunto.</p>
+                <ol id="historial-chat" class="c-chat__historial o-stack o-stack--md">
+                    <li id="saludo-chat" class="c-mensaje c-mensaje--asistente">
+                        <p class="c-mensaje__autor"><span class="c-logo__symbol" aria-hidden="true"></span><strong>ElPerchero</strong></p>
+                        <p class="c-mensaje__burbuja">¿Buscas un conjunto para hoy? Cuéntame para qué ocasión quieres vestirte.</p>
                     </li>
                 </ol>
-                <footer class="c-barra-envio">
-                    <label class="c-barra-envio__campo">
-                        Escribe un mensaje:
-                        <input type="text" id="mensaje" name="mensaje" placeholder="Mensaje">
-                    </label>
-                    <button class="c-button" type="button">Enviar mensaje</button>
-                </footer>
-                <p>Demostración: el mensaje no se envía al asistente ni obtiene respuesta.</p>
+                <ul class="c-chat__historial o-stack o-stack--sm" id="sugerencias-chat">
+                    <li><button class="c-button c-button--ghost" type="button" disabled>¿Qué outfit me pongo hoy?</button></li>
+                    <li><button class="c-button c-button--ghost" type="button" disabled>Creo que va a llover. ¿Qué puedo llevar encima?</button></li>
+                    <li><button class="c-button c-button--ghost" type="button" disabled>¿Qué puedo ponerme encima para una cena informal?</button></li>
+                </ul>
+                <form id="form-chat" class="c-barra-envio" method="post" novalidate>
+                    <input class="c-barra-envio__entrada" type="text" id="mensaje" name="mensaje" aria-label="Escribe tu mensaje" placeholder="Escribe tu mensaje…" maxlength="500" required disabled>
+                    <button class="c-button c-button--violeta" type="submit" disabled>Enviar mensaje</button>
+                </form>
+                <output id="estado-chat" for="mensaje"></output>
             </article>
         </section>
     </main>

@@ -18,7 +18,7 @@
     flex: 1;
   }
 
-  .c-inicio__titulo {
+  .c-inicio__titulo-atajos {
     @include visually-hidden;
   }
 
@@ -60,7 +60,7 @@
       padding: 0 var(--space-6);
     }
 
-    .c-inicio__titulo {
+    .c-inicio__titulo-atajos {
       position: static;
       width: auto;
       height: auto;

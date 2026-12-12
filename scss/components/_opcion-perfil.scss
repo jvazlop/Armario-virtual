@@ -9,6 +9,10 @@
     border-radius: var(--radius-sm);
     overflow-wrap: anywhere;
 
+    h3 label {
+      font: inherit;
+    }
+
     &::backdrop {
       background-color: rgb(0 0 0 / 55%);
     }

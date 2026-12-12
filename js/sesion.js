@@ -27,5 +27,6 @@ export function actualizarSesion(usuario) {
 
 export function borrarSesion() {
   sessionStorage.removeItem(CLAVE);
+  sessionStorage.removeItem('elperchero_chat_historial');
   localStorage.removeItem(CLAVE);
 }

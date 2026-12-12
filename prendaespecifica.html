@@ -33,7 +33,7 @@
     <main class="o-layout__main c-contenido zona-principal c-navegacion-movil__contenido">
         <section class="o-container o-stack o-stack--lg">
             <header class="cabecera-seccion">
-                <p><a href="armario.html">Volver al armario</a></p>
+                <p><a class="c-button c-button--ghost" href="armario.html">Volver al armario</a></p>
                 <h1>Detalle de prenda</h1>
             </header>
             <output id="estado-detalle"></output>
@@ -44,8 +44,9 @@
                     <figcaption>Esta prenda no tiene foto.</figcaption>
                 </figure>
                 <section class="o-stack o-stack--md">
-                    <header>
+                    <header class="c-detalle-prenda__cabecera">
                         <h2 id="nombre-prenda">Chaqueta de ejemplo</h2>
+                        <button class="c-button c-button--ghost" type="button" id="borrar-prenda" hidden>Borrar prenda</button>
                     </header>
                     <section>
                         <h3>Tipo de prenda:</h3>

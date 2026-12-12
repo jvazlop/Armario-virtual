@@ -72,6 +72,13 @@
   --button-active-background: var(--purple-700);
 }
 
+.c-button--violeta {
+  --button-color: var(--neutral-950);
+  --button-background: var(--purple-300);
+  --button-hover-background: var(--button-background);
+  --button-active-background: var(--button-background);
+}
+
 .c-button--ghost {
   --button-color: var(--color-text-primary);
   --button-background: transparent;

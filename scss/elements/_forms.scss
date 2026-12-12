@@ -12,7 +12,7 @@ select {
   color: var(--color-text-primary);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-none);
   @include transition-fast(border-color);
 
   &:hover {
@@ -74,7 +74,7 @@ button {
   font-weight: var(--font-weight-medium);
   padding: var(--space-3) var(--space-6);
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
   @include transition-fast(background-color, transform);
 

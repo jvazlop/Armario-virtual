@@ -40,10 +40,24 @@
     background-color: var(--color-surface);
   }
 
+  .c-detalle-prenda__cabecera,
   .c-detalle-prenda__acciones {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+  }
+
+  .c-detalle-prenda__cabecera {
+    align-items: center;
+
+    h2 {
+      flex: 1 1 5rem;
+    }
+
+    .c-button {
+      margin-inline-start: auto;
+      padding-inline: var(--space-3);
+    }
   }
 
   .c-detalle-prenda__favorito {
