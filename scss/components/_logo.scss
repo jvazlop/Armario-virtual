@@ -1,5 +1,3 @@
-@use '../settings' as s;
-
 @layer components {
 .c-logo {
   display: inline-flex;
@@ -17,17 +15,5 @@
   flex-shrink: 0;
   background-color: currentColor;
   mask: url('../img/logo.png') center / contain no-repeat;
-}
-
-.logo a {
-  color: s.$color-text-primary;
-  font-family: s.$font-family-primary;
-  font-size: s.$font-size-h2;
-  font-weight: s.$font-weight-bold;
-  text-decoration: none;
-
-  &:hover {
-    color: s.$color-primary;
-  }
 }
 }

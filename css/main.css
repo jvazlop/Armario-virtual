@@ -601,36 +601,6 @@
   }
 }
 @layer components {
-  .menu a {
-    color: light-dark(var(--purple-900), var(--neutral-50));
-    font-family: var(--font-family-primary);
-    font-size: 1rem;
-    font-weight: 500;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.25rem;
-    transition: background-color, color 150ms ease;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .menu a {
-      transition: none;
-    }
-  }
-  .menu a:hover {
-    color: light-dark(var(--purple-700), var(--purple-300));
-    background-color: light-dark(var(--neutral-150), var(--neutral-800));
-    text-decoration: none;
-  }
-  .menu a:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-  }
-  .menu a.menu__enlace--actual {
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-}
-@layer components {
   .c-logo {
     display: inline-flex;
     align-items: center;
@@ -646,16 +616,6 @@
     flex-shrink: 0;
     background-color: currentColor;
     mask: url("../img/logo.png") center/contain no-repeat;
-  }
-  .logo a {
-    color: light-dark(var(--purple-900), var(--neutral-50));
-    font-family: "Jacques Francois", serif;
-    font-size: 1.75rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .logo a:hover {
-    color: light-dark(var(--purple-700), var(--purple-300));
   }
 }
 @layer components {
@@ -1745,14 +1705,6 @@
     flex-wrap: wrap;
     align-items: end;
     gap: var(--space-2);
-  }
-  .c-barra-envio__campo {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    flex: 1 1 auto;
-    min-inline-size: 0;
-    margin: 0;
   }
   .c-barra-envio__entrada {
     flex: 1 1 14rem;
