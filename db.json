@@ -260,6 +260,15 @@
       "notificaciones": false,
       "contrasenaHash": "edc59aed4e63b47531ec5003a53e4a2b:5c2b997491471dea3bd65469cb48cc0eb23970f6f417ff77cd881a93735928e7184f0c2a6e0e2177c6d117f60662446efef49bc105346e037d2ec8135491ebc3",
       "id": 1
+    },
+    {
+      "usuario": "dasdasd",
+      "correo": "asdasda@gmail.com",
+      "fechaNacimiento": "2001-01-12",
+      "terminos": true,
+      "notificaciones": true,
+      "contrasenaHash": "4c229ffdeb38090bd0ba11f1469cced8:beb62663306b8d7cc2196f605efbafccc714252f6bd261acfaa4a4a0ed84afe0cf636a77ce88eb3d22133e83980bfb288417b85e4b7e4a70f65578245222c1ba",
+      "id": 2
     }
   ],
   "mensajes": []

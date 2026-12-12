@@ -14,43 +14,13 @@ export async function montar({ principal, signal }) {
   const boton = form.querySelector('[type="submit"]');
   const estado = principal.querySelector('#estado-prenda');
   const campoImagen = campos.imagen_prenda;
-  const vistaPrevia = document.createElement('img');
-  vistaPrevia.alt = 'Vista previa de la prenda';
-  vistaPrevia.width = 160;
-  vistaPrevia.hidden = true;
-  campoImagen.closest('label').after(vistaPrevia);
-  let urlVistaPrevia;
   const camposFicha = {
     nombre: campos.tipo_prenda,
     color: campos.color,
     talla: campos.talla,
     marca: campos.marca,
-    temporada: campos.temporada,
-    descripcion: campos.descripcion
+    temporada: campos.temporada
   };
-
-  function limpiarVistaPrevia() {
-    if (urlVistaPrevia) URL.revokeObjectURL(urlVistaPrevia);
-    urlVistaPrevia = undefined;
-    vistaPrevia.hidden = true;
-    vistaPrevia.removeAttribute('src');
-  }
-
-  campoImagen.addEventListener('change', () => {
-    limpiarVistaPrevia();
-    const archivo = campoImagen.files[0];
-    if (!archivo) return;
-    if (!imagenValida(archivo)) {
-      estado.textContent = errorImagen;
-      return;
-    }
-    if (estado.textContent === errorImagen) estado.textContent = '';
-    urlVistaPrevia = URL.createObjectURL(archivo);
-    vistaPrevia.src = urlVistaPrevia;
-    vistaPrevia.hidden = false;
-  }, { signal });
-  form.addEventListener('reset', limpiarVistaPrevia, { signal });
-  signal?.addEventListener('abort', limpiarVistaPrevia, { once: true });
 
   try {
     const categorias = await obtenerCategorias();
@@ -84,6 +54,7 @@ export async function montar({ principal, signal }) {
       return;
     }
 
+    prenda.descripcion = campos.descripcion.value.trim();
     prenda.categoriaId = Number(campos.categoria.value);
     prenda.favorita = campos.favorita.checked;
     boton.disabled = true;

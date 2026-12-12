@@ -1,4 +1,4 @@
-import { mostrarPantalla, prepararGestion } from './layout.js';
+import { mostrarPantalla, prepararGestion, prepararMenu } from './layout.js';
 import { adaptarEnlaces, enlaceSpa, resolverRuta } from './rutas.js';
 import { obtenerSesion } from './sesion.js';
 
@@ -7,10 +7,8 @@ export class Router {
   #visita;
 
   iniciar() {
-    adaptarEnlaces(document.querySelector('body > .c-sidebar'));
     this.#inicio = {
-      principal: document.querySelector('body > main').cloneNode(true),
-      clases: document.body.className,
+      cuerpo: document.body.cloneNode(true),
       titulo: document.title
     };
 
@@ -62,13 +60,13 @@ export class Router {
     }
 
     if (!destino) {
-      this.#mostrarError('Página no encontrada', ruta);
+      this.#mostrarError('Página no encontrada');
       return;
     }
 
     try {
       const pantalla = ruta === '/'
-        ? { ...this.#inicio, principal: this.#inicio.principal.cloneNode(true) }
+        ? { ...this.#inicio, cuerpo: this.#inicio.cuerpo.cloneNode(true) }
         : await this.#cargar(destino.archivo, visita.signal);
       const controlador = await destino.cargar?.();
       if (visita.signal.aborted || ruta !== this.#rutaActual()) return;
@@ -77,14 +75,14 @@ export class Router {
         return;
       }
 
-      adaptarEnlaces(pantalla.principal);
       if (destino.gestion) {
-        pantalla.clases = 'o-layout';
-        prepararGestion(pantalla.principal);
+        prepararGestion(pantalla.cuerpo);
       }
-      mostrarPantalla(pantalla, destino.gestion ? '/usuarios' : ruta);
+      prepararMenu(pantalla.cuerpo, destino.archivo);
+      adaptarEnlaces(pantalla.cuerpo);
+      const principal = mostrarPantalla(pantalla);
       await controlador?.montar({
-        principal: pantalla.principal,
+        principal,
         parametros: destino.parametros,
         modo: destino.modo,
         signal: visita.signal,
@@ -97,23 +95,22 @@ export class Router {
       });
     } catch {
       if (!visita.signal.aborted && ruta === this.#rutaActual()) {
-        this.#mostrarError('No se pudo cargar la pantalla', ruta, true);
+        this.#mostrarError('No se pudo cargar la pantalla', true);
       }
     }
   }
 
   async #cargar(archivo, signal) {
-    const respuesta = await fetch(`/${archivo}`, { signal });
+    const respuesta = await fetch(archivo, { signal });
     if (!respuesta.ok) throw new Error(`No se pudo cargar ${archivo}`);
 
     const pagina = new DOMParser().parseFromString(await respuesta.text(), 'text/html');
-    const principal = pagina.querySelector('body > main');
-    if (!principal) throw new Error(`Falta el contenido principal de ${archivo}`);
+    if (!pagina.querySelector('body > main')) throw new Error(`Falta el contenido principal de ${archivo}`);
 
-    return { principal, clases: pagina.body.className, titulo: pagina.title };
+    return { cuerpo: pagina.body, titulo: pagina.title };
   }
 
-  #mostrarError(mensaje, ruta, reintentar = false) {
+  #mostrarError(mensaje, reintentar = false) {
     const principal = document.createElement('main');
     principal.className = 'o-container';
     const titulo = document.createElement('h1');
@@ -132,6 +129,8 @@ export class Router {
     enlace.href = obtenerSesion() ? '#/' : '#/bienvenida';
     enlace.textContent = obtenerSesion() ? 'Volver a Inicio' : 'Volver a Bienvenida';
     principal.append(enlace);
-    mostrarPantalla({ principal, clases: '', titulo: `ElPerchero - ${mensaje}` }, ruta);
+    const cuerpo = document.createElement('body');
+    cuerpo.append(principal);
+    mostrarPantalla({ cuerpo, titulo: `ElPerchero - ${mensaje}` });
   }
 }

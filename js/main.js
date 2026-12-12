@@ -1,7 +1,8 @@
 import { obtenerSesion } from './sesion.js';
 import { Router } from './router.js';
-import { prepararGestion } from './layout.js';
+import { prepararGestion, prepararMenu } from './layout.js';
 import { esGestionUsuarios } from './rutas.js';
+import './tema.js';
 
 const entrada = location.pathname.endsWith('/');
 const pagina = location.pathname.split('/').pop() || 'index.html';
@@ -27,9 +28,7 @@ if (document.documentElement.hasAttribute('data-spa')) {
   new Router().iniciar();
 } else if (comprobarAcceso()) {
   if (gestionUsuarios) {
-    document.body.classList.add('o-layout');
-    document.querySelector('.c-sidebar').hidden = false;
-    prepararGestion(document.querySelector('main'));
+    prepararGestion(document.body);
   }
   delete document.documentElement.dataset.acceso;
   window.addEventListener('pageshow', comprobarAcceso);
@@ -37,13 +36,7 @@ if (document.documentElement.hasAttribute('data-spa')) {
 
   const menu = document.querySelector('.c-sidebar__list');
   if (menu && (!publica || obtenerSesion())) menu.hidden = false;
-  const favoritos = menu?.querySelector('a[href="favoritos.html"]');
-  if (favoritos) {
-    const item = document.createElement('li');
-    item.innerHTML = '<a class="c-sidebar__link" href="anadir-prenda.html"><span class="c-icon c-icon--add"></span>Añadir</a>';
-    if (pagina === 'anadir-prenda.html') item.firstElementChild.classList.add('c-sidebar__link--actual');
-    favoritos.closest('li').after(item);
-  }
+  prepararMenu(document.body, pagina);
   const modulos = {
     'login.html': () => import('./login-form.js'),
     'perfil.html': () => import('./perfil.js'),

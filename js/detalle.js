@@ -65,6 +65,7 @@ export async function montar({ principal, parametros, signal }) {
   }
 
   if (id === null) {
+    principal.querySelector('#foto-prenda-ejemplo').hidden = false;
     detalle.hidden = false;
   } else if (id.trim()) {
     await mostrarDetalle();

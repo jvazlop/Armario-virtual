@@ -23,14 +23,14 @@ Para comprobar JavaScript, ejecuta `npm run lint`. Para recompilar SCSS, usa `np
 
 ## Despliegue en Render
 
-Para desplegar la versión del Hito 4, usa la rama `ManuelTarea`. En Render, elige **New → Web Service → Git Provider**, conecta el repositorio y rellena estos campos:
+La configuración de Render usa `main`. En Render, elige **New → Web Service → Git Provider**, conecta el repositorio y rellena estos campos:
 
 | Campo en Render | Valor |
 |---|---|
 | Repository | `jvazlop/Armario-virtual` |
 | Name | `elperchero` (si está disponible) |
 | Language / Runtime | `Node` |
-| Branch | `ManuelTarea` |
+| Branch | `main` |
 | Region | `Frankfurt (EU Central)` |
 | Root Directory | Déjalo vacío: `package.json` está en la raíz. |
 | Build Command | `npm ci --omit=dev` |
@@ -68,12 +68,12 @@ ElPerchero es un armario virtual para organizar tus prendas y aprovechar mejor l
 | Media | Gestión de usuarios | Listado, alta, edición y borrado con confirmación. | Implementada |
 | Baja | Ayuda y contacto | Carga `ayuda.txt` y permite enviar, consultar y borrar mensajes en la demo. | Implementada |
 | Baja | ChatBot de conjuntos | Conversación de ejemplo y barra de envío; no llama a una IA. | Pendiente |
-| Baja | Perfil | Muestra los datos de la sesión y da acceso a Favoritos, Ayuda y Usuarios. Configuración está desactivada. | Parcial |
+| Baja | Perfil | Muestra los datos de la sesión y da acceso a Favoritos, Ayuda y Configuración. | Implementada |
 | Baja | Navegación sin recargas (SPA) | `index.html` cambia de pantalla mediante rutas hash. Los HTML conservan sus URL directas. | Implementada |
 
 ## Hito 4 · Navegación SPA
 
-Entra desde `/` para navegar por la SPA. El router en `js/router.js` lee el hash, comprueba la sesión y carga el HTML de la pantalla con `fetch`. Extrae su `<main>` con `DOMParser` y lo monta junto al menú de `index.html`. Las pantallas con lógica reutilizan el mismo controlador al abrirse en la SPA o como documento independiente.
+Entra desde `/` para navegar por la SPA. El router en `js/router.js` lee el hash, comprueba la sesión y carga el HTML de la pantalla con `fetch`. Con `DOMParser` extrae el contenido de cada página, incluida su cabecera y navegación, y lo monta sin recargar el documento. Las pantallas con lógica reutilizan el mismo controlador al abrirse en la SPA o como documento independiente.
 
 Para Diseño, abre el archivo HTML por su URL directa en el mismo servidor. Cada documento conserva su estructura y su propio menú lateral cuando corresponde. Las pantallas privadas requieren una sesión activa en ambos modos.
 
@@ -88,9 +88,9 @@ Las rutas hash identifican pantallas del navegador; las peticiones a la API sigu
 | Armario | `/#/armario` | `/armario.html` | Listado, búsqueda, filtro y orden. |
 | Detalle | `/#/prendas/17` | `/prendaespecifica.html?id=17` | Ficha de la prenda y su estado de favorito. |
 | Favoritos | `/#/favoritos` | `/favoritos.html` | Prendas marcadas como favoritas. |
-| Añadir prenda | `/#/anadir-prenda` | `/anadir-prenda.html` | Formulario con vista previa y validación de la imagen. |
+| Añadir prenda | `/#/anadir-prenda` | `/anadir-prenda.html` | Formulario con validación de la imagen y descripción opcional. |
 | ChatBot | `/#/chatbot` | `/chatbot.html` | Conversación de demostración. |
-| Perfil | `/#/perfil` | `/perfil.html` | Datos de sesión, accesos y cierre de sesión. |
+| Perfil | `/#/perfil` | `/perfil.html` | Datos de sesión, cierre de sesión y modal de Configuración con Usuarios, Componentes y selector de tema. |
 | Iniciar sesión | `/#/login` | `/login.html` | Acceso con nombre de usuario o correo y contraseña. |
 | Registro | `/#/registro` | `/registro.html` | Alta pública con validaciones. |
 | Usuarios | `/#/usuarios` | `/usuarios.html` | Listado y gestión de usuarios. |
