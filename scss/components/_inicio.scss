@@ -60,6 +60,10 @@
       padding: 0;
     }
 
+    .c-inicio__atajos {
+      container: accesos-inicio / inline-size;
+    }
+
     .c-inicio__titulo-atajos {
       position: static;
       width: auto;
@@ -92,6 +96,12 @@
     .c-inicio__accesos .c-tarjeta-acceso__icono {
       inline-size: var(--space-8);
       block-size: var(--space-8);
+    }
+  }
+
+  @container accesos-inicio (min-width: 56rem) {
+    .c-inicio__accesos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 }
