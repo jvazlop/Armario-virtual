@@ -41,6 +41,13 @@
     transform: translateY(0);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    &:hover:not(:disabled),
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
+
   &:focus-visible {
     @include focus-visible;
   }
@@ -63,6 +70,13 @@
   --button-background: var(--purple-900);
   --button-hover-background: var(--purple-700);
   --button-active-background: var(--purple-700);
+}
+
+.c-button--violeta {
+  --button-color: var(--neutral-950);
+  --button-background: var(--purple-300);
+  --button-hover-background: var(--button-background);
+  --button-active-background: var(--button-background);
 }
 
 .c-button--ghost {

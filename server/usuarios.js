@@ -1,6 +1,7 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { validarEmail, validarPassword } from '../js/validacion.js';
+import { abrirSesionChat, cerrarSesionChat } from './sesion-chat.js';
 
 const derivarClave = promisify(scrypt);
 
@@ -103,7 +104,7 @@ export function configurarUsuarios(app, db, bodyParser) {
 
   app.post('/sesion', async (req, res, next) => {
     try {
-      const { identificador, contrasena } = req.body;
+      const { identificador, contrasena, recordar } = req.body;
       if (typeof identificador !== 'string' || typeof contrasena !== 'string') return res.sendStatus(400);
 
       const usuarios = db.get('usuarios')
@@ -111,6 +112,7 @@ export function configurarUsuarios(app, db, bodyParser) {
       for (const usuario of usuarios) {
         if (await verificarContrasena(usuario, contrasena)) {
           const { id, usuario: nombre, correo } = usuario;
+          abrirSesionChat(req, res, id, recordar === true);
           return res.json({ id, usuario: nombre, correo });
         }
       }
@@ -119,4 +121,6 @@ export function configurarUsuarios(app, db, bodyParser) {
       return next(error);
     }
   });
+
+  app.delete('/sesion', cerrarSesionChat);
 }

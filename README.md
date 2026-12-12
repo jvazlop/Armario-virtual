@@ -1,5 +1,7 @@
 # Armario-virtual
 
+[Órbita 3: decisiones de maquetación, enlaces y pendientes](ORBITA3.md) · [Hito 4: decisiones y seguimiento de la SPA](DECISIONES.md)
+
 ## Puesta en marcha
 
 Desde la raíz del proyecto, con Node.js 24 y npm instalados:
@@ -21,6 +23,19 @@ La demo parte de 18 prendas precargadas. Los registros, las prendas añadidas, l
 
 Para comprobar JavaScript, ejecuta `npm run lint`. Para recompilar SCSS, usa `npm run sass`, `npm run sass:watch` para recompilación automática, o `npm run sass:prod` para la salida minificada.
 
+### Configurar el ChatBot de NVIDIA en local
+
+1. Después de descargar el repositorio, copia `.env.example` como `.env` en la raíz del proyecto. En PowerShell puedes hacerlo con `Copy-Item .env.example .env`. Si ya tienes un `.env`, edítalo directamente.
+2. Abre `.env` y añade tu propia clave de NVIDIA:
+
+   ```dotenv
+   NVIDIA_API_KEY=tu_clave_de_nvidia
+   ```
+
+3. Ejecuta `npm start` o reinicia el servidor si ya estaba abierto: Node lee `.env` al arrancar.
+
+Git ignora `.env`. El repositorio incluye `.env.example` como plantilla, sin ninguna clave. Si no configuras la clave, el resto de la aplicación funciona y el ChatBot avisa de que aún no está configurado.
+
 ## Despliegue en Render
 
 La configuración de Render usa `main`. En Render, elige **New → Web Service → Git Provider**, conecta el repositorio y rellena estos campos:
@@ -28,7 +43,7 @@ La configuración de Render usa `main`. En Render, elige **New → Web Service �
 | Campo en Render | Valor |
 |---|---|
 | Repository | `jvazlop/Armario-virtual` |
-| Name | `elperchero` (si está disponible) |
+| Name | `elperchero` (nombre del servicio existente) |
 | Language / Runtime | `Node` |
 | Branch | `main` |
 | Region | `Frankfurt (EU Central)` |
@@ -50,7 +65,7 @@ Usa solo datos ficticios: correos de `example.com`, fechas de prueba, imágenes 
 
 ## Descripción
 
-ElPerchero es un armario virtual para organizar tus prendas y aprovechar mejor la ropa que ya tienes. La demo permite consultar, añadir y marcar prendas como favoritas. Recomendar combinaciones con IA sigue pendiente.
+ElPerchero es un armario virtual para organizar tus prendas y aprovechar mejor la ropa que ya tienes. La demo permite consultar, añadir y marcar prendas como favoritas. Con NVIDIA configurado, el ChatBot recomienda combinaciones a partir del inventario y los favoritos.
 
 ## Backlog
 
@@ -58,7 +73,8 @@ ElPerchero es un armario virtual para organizar tus prendas y aprovechar mejor l
 |---|---|---|---|
 | Alta | Listado de prendas | Cuadrícula con tarjetas que enlazan a una ficha independiente. | Implementada |
 | Alta | Añadir prenda | Formulario con imagen y datos de la prenda, disponible con sesión iniciada. | Implementada |
-| Alta | Editar y eliminar prendas | La ficha permite cambiar el favorito, pero no editar ni borrar la prenda. | Pendiente |
+| Alta | Eliminar prendas | Desde la ficha, «Borrar prenda» pide confirmación y elimina la prenda del Armario y de Favoritos. | Implementada |
+| Alta | Editar prendas | La ficha permite cambiar si una prenda es favorita; editar el resto de sus datos queda pendiente. | Pendiente |
 | Alta | Favoritos | Se pueden marcar y desmarcar desde las tarjetas o la ficha. Favoritos muestra las prendas marcadas. | Implementada |
 | Media | Filtro por categoría | El selector filtra las prendas por tipo. | Implementada |
 | Media | Búsqueda | El listado consulta la API al escribir. | Implementada |
@@ -67,7 +83,7 @@ ElPerchero es un armario virtual para organizar tus prendas y aprovechar mejor l
 | Media | Registro e inicio de sesión | Acceso con nombre de usuario **o** correo y contraseña. La sesión se puede cerrar desde Perfil. | Implementada |
 | Media | Gestión de usuarios | Listado, alta, edición y borrado con confirmación. | Implementada |
 | Baja | Ayuda y contacto | Carga `ayuda.txt` y permite enviar, consultar y borrar mensajes en la demo. | Implementada |
-| Baja | ChatBot de conjuntos | Conversación de ejemplo y barra de envío; no llama a una IA. | Pendiente |
+| Baja | ChatBot de conjuntos | Sugiere combinaciones con prendas del Armario y Favoritos si se configura `NVIDIA_API_KEY`. | Implementada |
 | Baja | Perfil | Muestra los datos de la sesión y da acceso a Favoritos, Ayuda y Configuración. | Implementada |
 | Baja | Navegación sin recargas (SPA) | `index.html` cambia de pantalla mediante rutas hash. Los HTML conservan sus URL directas. | Implementada |
 
@@ -84,16 +100,16 @@ Las rutas hash identifican pantallas del navegador; las peticiones a la API sigu
 | Vista | Ruta SPA | URL del HTML | Qué muestra |
 |---|---|---|---|
 | Bienvenida | `/#/bienvenida` | `/bienvenida.html` | Entrada a Iniciar sesión o Registrarse. |
-| Inicio | `/#/` | `/index.html` (entrada SPA) | Foto del armario y accesos rápidos. |
-| Armario | `/#/armario` | `/armario.html` | Listado, búsqueda, filtro y orden. |
-| Detalle | `/#/prendas/17` | `/prendaespecifica.html?id=17` | Ficha de la prenda y su estado de favorito. |
+| Inicio | `/#/` | `/index.html` (entrada SPA) | Foto del armario y accesos rápidos a Añadir prenda, Armario, ChatBot y Favoritos. |
+| Armario | `/#/armario` | `/armario.html` | Listado de prendas, búsqueda, filtro por categoría y orden por nombre. |
+| Detalle | `/#/prendas/17` | `/prendaespecifica.html?id=17` | Ficha enlazada desde Armario o Favoritos: imagen, nombre, categoría, color, talla, marca, temporada, descripción y estado de favorito. |
 | Favoritos | `/#/favoritos` | `/favoritos.html` | Prendas marcadas como favoritas. |
-| Añadir prenda | `/#/anadir-prenda` | `/anadir-prenda.html` | Formulario con validación de la imagen y descripción opcional. |
-| ChatBot | `/#/chatbot` | `/chatbot.html` | Conversación de demostración. |
-| Perfil | `/#/perfil` | `/perfil.html` | Datos de sesión, cierre de sesión y modal de Configuración con Usuarios, Componentes y selector de tema. |
-| Iniciar sesión | `/#/login` | `/login.html` | Acceso con nombre de usuario o correo y contraseña. |
-| Registro | `/#/registro` | `/registro.html` | Alta pública con validaciones. |
-| Usuarios | `/#/usuarios` | `/usuarios.html` | Listado y gestión de usuarios. |
+| Añadir prenda | `/#/anadir-prenda` | `/anadir-prenda.html` | Formulario con imagen JPG, PNG o WebP de hasta 1 MB, ficha de la prenda, descripción opcional y casilla de favorito. |
+| ChatBot | `/#/chatbot` | `/chatbot.html` | Asistente de estilo con recomendaciones del Armario y Favoritos. |
+| Perfil | `/#/perfil` | `/perfil.html` | Nombre, correo, Favoritos, Ayuda y Cerrar sesión. Configuración reúne Usuarios, Componentes y el selector de tema: claro, oscuro o según el sistema (por defecto). |
+| Iniciar sesión | `/#/login` | `/login.html` | Acceso con nombre de usuario o correo, contraseña y opción «Recordarme». |
+| Registro | `/#/registro` | `/registro.html` | Alta pública con validaciones. El formulario también se usa en Gestión de usuarios. |
+| Usuarios | `/#/usuarios` | `/usuarios.html` | Listado, alta, edición y borrado de usuarios. |
 | Ayuda y soporte | `/#/ayuda-soporte` | `/ayuda-soporte.html` | Texto de ayuda, contacto e historial de mensajes. |
 | Componentes | `/#/componentes` | `/componentes.html` | Catálogo de componentes en claro y oscuro. |
 

@@ -1,4 +1,4 @@
-import { actualizar, crear, obtenerTodos } from './almacen.js';
+import { actualizar, borrar, crear, obtenerTodos } from './almacen.js';
 
 let categorias;
 const cambiosPrendas = new Set();
@@ -26,6 +26,10 @@ export function guardarFavorito(id, favorita) {
 
 export function guardarPrenda(prenda) {
   return registrarCambio(crear('prendas', prenda));
+}
+
+export function borrarPrenda(id) {
+  return registrarCambio(borrar('prendas', id));
 }
 
 export function esperarCambiosPrendas() {

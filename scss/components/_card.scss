@@ -3,6 +3,7 @@
 
 @layer components {
 .c-card {
+  container: tarjeta-prenda / inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -19,6 +20,12 @@
 
   &:focus-within {
     @include focus-visible;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
   }
 }
 
@@ -89,6 +96,17 @@
   overflow-wrap: anywhere;
 }
 
+@container tarjeta-prenda (max-width: 10rem) {
+  .c-card__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c-card__body .c-favorito--compacto {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+
 .c-imagen-prenda {
   position: relative;
 
@@ -105,12 +123,12 @@
   object-fit: cover;
 }
 
-}
-
 .c-card__placeholder {
   display: grid;
   place-items: center;
   padding: var(--space-4);
   color: var(--color-text-secondary);
   text-align: center;
+}
+
 }

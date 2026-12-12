@@ -1,15 +1,16 @@
 @layer components {
   .c-perfil {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-6);
   }
 
   .c-perfil__avatar {
     display: grid;
+    flex-shrink: 0;
     place-items: center;
-    inline-size: 7rem;
+    inline-size: min(100%, 7rem);
     aspect-ratio: 1;
     color: var(--color-text-primary);
     background-color: var(--color-surface-secondary);
@@ -19,6 +20,7 @@
 
   .c-perfil__datos {
     display: grid;
+    flex: 1 1 12rem;
     grid-template-columns: max-content minmax(0, 1fr);
     min-inline-size: 0;
     overflow-wrap: anywhere;

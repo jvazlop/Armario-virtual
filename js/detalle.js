@@ -1,12 +1,18 @@
 import { obtenerPorId } from './almacen.js';
-import { esperarCambiosPrendas, guardarFavorito, obtenerCategorias } from './estado.js';
+import { borrarPrenda, esperarCambiosPrendas, guardarFavorito, obtenerCategorias } from './estado.js';
 import { mostrarImagen } from './ui.js';
 
-export async function montar({ principal, parametros, signal }) {
+export async function montar({ principal, parametros, signal, navegar }) {
   const id = parametros.get('id');
   const detalle = principal.querySelector('#detalle-prenda');
   const estado = principal.querySelector('#estado-detalle');
   const favorito = principal.querySelector('#alternar-favorito');
+  const borrar = principal.querySelector('#borrar-prenda');
+
+  function bloquearAcciones(bloqueadas) {
+    favorito.disabled = bloqueadas;
+    borrar.disabled = bloqueadas;
+  }
 
   function mostrarFavorito(favorita) {
     principal.querySelector('#insignia-favorito').hidden = !favorita;
@@ -40,6 +46,7 @@ export async function montar({ principal, parametros, signal }) {
       mostrarFavorito(prenda.favorita);
       principal.querySelector('#favorito-ejemplo').hidden = true;
       principal.querySelector('#acciones-detalle').hidden = false;
+      borrar.hidden = false;
       document.title = `ElPerchero - ${prenda.nombre}`;
       detalle.hidden = false;
       estado.textContent = '';
@@ -49,7 +56,7 @@ export async function montar({ principal, parametros, signal }) {
     }
 
     favorito.addEventListener('click', async () => {
-      favorito.disabled = true;
+      bloquearAcciones(true);
       estado.textContent = 'Guardando favorito…';
       try {
         prenda = await guardarFavorito(id, !prenda.favorita);
@@ -59,8 +66,27 @@ export async function montar({ principal, parametros, signal }) {
       } catch {
         if (!signal?.aborted) estado.textContent = 'No se pudo cambiar el favorito.';
       } finally {
-        favorito.disabled = false;
+        bloquearAcciones(false);
       }
+    }, { signal });
+
+    borrar.addEventListener('click', async () => {
+      if (!confirm(`¿Quieres borrar «${prenda.nombre}» del armario? Esta acción no se puede deshacer.`)) return;
+
+      bloquearAcciones(true);
+      estado.textContent = 'Borrando prenda…';
+      try {
+        await borrarPrenda(id);
+      } catch (error) {
+        if (error.status !== 404) {
+          if (!signal?.aborted) {
+            estado.textContent = 'No se pudo borrar la prenda. Inténtalo de nuevo.';
+            bloquearAcciones(false);
+          }
+          return;
+        }
+      }
+      if (!signal?.aborted) navegar('armario.html');
     }, { signal });
   }
 

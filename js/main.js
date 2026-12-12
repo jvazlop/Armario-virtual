@@ -46,6 +46,7 @@ if (document.documentElement.hasAttribute('data-spa')) {
     'anadir-prenda.html': () => import('./anadir-prenda.js'),
     'prendaespecifica.html': () => import('./detalle.js'),
     'usuarios.html': () => import('./usuarios.js'),
+    'chatbot.html': () => import('./chatbot.js'),
     'ayuda-soporte.html': () => import('./contacto.js')
   };
   const controlador = await modulos[pagina]?.();

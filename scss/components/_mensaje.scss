@@ -2,19 +2,46 @@
   .c-mensaje {
     inline-size: fit-content;
     max-inline-size: 100%;
-    padding: var(--space-3) var(--space-4);
-    color: var(--color-on-primary);
-    background-color: var(--color-primary);
-    border-radius: var(--radius-md);
     overflow-wrap: anywhere;
   }
 
   .c-mensaje--usuario {
     margin-inline-start: auto;
+    padding: var(--space-3) var(--space-4);
+    color: var(--color-on-primary);
+    background-color: var(--color-primary);
+    border-radius: var(--radius-md);
   }
 
   .c-mensaje--asistente {
     margin-inline-end: auto;
+  }
+
+  .c-mensaje__autor {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-end: var(--space-2);
+  }
+
+  .c-mensaje__autor .c-logo__symbol {
+    inline-size: 1.75rem;
+    color: var(--color-accent);
+  }
+
+  .c-mensaje__burbuja {
+    padding: var(--space-3) var(--space-4);
+    color: var(--neutral-50);
+    background-color: var(--neutral-800);
+    border-radius: var(--radius-md);
+  }
+
+  .c-mensaje__prendas {
+    list-style: none;
+  }
+
+  .c-mensaje__prendas li + li {
+    margin-block-start: var(--space-2);
   }
 
   .c-mensaje__texto {

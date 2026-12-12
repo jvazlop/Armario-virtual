@@ -126,6 +126,7 @@ export class Router {
     }
 
     const enlace = document.createElement('a');
+    enlace.className = 'c-button c-button--ghost';
     enlace.href = obtenerSesion() ? '#/' : '#/bienvenida';
     enlace.textContent = obtenerSesion() ? 'Volver a Inicio' : 'Volver a Bienvenida';
     principal.append(enlace);

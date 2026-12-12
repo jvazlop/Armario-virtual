@@ -14,4 +14,13 @@
     min-inline-size: 0;
     margin: 0;
   }
+
+  .c-barra-envio__entrada {
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+
+    &::placeholder {
+      opacity: 0.8;
+    }
+  }
 }

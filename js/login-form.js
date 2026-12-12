@@ -35,7 +35,7 @@ export function montar({ principal, signal, navegar }) {
     boton.disabled = true;
     estado.textContent = 'Comprobando usuario…';
     try {
-      const usuario = await crear('sesion', { identificador, contrasena });
+      const usuario = await crear('sesion', { identificador, contrasena, recordar: form.elements.recordarme.checked });
       if (signal?.aborted) return;
       guardarSesion(usuario, form.elements.recordarme.checked);
       navegar('index.html');

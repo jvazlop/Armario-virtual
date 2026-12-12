@@ -27,6 +27,11 @@
     padding: var(--space-2) var(--space-4);
   }
 
+  .c-navegacion-movil__cabecera .c-logo {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
   .c-navegacion-movil__barra {
     position: fixed;
     inset: auto 0 0;

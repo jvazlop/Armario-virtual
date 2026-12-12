@@ -15,7 +15,7 @@
         </header>
         <nav>
             <ul class="c-sidebar__list">
-                <li><a class="c-sidebar__link" href="index.html"><span class="c-icon c-icon--home"></span>Inicio</a></li>
+                                     <li><a class="c-sidebar__link c-sidebar__link--actual" href="index.html"><span class="c-icon c-icon--home"></span>Inicio<span class="c-sidebar__actual"> (página actual)</span></a></li>
                 <li><a class="c-sidebar__link" href="armario.html"><span class="c-icon c-icon--hanger"></span>Armario</a></li>
                 <li><a class="c-sidebar__link" href="favoritos.html"><span class="c-icon c-icon--star"></span>Favoritos</a></li>
                 <li><a class="c-sidebar__link" href="chatbot.html"><span class="c-icon c-icon--chat"></span>Chat bot</a></li>
@@ -25,11 +25,10 @@
     </aside>
 
     <main class="o-layout__main c-catalog__main">
-        <header class="c-catalog__header">
-            <h1>Componentes</h1>
-        </header>
-
         <section class="o-stack o-stack--xl">
+            <header class="c-catalog__header">
+                <h1>Componentes</h1>
+            </header>
 
             <section class="o-stack o-stack--md">
                 <h2>Botones</h2>
@@ -39,7 +38,8 @@
                         <h3>Modo claro</h3>
                         <button class="c-button" type="button">Botón principal</button>
                         <button class="c-button c-button--dark" type="button">Botón oscuro</button>
-                        <button class="c-button c-button--ghost" type="button">Botón de contorno</button>
+                        <button class="c-button c-button--violeta" type="button">Botón violeta claro</button>
+                        <a class="c-button c-button--ghost" href="armario.html">Volver al armario</a>
                         <button class="c-button" type="button" disabled>No disponible</button>
                     </section>
                     </li>
@@ -48,7 +48,8 @@
                         <h3>Modo oscuro</h3>
                         <button class="c-button" type="button">Botón principal</button>
                         <button class="c-button c-button--dark" type="button">Botón oscuro</button>
-                        <button class="c-button c-button--ghost" type="button">Botón de contorno</button>
+                        <button class="c-button c-button--violeta" type="button">Botón violeta claro</button>
+                        <a class="c-button c-button--ghost" href="armario.html">Volver al armario</a>
                         <button class="c-button" type="button" disabled>No disponible</button>
                     </section>
                     </li>
@@ -127,12 +128,12 @@
                             <h3>Modo claro</h3>
                             <nav class="c-sidebar">
                                 <ul class="c-sidebar__list">
-                                    <li><a class="c-sidebar__link" href="index.html"><span class="c-icon c-icon--home"></span>Inicio</a></li>
+                                     <li><a class="c-sidebar__link c-sidebar__link--actual" href="index.html"><span class="c-icon c-icon--home"></span>Inicio<span class="c-sidebar__actual"> (página actual)</span></a></li>
                                     <li><a class="c-sidebar__link" href="armario.html"><span class="c-icon c-icon--hanger"></span>Armario</a></li>
                                     <li><a class="c-sidebar__link" href="favoritos.html"><span class="c-icon c-icon--star"></span>Favoritos</a></li>
                                     <li><a class="c-sidebar__link" href="chatbot.html"><span class="c-icon c-icon--chat"></span>Chat bot</a></li>
                                     <li><a class="c-sidebar__link" href="perfil.html"><span class="c-icon c-icon--profile"></span>Perfil</a></li>
-                                    <li><a class="c-sidebar__link c-sidebar__link--actual" href="componentes.html">Componentes (página actual)</a></li>
+                                     <li><a class="c-sidebar__link" href="anadir-prenda.html"><span class="c-icon c-icon--add"></span>Añadir</a></li>
                                 </ul>
                             </nav>
                         </section>
@@ -147,7 +148,7 @@
                                     <li><a class="c-sidebar__link" href="favoritos.html"><span class="c-icon c-icon--star"></span>Favoritos</a></li>
                                     <li><a class="c-sidebar__link" href="chatbot.html"><span class="c-icon c-icon--chat"></span>Chat bot</a></li>
                                     <li><a class="c-sidebar__link" href="perfil.html"><span class="c-icon c-icon--profile"></span>Perfil</a></li>
-                                    <li><a class="c-sidebar__link c-sidebar__link--actual" href="componentes.html">Componentes (página actual)</a></li>
+                                     <li><a class="c-sidebar__link" href="anadir-prenda.html"><span class="c-icon c-icon--add"></span>Añadir</a></li>
                                 </ul>
                             </nav>
                         </section>
@@ -175,6 +176,18 @@
                                 <label class="c-campo__etiqueta" for="campo-desactivado-claro">Campo no disponible</label>
                                 <input class="c-campo__control" id="campo-desactivado-claro" type="text" disabled>
                             </p>
+                            <p class="c-campo">
+                                <label class="c-campo__etiqueta" for="campo-tipo-claro">Tipo de prenda</label>
+                                <select id="campo-tipo-claro">
+                                    <option value="">Selecciona un tipo</option>
+                                    <option>Camisetas</option>
+                                    <option>Pantalones</option>
+                                </select>
+                            </p>
+                            <p class="c-campo">
+                                <label class="c-campo__etiqueta" for="campo-descripcion-claro">Descripción (opcional)</label>
+                                <textarea id="campo-descripcion-claro" rows="2" placeholder="Material, corte o detalles de la prenda"></textarea>
+                            </p>
                         </section>
                     </li>
                     <li>
@@ -193,6 +206,18 @@
                             <p class="c-campo">
                                 <label class="c-campo__etiqueta" for="campo-desactivado-oscuro">Campo no disponible</label>
                                 <input class="c-campo__control" id="campo-desactivado-oscuro" type="text" disabled>
+                            </p>
+                            <p class="c-campo">
+                                <label class="c-campo__etiqueta" for="campo-tipo-oscuro">Tipo de prenda</label>
+                                <select id="campo-tipo-oscuro">
+                                    <option value="">Selecciona un tipo</option>
+                                    <option>Camisetas</option>
+                                    <option>Pantalones</option>
+                                </select>
+                            </p>
+                            <p class="c-campo">
+                                <label class="c-campo__etiqueta" for="campo-descripcion-oscuro">Descripción (opcional)</label>
+                                <textarea id="campo-descripcion-oscuro" rows="2" placeholder="Material, corte o detalles de la prenda"></textarea>
                             </p>
                         </section>
                     </li>
@@ -227,21 +252,23 @@
                     <li>
                         <section class="c-catalog__theme c-catalog__theme--light o-stack o-stack--md">
                             <h3>Modo claro</h3>
-                            <label class="zona-subida">
-                                <span class="texto-principal">Selecciona una imagen de la prenda</span>
+                            <label class="zona-subida c-alta-prenda__subida">
+                                <span class="c-icon c-icon--add" aria-hidden="true"></span>
+                                <span class="texto-principal">Selecciona una imagen</span>
                                 <input type="file" accept=".jpg,.jpeg,.png,.webp">
-                                <small class="formatos-aceptados">Formatos: JPG, PNG y WEBP</small>
                             </label>
+                            <small class="formatos-aceptados">JPG, PNG o WebP · Máximo 1 MB</small>
                         </section>
                     </li>
                     <li>
                         <section class="c-catalog__theme c-catalog__theme--dark o-stack o-stack--md">
                             <h3>Modo oscuro</h3>
-                            <label class="zona-subida">
-                                <span class="texto-principal">Selecciona una imagen de la prenda</span>
+                            <label class="zona-subida c-alta-prenda__subida">
+                                <span class="c-icon c-icon--add" aria-hidden="true"></span>
+                                <span class="texto-principal">Selecciona una imagen</span>
                                 <input type="file" accept=".jpg,.jpeg,.png,.webp">
-                                <small class="formatos-aceptados">Formatos: JPG, PNG y WEBP</small>
                             </label>
+                            <small class="formatos-aceptados">JPG, PNG o WebP · Máximo 1 MB</small>
                         </section>
                     </li>
                 </ul>
@@ -251,47 +278,43 @@
                 <h2>Formularios de acceso</h2>
                 <p>No introduzcas datos reales: estos formularios no crean cuentas ni inician sesión.</p>
                 <ul class="c-catalog__list o-grid o-grid--cols-1 o-grid--cols-2-desktop">
-                    <li>
-                        <section class="c-catalog__theme c-catalog__theme--light o-stack o-stack--md">
+                    <li class="c-catalog__theme c-catalog__theme--light">
+                        <section class="c-formulario-acceso o-stack o-stack--md">
                             <h3>Iniciar sesión · modo claro</h3>
-                            <section class="c-formulario-acceso o-stack o-stack--md">
-                                <nav>
-                                    <ul class="c-formulario-acceso__navegacion">
-                                        <li><a href="login.html">Iniciar sesión</a></li>
-                                        <li><a href="registro.html">Registrarse</a></li>
-                                    </ul>
-                                </nav>
-                                <form class="o-stack o-stack--md">
-                                    <p class="c-campo"><label class="c-campo__etiqueta" for="muestra-acceso-correo">Correo electrónico</label><input class="c-campo__control" id="muestra-acceso-correo" type="email" autocomplete="off"></p>
-                                    <p class="c-campo"><label class="c-campo__etiqueta" for="muestra-acceso-clave">Contraseña</label><input class="c-campo__control" id="muestra-acceso-clave" type="password" autocomplete="off"></p>
-                                    <label class="opcion-favorito"><input type="checkbox"><span>Recordarme</span></label>
-                                    <button class="c-button" type="button" disabled>Iniciar sesión</button>
-                                </form>
-                                <hr>
-                                <button class="c-button c-button--block" type="button" disabled><span class="c-button__icon c-icon c-icon--google"></span>Continuar con Google</button>
-                                <button class="c-button c-button--block" type="button" disabled><span class="c-button__icon c-icon c-icon--apple"></span>Continuar con Apple</button>
-                            </section>
+                            <nav>
+                                <ul class="c-formulario-acceso__navegacion">
+                                    <li><a href="login.html">Iniciar sesión</a></li>
+                                    <li><a href="registro.html">Registrarse</a></li>
+                                </ul>
+                            </nav>
+                            <form class="o-stack o-stack--md">
+                                <p class="c-campo"><label class="c-campo__etiqueta" for="muestra-acceso-usuario">Usuario o correo electrónico</label><input class="c-campo__control" id="muestra-acceso-usuario" type="text" autocomplete="off"></p>
+                                <p class="c-campo"><label class="c-campo__etiqueta" for="muestra-acceso-clave">Contraseña</label><input class="c-campo__control" id="muestra-acceso-clave" type="password" autocomplete="off"></p>
+                                <label class="opcion-favorito"><input type="checkbox"><span>Recordarme</span></label>
+                                <button class="c-button" type="button" disabled>Iniciar sesión</button>
+                            </form>
+                            <hr>
+                            <button class="c-button c-button--block" type="button" disabled><span class="c-button__icon c-icon c-icon--google"></span>Continuar con Google</button>
+                            <button class="c-button c-button--block" type="button" disabled><span class="c-button__icon c-icon c-icon--apple"></span>Continuar con Apple</button>
                         </section>
                     </li>
-                    <li>
-                        <section class="c-catalog__theme c-catalog__theme--dark o-stack o-stack--md">
+                    <li class="c-catalog__theme c-catalog__theme--dark">
+                        <section class="c-formulario-acceso o-stack o-stack--md">
                             <h3>Registrarse · modo oscuro</h3>
-                            <section class="c-formulario-acceso o-stack o-stack--md">
-                                <nav>
-                                    <ul class="c-formulario-acceso__navegacion">
-                                        <li><a href="login.html">Iniciar sesión</a></li>
-                                        <li><a href="registro.html">Registrarse</a></li>
-                                    </ul>
-                                </nav>
-                                <form class="o-stack o-stack--md">
-                                    <p class="c-campo"><label class="c-campo__etiqueta" for="muestra-registro-correo">Correo electrónico</label><input class="c-campo__control" id="muestra-registro-correo" type="email" autocomplete="off"></p>
-                                    <p class="c-campo"><label class="c-campo__etiqueta" for="muestra-registro-clave">Contraseña</label><input class="c-campo__control" id="muestra-registro-clave" type="password" autocomplete="off"></p>
-                                    <p class="c-campo"><label class="c-campo__etiqueta" for="muestra-registro-confirmar">Confirmar contraseña</label><input class="c-campo__control" id="muestra-registro-confirmar" type="password" autocomplete="off"></p>
-                                    <label class="opcion-favorito"><input type="checkbox"><span>Acepto los términos y condiciones</span></label>
-                                    <label class="opcion-favorito"><input type="checkbox"><span>Aceptar recibir notificaciones</span></label>
-                                    <button class="c-button" type="button" disabled>Registrarse</button>
-                                </form>
-                            </section>
+                            <nav>
+                                <ul class="c-formulario-acceso__navegacion">
+                                    <li><a href="login.html">Iniciar sesión</a></li>
+                                    <li><a href="registro.html">Registrarse</a></li>
+                                </ul>
+                            </nav>
+                            <form class="o-stack o-stack--md">
+                                <p class="c-campo"><label class="c-campo__etiqueta" for="muestra-registro-correo">Correo electrónico</label><input class="c-campo__control" id="muestra-registro-correo" type="email" autocomplete="off"></p>
+                                <p class="c-campo"><label class="c-campo__etiqueta" for="muestra-registro-clave">Contraseña</label><input class="c-campo__control" id="muestra-registro-clave" type="password" autocomplete="off"></p>
+                                <p class="c-campo"><label class="c-campo__etiqueta" for="muestra-registro-confirmar">Confirmar contraseña</label><input class="c-campo__control" id="muestra-registro-confirmar" type="password" autocomplete="off"></p>
+                                <label class="opcion-favorito"><input type="checkbox"><span>Acepto los términos y condiciones</span></label>
+                                <label class="opcion-favorito"><input type="checkbox"><span>Aceptar recibir notificaciones</span></label>
+                                <button class="c-button" type="button" disabled>Registrarse</button>
+                            </form>
                         </section>
                     </li>
                 </ul>
@@ -304,8 +327,15 @@
                         <section class="c-catalog__theme c-catalog__theme--light o-stack o-stack--md">
                             <h3>Modo claro</h3>
                             <ol class="c-catalog__list o-stack o-stack--md">
-                                <li class="c-mensaje c-mensaje--usuario"><p class="c-mensaje__texto"><strong>Usuario:</strong> ¿Qué me pongo hoy?</p></li>
-                                <li class="c-mensaje c-mensaje--asistente"><p class="c-mensaje__texto"><strong>Asistente:</strong> Buenos días, hoy podrías ponerte este conjunto.</p></li>
+                                 <li class="c-mensaje c-mensaje--usuario"><p class="c-mensaje__texto"><strong>Tú:</strong> ¿Qué me pongo hoy?</p></li>
+                                <li class="c-mensaje c-mensaje--asistente">
+                                    <p class="c-mensaje__autor"><span class="c-logo__symbol" aria-hidden="true"></span><strong>ElPerchero</strong></p>
+                                     <ul class="c-mensaje__burbuja c-mensaje__prendas">
+                                         <li>Parte de arriba: Camiseta básica blanca</li>
+                                         <li>Parte de abajo: Jeans slim fit azul oscuro</li>
+                                         <li>Para llevar encima: Cazadora bomber negra</li>
+                                     </ul>
+                                </li>
                             </ol>
                         </section>
                     </li>
@@ -313,8 +343,15 @@
                         <section class="c-catalog__theme c-catalog__theme--dark o-stack o-stack--md">
                             <h3>Modo oscuro</h3>
                             <ol class="c-catalog__list o-stack o-stack--md">
-                                <li class="c-mensaje c-mensaje--usuario"><p class="c-mensaje__texto"><strong>Usuario:</strong> ¿Qué me pongo hoy?</p></li>
-                                <li class="c-mensaje c-mensaje--asistente"><p class="c-mensaje__texto"><strong>Asistente:</strong> Buenos días, hoy podrías ponerte este conjunto.</p></li>
+                                 <li class="c-mensaje c-mensaje--usuario"><p class="c-mensaje__texto"><strong>Tú:</strong> ¿Qué me pongo hoy?</p></li>
+                                <li class="c-mensaje c-mensaje--asistente">
+                                    <p class="c-mensaje__autor"><span class="c-logo__symbol" aria-hidden="true"></span><strong>ElPerchero</strong></p>
+                                     <ul class="c-mensaje__burbuja c-mensaje__prendas">
+                                         <li>Parte de arriba: Camiseta básica blanca</li>
+                                         <li>Parte de abajo: Jeans slim fit azul oscuro</li>
+                                         <li>Para llevar encima: Cazadora bomber negra</li>
+                                     </ul>
+                                </li>
                             </ol>
                         </section>
                     </li>
@@ -323,20 +360,29 @@
 
             <section class="o-stack o-stack--md">
                 <h2>Panel de chat</h2>
+                <p>Ejemplo visual: el envío está desactivado.</p>
                 <ul class="c-catalog__list o-grid o-grid--cols-1 o-grid--cols-2-desktop">
                     <li>
                         <section class="c-catalog__theme c-catalog__theme--light o-stack o-stack--md">
                             <h3>Modo claro</h3>
                             <section class="c-chat o-stack o-stack--md">
-                                <h4>Conversación de ejemplo</h4>
+                                <header class="o-stack o-stack--sm">
+                                    <h4 class="u-subtitulo">Asistente de estilo</h4>
+                                    <p>Pide ideas para combinar prendas de tu armario y favoritos.</p>
+                                </header>
                                 <ol class="c-chat__historial o-stack o-stack--md">
-                                    <li class="c-mensaje c-mensaje--usuario"><p class="c-mensaje__texto"><strong>Usuario:</strong> ¿Qué me pongo hoy?</p></li>
-                                    <li class="c-mensaje c-mensaje--asistente"><p class="c-mensaje__texto"><strong>Asistente:</strong> Buenos días, hoy podrías ponerte este conjunto.</p></li>
+                                    <li class="c-mensaje c-mensaje--asistente">
+                                        <p class="c-mensaje__autor"><span class="c-logo__symbol" aria-hidden="true"></span><strong>ElPerchero</strong></p>
+                                        <p class="c-mensaje__burbuja">¿Buscas un conjunto para hoy? Cuéntame para qué ocasión quieres vestirte.</p>
+                                    </li>
                                 </ol>
-                                <form class="c-barra-envio">
-                                    <p class="c-barra-envio__campo c-campo"><label class="c-campo__etiqueta" for="chat-claro">Escribe un mensaje</label><input id="chat-claro" type="text" placeholder="Mensaje"></p>
-                                    <button class="c-button" type="button" disabled>Enviar</button>
-                                </form>
+                                <ul class="c-chat__historial o-stack o-stack--sm">
+                                    <li><button class="c-button c-button--ghost" type="button" disabled>¿Qué outfit me pongo hoy?</button></li>
+                                </ul>
+                                <p class="c-barra-envio">
+                                    <input class="c-barra-envio__entrada" type="text" aria-label="Escribe tu mensaje" placeholder="Escribe tu mensaje…" maxlength="500">
+                                    <button class="c-button c-button--violeta" type="button" disabled>Enviar mensaje</button>
+                                </p>
                             </section>
                         </section>
                     </li>
@@ -344,15 +390,23 @@
                         <section class="c-catalog__theme c-catalog__theme--dark o-stack o-stack--md">
                             <h3>Modo oscuro</h3>
                             <section class="c-chat o-stack o-stack--md">
-                                <h4>Conversación de ejemplo</h4>
+                                <header class="o-stack o-stack--sm">
+                                    <h4 class="u-subtitulo">Asistente de estilo</h4>
+                                    <p>Pide ideas para combinar prendas de tu armario y favoritos.</p>
+                                </header>
                                 <ol class="c-chat__historial o-stack o-stack--md">
-                                    <li class="c-mensaje c-mensaje--usuario"><p class="c-mensaje__texto"><strong>Usuario:</strong> ¿Qué me pongo hoy?</p></li>
-                                    <li class="c-mensaje c-mensaje--asistente"><p class="c-mensaje__texto"><strong>Asistente:</strong> Buenos días, hoy podrías ponerte este conjunto.</p></li>
+                                    <li class="c-mensaje c-mensaje--asistente">
+                                        <p class="c-mensaje__autor"><span class="c-logo__symbol" aria-hidden="true"></span><strong>ElPerchero</strong></p>
+                                        <p class="c-mensaje__burbuja">¿Buscas un conjunto para hoy? Cuéntame para qué ocasión quieres vestirte.</p>
+                                    </li>
                                 </ol>
-                                <form class="c-barra-envio">
-                                    <p class="c-barra-envio__campo c-campo"><label class="c-campo__etiqueta" for="chat-oscuro">Escribe un mensaje</label><input id="chat-oscuro" type="text" placeholder="Mensaje"></p>
-                                    <button class="c-button" type="button" disabled>Enviar</button>
-                                </form>
+                                <ul class="c-chat__historial o-stack o-stack--sm">
+                                    <li><button class="c-button c-button--ghost" type="button" disabled>¿Qué outfit me pongo hoy?</button></li>
+                                </ul>
+                                <p class="c-barra-envio">
+                                    <input class="c-barra-envio__entrada" type="text" aria-label="Escribe tu mensaje" placeholder="Escribe tu mensaje…" maxlength="500">
+                                    <button class="c-button c-button--violeta" type="button" disabled>Enviar mensaje</button>
+                                </p>
                             </section>
                         </section>
                     </li>
@@ -361,35 +415,72 @@
 
             <section class="o-stack o-stack--md">
                 <h2>Perfil y opciones</h2>
+                <p>Abre Configuración para ver el diálogo en cada modo. El tema que elijas aquí no se guarda.</p>
                 <ul class="c-catalog__list o-grid o-grid--cols-1 o-grid--cols-2-desktop">
                     <li>
                         <section class="c-catalog__theme c-catalog__theme--light o-stack o-stack--md">
                             <h3>Modo claro</h3>
-                            <section class="c-perfil">
-                                <figure><p class="c-perfil__avatar">PE</p><figcaption>Avatar de ejemplo</figcaption></figure>
-                                <dl class="c-perfil__datos"><dt>Nombre</dt><dd>Persona de ejemplo</dd><dt>Correo</dt><dd>persona@example.com</dd></dl>
-                            </section>
-                            <ul class="c-catalog__list">
-                                <li><a class="c-opcion-perfil" href="favoritos.html"><span class="c-opcion-perfil__icono c-icon c-icon--star"></span>Favoritos</a></li>
-                                <li><span class="c-opcion-perfil">Ayuda y soporte (no disponible)</span></li>
-                                <li><span class="c-opcion-perfil">Configuración (no disponible)</span></li>
-                                <li><span class="c-opcion-perfil">Cerrar sesión (no disponible)</span></li>
-                            </ul>
+                             <article class="c-perfil" aria-label="Perfil de ejemplo">
+                                 <figure class="c-perfil__avatar"><span>PE</span></figure>
+                                 <dl class="c-perfil__datos"><dt>Nombre</dt><dd>Persona de ejemplo</dd><dt>Correo</dt><dd>persona@example.com</dd></dl>
+                             </article>
+                             <ul class="c-perfil__opciones o-grid o-grid--cols-1">
+                                 <li><a class="c-opcion-perfil" href="favoritos.html"><span class="c-opcion-perfil__icono c-icon c-icon--star"></span>Favoritos</a></li>
+                                 <li><a class="c-opcion-perfil" href="ayuda-soporte.html"><span class="c-opcion-perfil__icono" aria-hidden="true">?</span>Ayuda y soporte</a></li>
+                                 <li><button class="c-opcion-perfil" type="button" commandfor="catalogo-configuracion-clara" command="show-modal"><span class="c-opcion-perfil__icono" aria-hidden="true">⚙</span>Configuración</button></li>
+                                 <li><button class="c-opcion-perfil" type="button" disabled><span class="c-opcion-perfil__icono" aria-hidden="true">↪</span>Cerrar sesión</button></li>
+                             </ul>
+                             <dialog class="c-opcion-perfil__configuracion" id="catalogo-configuracion-clara" aria-labelledby="catalogo-titulo-claro">
+                                 <section class="o-stack">
+                                     <h4 class="u-subtitulo" id="catalogo-titulo-claro">Configuración</h4>
+                                     <a class="c-opcion-perfil" href="usuarios.html"><span class="c-icon c-icon--profile c-opcion-perfil__icono"></span>Usuarios</a>
+                                     <a class="c-opcion-perfil" href="componentes.html"><span class="c-icon c-icon--componentes c-opcion-perfil__icono"></span>Componentes</a>
+                                     <p class="c-campo">
+                                         <label class="c-campo__etiqueta u-subtitulo" for="catalogo-tema-claro">Tema</label>
+                                         <select id="catalogo-tema-claro">
+                                             <option>Según el sistema</option>
+                                             <option selected>Claro</option>
+                                             <option>Oscuro</option>
+                                         </select>
+                                     </p>
+                                     <form method="dialog">
+                                         <button class="c-button c-button--violeta" type="submit">Cerrar</button>
+                                     </form>
+                                 </section>
+                             </dialog>
                         </section>
                     </li>
                     <li>
                         <section class="c-catalog__theme c-catalog__theme--dark o-stack o-stack--md">
                             <h3>Modo oscuro</h3>
-                            <section class="c-perfil">
-                                <figure><p class="c-perfil__avatar">PE</p><figcaption>Avatar de ejemplo</figcaption></figure>
-                                <dl class="c-perfil__datos"><dt>Nombre</dt><dd>Persona de ejemplo</dd><dt>Correo</dt><dd>persona@example.com</dd></dl>
-                            </section>
-                            <ul class="c-catalog__list">
-                                <li><a class="c-opcion-perfil" href="favoritos.html"><span class="c-opcion-perfil__icono c-icon c-icon--star"></span>Favoritos</a></li>
-                                <li><span class="c-opcion-perfil">Ayuda y soporte (no disponible)</span></li>
-                                <li><span class="c-opcion-perfil">Configuración (no disponible)</span></li>
-                                <li><span class="c-opcion-perfil">Cerrar sesión (no disponible)</span></li>
-                            </ul>
+                             <article class="c-perfil" aria-label="Perfil de ejemplo">
+                                 <figure class="c-perfil__avatar"><span>PE</span></figure>
+                                 <dl class="c-perfil__datos"><dt>Nombre</dt><dd>Persona de ejemplo</dd><dt>Correo</dt><dd>persona@example.com</dd></dl>
+                             </article>
+                             <ul class="c-perfil__opciones o-grid o-grid--cols-1">
+                                 <li><a class="c-opcion-perfil" href="favoritos.html"><span class="c-opcion-perfil__icono c-icon c-icon--star"></span>Favoritos</a></li>
+                                 <li><a class="c-opcion-perfil" href="ayuda-soporte.html"><span class="c-opcion-perfil__icono" aria-hidden="true">?</span>Ayuda y soporte</a></li>
+                                 <li><button class="c-opcion-perfil" type="button" commandfor="catalogo-configuracion-oscura" command="show-modal"><span class="c-opcion-perfil__icono" aria-hidden="true">⚙</span>Configuración</button></li>
+                                 <li><button class="c-opcion-perfil" type="button" disabled><span class="c-opcion-perfil__icono" aria-hidden="true">↪</span>Cerrar sesión</button></li>
+                             </ul>
+                             <dialog class="c-opcion-perfil__configuracion" id="catalogo-configuracion-oscura" aria-labelledby="catalogo-titulo-oscuro">
+                                 <section class="o-stack">
+                                     <h4 class="u-subtitulo" id="catalogo-titulo-oscuro">Configuración</h4>
+                                     <a class="c-opcion-perfil" href="usuarios.html"><span class="c-icon c-icon--profile c-opcion-perfil__icono"></span>Usuarios</a>
+                                     <a class="c-opcion-perfil" href="componentes.html"><span class="c-icon c-icon--componentes c-opcion-perfil__icono"></span>Componentes</a>
+                                     <p class="c-campo">
+                                         <label class="c-campo__etiqueta u-subtitulo" for="catalogo-tema-oscuro">Tema</label>
+                                         <select id="catalogo-tema-oscuro">
+                                             <option>Según el sistema</option>
+                                             <option>Claro</option>
+                                             <option selected>Oscuro</option>
+                                         </select>
+                                     </p>
+                                     <form method="dialog">
+                                         <button class="c-button c-button--violeta" type="submit">Cerrar</button>
+                                     </form>
+                                 </section>
+                             </dialog>
                         </section>
                     </li>
                 </ul>
@@ -397,15 +488,22 @@
 
             <section class="o-stack o-stack--md">
                 <h2>Detalle de prenda</h2>
+                <p>Ejemplo visual: las acciones sobre la prenda están desactivadas.</p>
                 <ul class="c-catalog__list o-grid o-grid--cols-1 o-grid--cols-2-desktop">
                     <li>
                         <section class="c-catalog__theme c-catalog__theme--light o-stack o-stack--md">
                             <h3>Modo claro</h3>
                             <article class="c-detalle-prenda o-stack o-stack--md">
-                                <h4>Chaqueta de ejemplo</h4>
+                                <header class="c-detalle-prenda__cabecera">
+                                    <h4>Chaqueta de ejemplo</h4>
+                                    <button class="c-button c-button--ghost" type="button" disabled>Borrar prenda</button>
+                                </header>
                                 <figure class="c-detalle-prenda__imagen c-imagen-prenda"><img class="c-detalle-prenda__foto" src="img/chaqueta-ejemplo.jpg" alt="Chaqueta vaquera de retales azules." width="646" height="900" loading="lazy"></figure>
                                 <p>Tipo de prenda: Chaqueta</p>
-                                <label class="opcion-favorito"><input type="checkbox" checked><span>Prenda favorita</span></label>
+                                <p class="c-detalle-prenda__acciones">
+                                    <a class="c-button c-button--ghost" href="armario.html">Volver al armario</a>
+                                    <button class="c-button" type="button" disabled>Añadir a favoritos</button>
+                                </p>
                             </article>
                         </section>
                     </li>
@@ -413,10 +511,16 @@
                         <section class="c-catalog__theme c-catalog__theme--dark o-stack o-stack--md">
                             <h3>Modo oscuro</h3>
                             <article class="c-detalle-prenda o-stack o-stack--md">
-                                <h4>Chaqueta de ejemplo</h4>
+                                <header class="c-detalle-prenda__cabecera">
+                                    <h4>Chaqueta de ejemplo</h4>
+                                    <button class="c-button c-button--ghost" type="button" disabled>Borrar prenda</button>
+                                </header>
                                 <figure class="c-detalle-prenda__imagen c-imagen-prenda"><img class="c-detalle-prenda__foto" src="img/chaqueta-ejemplo.jpg" alt="Chaqueta vaquera de retales azules." width="646" height="900" loading="lazy"></figure>
                                 <p>Tipo de prenda: Chaqueta</p>
-                                <label class="opcion-favorito"><input type="checkbox" checked><span>Prenda favorita</span></label>
+                                <p class="c-detalle-prenda__acciones">
+                                    <a class="c-button c-button--ghost" href="armario.html">Volver al armario</a>
+                                    <button class="c-button" type="button" disabled>Añadir a favoritos</button>
+                                </p>
                             </article>
                         </section>
                     </li>
@@ -482,40 +586,47 @@
             <section class="o-stack o-stack--md">
                 <h2>Tarjeta de prenda</h2>
                 <ul class="c-catalog__list o-grid o-grid--cols-1 o-grid--cols-3-desktop">
-                    <li>
-                    <article class="c-card">
-                        <img class="c-card__media" src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=340&fit=crop" alt="Jeans slim fit azul oscuro">
-                        <header class="c-card__body">
-                            <h3 class="c-card__title">Jeans slim fit azul oscuro</h3>
-                            <p class="c-card__meta">Azul marino · Talla 32</p>
-                            <a href="prendaespecifica.html">Ver ejemplo de detalle: chaqueta</a>
-                            <label class="c-favorito"><input class="c-favorito__input" type="checkbox" checked><span>Favorito</span><span class="c-favorito__sin-marcar">☆</span><span class="c-favorito__marcada">★</span></label>
-                        </header>
-                    </article>
+                    <li class="c-catalog__theme c-catalog__theme--light o-stack o-stack--sm">
+                        <h3>Modo claro</h3>
+                        <article class="c-card c-card--enlazable">
+                            <figure class="c-card__media c-imagen-prenda">
+                                <img class="c-card__foto" src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=340&fit=crop" alt="Jeans slim fit azul oscuro" loading="lazy">
+                            </figure>
+                            <footer class="c-card__body">
+                                <p class="c-card__meta">Pantalones</p>
+                                <h4 class="c-card__title"><a href="prendaespecifica.html?id=2">Jeans slim fit azul oscuro</a></h4>
+                                <label class="c-favorito c-favorito--compacto"><input class="c-favorito__input" type="checkbox" checked><span class="c-favorito__texto">Favorito: Jeans slim fit azul oscuro</span><span class="c-favorito__sin-marcar">☆</span><span class="c-favorito__marcada">★</span></label>
+                                <p class="c-card__propiedades">Azul marino · Talla 32</p>
+                            </footer>
+                        </article>
                     </li>
 
-                    <li>
-                    <article class="c-card">
-                        <img class="c-card__media" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=340&fit=crop" alt="Camiseta básica blanca">
-                        <header class="c-card__body">
-                            <h3 class="c-card__title">Camiseta básica blanca</h3>
-                            <p class="c-card__meta">Blanco · Talla M</p>
-                            <a href="prendaespecifica.html">Ver ejemplo de detalle: chaqueta</a>
-                            <label class="c-favorito"><input class="c-favorito__input" type="checkbox"><span>Favorito</span><span class="c-favorito__sin-marcar">☆</span><span class="c-favorito__marcada">★</span></label>
-                        </header>
-                    </article>
+                    <li class="c-catalog__theme c-catalog__theme--dark o-stack o-stack--sm">
+                        <h3>Modo oscuro</h3>
+                        <article class="c-card c-card--enlazable">
+                            <figure class="c-card__media c-imagen-prenda">
+                                <img class="c-card__foto" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=340&fit=crop" alt="Camiseta básica blanca" loading="lazy">
+                            </figure>
+                            <footer class="c-card__body">
+                                <p class="c-card__meta">Camisetas</p>
+                                <h4 class="c-card__title"><a href="prendaespecifica.html?id=1">Camiseta básica blanca</a></h4>
+                                <label class="c-favorito c-favorito--compacto"><input class="c-favorito__input" type="checkbox"><span class="c-favorito__texto">Favorito: Camiseta básica blanca</span><span class="c-favorito__sin-marcar">☆</span><span class="c-favorito__marcada">★</span></label>
+                                <p class="c-card__propiedades">Blanco · Talla M</p>
+                            </footer>
+                        </article>
                     </li>
 
-                    <li>
-                    <article class="c-card">
-                        <img class="c-card__media" src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=400&h=340&fit=crop" alt="Botas chelsea marrones">
-                        <header class="c-card__body">
-                            <h3 class="c-card__title">Botas chelsea marrones</h3>
-                            <p class="c-card__meta">Marrón · Talla 41</p>
-                            <a href="prendaespecifica.html">Ver ejemplo de detalle: chaqueta</a>
-                            <label class="c-favorito"><input class="c-favorito__input" type="checkbox" checked><span>Favorito</span><span class="c-favorito__sin-marcar">☆</span><span class="c-favorito__marcada">★</span></label>
-                        </header>
-                    </article>
+                    <li class="c-catalog__theme c-catalog__theme--light o-stack o-stack--sm">
+                        <h3>Sin fotografía</h3>
+                        <article class="c-card c-card--enlazable">
+                            <figure class="c-card__media c-card__placeholder"><figcaption>Imagen pendiente</figcaption></figure>
+                            <footer class="c-card__body">
+                                <p class="c-card__meta">Calzado</p>
+                                <h4 class="c-card__title"><a href="prendaespecifica.html?id=11">Botas chelsea marrones</a></h4>
+                                <label class="c-favorito c-favorito--compacto"><input class="c-favorito__input" type="checkbox" checked><span class="c-favorito__texto">Favorito: Botas chelsea marrones</span><span class="c-favorito__sin-marcar">☆</span><span class="c-favorito__marcada">★</span></label>
+                                <p class="c-card__propiedades">Marrón · Talla 41</p>
+                            </footer>
+                        </article>
                     </li>
                 </ul>
             </section>

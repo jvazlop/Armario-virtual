@@ -9,9 +9,14 @@ export function montar({ principal, signal, navegar }) {
   const configuracion = principal.querySelector('#configuracion-perfil');
   principal.querySelector('#abrir-configuracion').addEventListener('click', () => configuracion.showModal(), { signal });
   montarSelectorTema(configuracion.querySelector('#tema-perfil'), signal);
-  principal.querySelector('.opcion-cerrar-sesion').addEventListener('click', evento => {
+  principal.querySelector('.opcion-cerrar-sesion').addEventListener('click', async evento => {
     evento.preventDefault();
     borrarSesion();
+    try {
+      await fetch('/sesion', { method: 'DELETE', signal: AbortSignal.timeout(3000) });
+    } catch {
+      // La sesión de la interfaz ya se cerró en este navegador.
+    }
     navegar('login.html');
   }, { signal });
 }

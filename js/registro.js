@@ -124,7 +124,16 @@ export async function montar({ principal, parametros, signal, navegar }) {
       const usuario = edicion ? await actualizar('usuarios', id, dato) : await crear('usuarios', dato);
       if (edicion && String(obtenerSesion()?.id) === id) actualizarSesion(usuario);
       if (signal?.aborted) return;
-      if (!gestion) guardarSesion(usuario);
+      if (!gestion) {
+        try {
+          const sesion = await crear('sesion', { identificador: dato.correo, contrasena: dato.contrasena });
+          if (signal?.aborted) return;
+          guardarSesion(sesion);
+        } catch {
+          if (!signal?.aborted) navegar('login.html');
+          return;
+        }
+      }
       navegar(gestion ? 'usuarios.html' : 'index.html');
     } catch {
       if (!signal?.aborted) estado.textContent = 'No se pudo guardar el usuario.';
