@@ -51,3 +51,7 @@ La clase no necesita un constructor explícito porque no recibe parámetros al c
 El agente fue ejecutando `npm run lint` y revisando los cambios durante las distintas fases. Según la conversación, también realizó comprobaciones en el navegador local, tanto con la API real como con respuestas simuladas para probar errores y operaciones lentas. En la comprobación final utilizó una copia aislada de `db.json` para verificar el inicio de sesión, el alta de una prenda, la persistencia de favoritos, las rutas directas y el cierre de sesión.
 
 Con esta forma de trabajar pude decidir la arquitectura antes de modificar el proyecto, revisar los resultados de cada fase y explicar el funcionamiento de los cambios antes de continuar. La comprobación de Render y la confirmación de las trazas en Langfuse quedan pendientes de verificar; la exportación de OpenCode documenta el trabajo realizado, pero no demuestra por sí sola que Langfuse haya recibido las interacciones.
+
+## 21/12/2026 — Mensajes dañados en Soporte
+
+En Soporte mostramos los mensajes válidos y agrupamos los registros que no se pudieron mostrar en un único aviso, para no saturar la pantalla.

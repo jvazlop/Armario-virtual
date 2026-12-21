@@ -298,9 +298,11 @@ export function montar({ principal, signal }) {
       }
 
       const contenido = document.createDocumentFragment();
+      let mensajesOmitidos = 0;
       for (const mensaje of mensajesEnviados) {
         if (!mensaje || !['number', 'string'].includes(typeof mensaje.id)) {
-          throw new TypeError('Se recibió un mensaje sin un identificador válido.');
+          mensajesOmitidos++;
+          continue;
         }
         contenido.append(crearElementoMensaje(mensaje));
       }
@@ -313,9 +315,16 @@ export function montar({ principal, signal }) {
       }
 
       listaMensajes.replaceChildren(contenido);
-      estadoLista.textContent = '';
+      if (mensajesOmitidos === 0) {
+        estadoLista.textContent = '';
+      } else {
+        estadoLista.textContent = mensajesOmitidos === 1
+          ? 'No se pudo mostrar 1 mensaje.'
+          : `No se pudieron mostrar ${mensajesOmitidos} mensajes.`;
+      }
     } catch {
       if (signal?.aborted || lectura !== ultimaLectura) return;
+      listaMensajes.querySelector('.estado-vacio')?.remove();
       estadoLista.textContent = 'No se pudieron cargar los mensajes.';
     }
   }
