@@ -1,0 +1,66 @@
+@layer components {
+  .c-arranque {
+    display: none;
+  }
+
+  [data-arranque] .c-arranque {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-rows: auto 1fr;
+    min-block-size: 100dvh;
+  }
+
+  [data-arranque] body.c-entrada {
+    border-block-end: 0;
+  }
+
+  .c-arranque .c-entrada__cabecera {
+    display: flex;
+  }
+
+  .c-arranque__panel {
+    place-self: center;
+    align-items: center;
+    padding-block: var(--space-6);
+    text-align: center;
+  }
+
+  .c-arranque__cargando,
+  .c-arranque__fallo,
+  [data-arranque="cargando"] .c-arranque__error {
+    display: none;
+  }
+
+  [data-arranque="cargando"] .c-arranque__cargando,
+  [data-arranque="fallo"] .c-arranque__fallo {
+    display: block;
+  }
+
+  .c-arranque__camiseta {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  .c-arranque__barra {
+    inline-size: min(100%, 16rem);
+    block-size: 0.5rem;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-secondary);
+  }
+
+  .c-arranque__barra::before {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--color-primary);
+    content: "";
+    transform-origin: left center;
+    animation: plazo-arranque var(--duracion-arranque) linear both;
+  }
+
+  @keyframes plazo-arranque {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}

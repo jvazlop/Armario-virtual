@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">El Perchero ha sufrido un KO</title>
+  <desc id="description">Una camiseta morada desmayada sobre un montón de pantalones y camisas, con estrellas de mareo.</desc>
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#f8d8ed"/>
+      <stop offset="1" stop-color="#f5c2e0"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#bc98e9"/>
+      <stop offset="1" stop-color="#a989dc"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="248" r="200" fill="url(#pink)"/>
+  <ellipse cx="256" cy="436" rx="188" ry="25" fill="#c6a9e7"/>
+  <g stroke="#45275d" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Ropa del fondo -->
+    <path d="M92 336 Q94 308 123 295 L151 285 185 299 203 329 184 350 155 331 142 359 103 350Z" fill="#e2cdf6"/>
+    <path d="M106 326 Q117 313 139 310" fill="none" stroke="#9971c5" stroke-width="3.5"/>
+    <path d="M319 288 Q346 271 378 277 L421 293 417 316 406 322 430 398 Q419 411 392 410 L367 351 342 386 317 372Z" fill="#ad91dd"/>
+    <path d="M337 290 Q375 281 419 297 L414 314 Q378 307 340 311Z" fill="#cbb0ed"/>
+    <path d="M389 327 L385 351 M402 329 L399 343 M389 398 Q405 391 421 394" fill="none" stroke="#775399" stroke-width="3.4"/>
+    <!-- Camisa lavanda a la izquierda -->
+    <path d="M126 309 Q105 320 89 335 L62 372 Q58 381 70 385 L109 393 125 371 145 401 199 374 207 345 174 318Z" fill="#e9d8fa"/>
+    <path d="M126 309 L143 319 159 311 175 320 154 346 141 338 130 347 117 325Z" fill="#f3e8fc"/>
+    <path d="M70 369 L107 379 M141 337 L163 369" fill="none" stroke-width="4"/>
+    <path d="M89 345 L80 359" fill="none" stroke="#9971c5" stroke-width="3.3"/>
+    <!-- Pantalón desplegado en primer plano -->
+    <path d="M168 339 Q197 338 233 352 L268 370 227 440 Q221 448 202 447 L159 441 Q153 437 159 425 L180 394 142 438 Q135 445 120 437 L81 414 Q72 408 83 399 L141 359Z" fill="#a78bda"/>
+    <path d="M161 347 Q184 352 199 361 M211 376 L180 394 M133 373 L112 397 M206 394 L194 418 M85 411 Q111 413 136 435 M166 430 Q190 429 217 439" fill="none" stroke="#77539e" stroke-width="3.6"/>
+    <!-- Camisa rosa -->
+    <path d="M286 323 Q314 311 344 324 L380 338 398 366 375 392 357 378 363 426 Q317 442 255 425 L257 390 229 401 225 386 250 348Z" fill="#f2bcdd"/>
+    <path d="M286 323 L309 341 328 320 345 327 357 344 334 360 311 344 289 363 272 338Z" fill="#f8d6e9"/>
+    <path d="M235 382 Q255 379 272 392 M311 347 L311 407" fill="none" stroke-width="4"/>
+    <circle cx="320" cy="371" r="3" fill="#45275d" stroke="none"/>
+    <circle cx="318" cy="389" r="3" fill="#45275d" stroke="none"/>
+    <!-- Prenda rosa arrugada -->
+    <path d="M284 405 Q296 392 315 397 Q327 399 344 380 Q354 369 365 377 Q380 388 394 386 Q413 383 421 398 L434 417 Q440 432 423 433 Q408 427 393 435 Q377 449 359 438 L337 429 Q322 434 309 442 Q291 451 274 442 Q254 432 267 418Z" fill="#f5bcdd"/>
+    <path d="M286 426 Q304 423 318 438 M322 423 Q335 406 349 401 M365 400 Q385 419 406 405" stroke="#97619f" stroke-width="3.7" fill="none"/>
+    <!-- Camiseta principal desmayada, sobre toda la ropa -->
+    <path d="M183 219 Q210 230 230 221 Q251 214 267 198 L311 210 Q351 221 370 242 Q380 256 365 271 L349 281 335 271 Q340 292 362 316 Q367 324 358 328 Q316 322 271 337 L226 350 Q214 352 208 340 L186 292 171 306 Q159 318 145 309 L111 286 Q103 277 113 266 Q129 250 152 243Z" fill="url(#shirt)" stroke-width="6.1"/>
+    <!-- Mangas flojas -->
+    <path d="M110 278 Q134 276 162 300 Q165 306 157 309 Q144 313 127 299 Q111 288 110 278Z" fill="#8d68bd" stroke-width="4.3"/>
+    <path d="M367 245 Q352 253 346 268 Q346 277 352 276 Q370 266 371 253Z" fill="#8d68bd" stroke-width="4.3"/>
+    <path d="M170 300 L186 292 M335 271 L311 247" fill="none" stroke-width="4.7"/>
+    <!-- Cara KO -->
+    <g fill="none" stroke-width="4.7">
+      <path d="M205 249 L221 262 M220 247 L207 266"/>
+      <path d="M254 236 L270 249 M269 234 L256 253"/>
+    </g>
+    <path d="M230 287 Q234 274 247 270 Q263 265 275 274 Q282 280 274 287 Q267 291 258 285 Q253 283 247 289 Q236 297 232 295Z" fill="#d58abf" stroke-width="4.4"/>
+    <path d="M221 330 Q229 319 246 315 M290 310 Q309 303 327 307" fill="none" stroke="#8256b1" stroke-width="3.6"/>
+    <!-- Estrellitas de mareo -->
+    <path d="M218 126 Q221 121 225 126 L233 138 247 139 Q253 140 248 145 L236 152 233 166 Q231 172 226 168 L216 158 202 160 Q195 161 198 154 L204 142 200 130 Q199 124 206 127 L216 132Z" fill="#f7dc91" stroke-width="4.5"/>
+    <path d="M275 105 Q279 98 283 105 L289 116 302 118 Q308 120 303 125 L291 132 289 145 Q287 151 281 146 L272 136 259 137 Q252 138 256 131 L262 120 258 109 Q256 103 263 106 L272 111Z" fill="#f7dc91" stroke-width="4.5"/>
+    <path d="M250 151 C278 149 285 165 273 177 C260 192 242 184 254 174 C267 165 277 180 260 190" fill="none" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Estamos ordenando tu armario</title>
+  <desc id="description">Una camiseta violeta sonriente que levanta una percha con una camisa rosa para colgarla en la barra del armario.</desc>
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#f8d8ed"/>
+      <stop offset="1" stop-color="#f5c2e0"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#bc98e9"/>
+      <stop offset="1" stop-color="#a989dc"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="248" r="200" fill="url(#pink)"/>
+  <ellipse cx="256" cy="438" rx="180" ry="20" fill="#c6a9e7"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Barra metálica -->
+    <path d="M66 110H446" fill="none" stroke="#45275d" stroke-width="14"/>
+    <path d="M66 110H446" fill="none" stroke="#bea8d1" stroke-width="6.5"/>
+    <path d="M70 108H442" fill="none" stroke="#e8d8f1" stroke-width="2.1"/>
+    <!-- Una percha libre -->
+    <g stroke="#aa84d4" stroke-width="5.1" fill="none">
+      <path d="M129 130 C123 116 138 107 148 116 C158 125 142 137 142 146 V153"/>
+      <path d="M142 153 L91 185 Q86 190 96 190 H188 Q198 190 193 185Z"/>
+    </g>
+    <!-- Pantalón ya colgado -->
+    <g stroke="#45275d" stroke-width="4.3">
+      <path d="M379 131 C375 117 388 107 399 116 C409 125 392 138 392 147 V151" fill="none"/>
+      <path d="M392 151 L355 173 H428Z" fill="#e1cef1"/>
+      <path d="M352 170 Q389 164 429 170 L435 310 Q419 319 402 313 L392 221 382 313 Q363 322 346 313Z" fill="#bda4e7"/>
+      <path d="M352 183 Q391 178 429 183 M392 187V209 Q397 213 402 208 M355 195 Q370 195 371 211 M426 195 Q412 195 410 211 M351 303 Q365 309 380 303 M405 303 Q420 308 433 301" stroke="#8962ae" stroke-width="3" fill="none"/>
+      <circle cx="392" cy="178" r="2.7" fill="#45275d" stroke="none"/>
+    </g>
+    <!-- Percha que está colocando: gancho apenas por debajo de la barra -->
+    <g transform="rotate(-7 308 174)" stroke="#45275d" stroke-width="5.2">
+      <path d="M294 137 C291 122 303 112 314 119 C327 127 315 143 308 148 V159" fill="none"/>
+      <path d="M308 159 L251 195 Q246 201 254 201 H362 Q370 201 365 195Z" fill="#f3d9ee"/>
+      <!-- Camisa rosa -->
+      <path d="M285 184 L308 193 331 184 350 192 Q363 199 371 213 L386 235 355 254 343 240 347 313 Q309 326 269 313 L274 240 262 254 230 235 245 213 Q255 198 266 193Z" fill="#f2bcdd"/>
+      <path d="M285 184 L308 193 331 184 340 190 322 215 308 202 293 215 276 190Z" fill="#f8d6e9" stroke-width="4"/>
+      <path d="M308 203V313 M242 230 L262 244 M374 231 L355 244 M277 305 Q309 313 340 305" stroke-width="3.1" fill="none"/>
+      <g fill="#45275d" stroke="none">
+        <circle cx="316" cy="232" r="2.8"/>
+        <circle cx="316" cy="254" r="2.8"/>
+        <circle cx="316" cy="276" r="2.8"/>
+        <circle cx="316" cy="298" r="2.8"/>
+      </g>
+    </g>
+    <!-- Ropa doblada pendiente de colocar -->
+    <g stroke="#45275d" stroke-width="4.8">
+      <path d="M280 408 Q284 400 296 399 L405 399 Q417 399 420 408 L419 428 Q416 437 405 437 H296 Q281 437 280 426Z" fill="#ac90db"/>
+      <path d="M295 416H405 Q412 416 413 422" fill="none" stroke="#8058a8" stroke-width="3.4"/>
+      <path d="M289 390 Q293 381 305 381 H396 Q408 382 411 390 V402 Q409 412 398 412 H301 Q289 412 289 403Z" fill="#f4c5e0"/>
+      <path d="M303 398 H398" fill="none" stroke="#b37ca8" stroke-width="3"/>
+      <path d="M305 371 Q308 364 320 365 H387 Q400 365 402 374 V385 Q398 394 387 394 H319 Q309 394 305 385Z" fill="#e9d8fa"/>
+      <path d="M319 383 Q343 384 355 382 H389" fill="none" stroke="#b08cce" stroke-width="3"/>
+    </g>
+    <!-- Patitas de la camiseta, estirada de puntillas -->
+    <g stroke="#45275d" stroke-width="5.8" fill="none">
+      <path d="M127 383 Q125 403 115 423 L102 425"/>
+      <path d="M185 381 Q192 403 199 418 Q201 423 215 422"/>
+    </g>
+    <!-- Mano levantada sujetando la percha -->
+    <path d="M234 195 Q247 185 251 177 Q259 166 267 174 Q272 177 266 183 L261 189 Q272 187 275 194 Q275 203 261 209 L244 214Z" fill="#b99ae8" stroke="#45275d" stroke-width="4.6"/>
+    <!-- Camiseta mascota y manga levantada -->
+    <path d="M113 244 Q134 258 155 246 Q168 241 178 225 L190 224 Q206 218 214 197 L222 179 Q240 178 253 194 L247 218 Q236 255 220 269 L213 276 L225 386 Q222 397 205 398 L116 404 Q103 405 101 393 L95 321 75 342 49 316 Q72 277 87 259Z" fill="url(#shirt)" stroke="#45275d" stroke-width="6.1"/>
+    <!-- Ribete del cuello y mangas -->
+    <path d="M113 244 Q134 258 155 246 Q168 241 178 225 L190 224 Q179 247 160 258 Q134 273 103 250Z" fill="#9670c8" stroke="#45275d" stroke-width="4.2"/>
+    <path d="M222 179 Q238 178 253 194 L250 204 Q232 190 219 190Z" fill="#9370c6" stroke="#45275d" stroke-width="4"/>
+    <path d="M52 316 L75 332 95 311 M111 388 Q152 388 210 383 M108 328 L111 349" fill="none" stroke="#8058a8" stroke-width="3.5"/>
+    <!-- Carita mirando hacia la camisa que coloca -->
+    <g fill="#45275d">
+      <ellipse cx="145" cy="302" rx="4.8" ry="5.5"/>
+      <ellipse cx="180" cy="292" rx="4.8" ry="5.5"/>
+    </g>
+    <g fill="#df9ccc">
+      <ellipse cx="136" cy="320" rx="8" ry="4.8"/>
+      <ellipse cx="191" cy="308" rx="8" ry="4.8"/>
+    </g>
+    <path d="M156 315 Q170 328 182 309" fill="none" stroke="#45275d" stroke-width="4.8"/>
+    <!-- Destellos de esfuerzo y orden -->
+    <g fill="#f9e3f2" stroke="#9568bf" stroke-width="3.6">
+      <path d="M224 136 Q226 148 240 151 Q226 153 224 167 Q222 153 208 151 Q222 148 224 136Z"/>
+      <path d="M90 207 Q92 219 105 221 Q92 224 90 237 Q88 224 75 221 Q88 219 90 207Z"/>
+      <path d="M432 339 Q434 353 449 355 Q434 358 432 373 Q430 358 415 355 Q430 353 432 339Z"/>
+    </g>
+    <path d="M263 124 Q257 117 260 111 M278 102 L283 92" fill="none" stroke="#b184d5" stroke-width="3.7"/>
+  </g>
+</svg>

@@ -1,14 +1,23 @@
 import { actualizar, borrar, crear, obtenerTodos } from './almacen.js';
 
 let categorias;
+let cargaCategorias;
 const cambiosPrendas = new Set();
 
-export function obtenerCategorias() {
-  categorias ??= obtenerTodos('categorias').catch(error => {
-    categorias = undefined;
-    throw error;
+async function cargarCategorias(signal) {
+  const datos = await obtenerTodos('categorias', undefined, signal);
+  if (!Array.isArray(datos)) throw new TypeError('Se esperaba una lista de categorías.');
+  return categorias ??= datos;
+}
+
+export async function obtenerCategorias(signal) {
+  if (categorias) return categorias;
+  if (signal) return cargarCategorias(signal);
+
+  cargaCategorias ??= cargarCategorias().finally(() => {
+    cargaCategorias = undefined;
   });
-  return categorias;
+  return cargaCategorias;
 }
 
 async function registrarCambio(cambio) {
@@ -32,6 +41,19 @@ export function borrarPrenda(id) {
   return registrarCambio(borrar('prendas', id));
 }
 
-export function esperarCambiosPrendas() {
-  return Promise.allSettled(cambiosPrendas);
+export async function esperarCambiosPrendas(signal) {
+  signal?.throwIfAborted();
+  const cambios = Promise.allSettled(cambiosPrendas);
+  if (!signal || cambiosPrendas.size === 0) return cambios;
+
+  let cancelar;
+  const cancelacion = new Promise((_, rechazar) => {
+    cancelar = () => rechazar(signal.reason);
+    signal.addEventListener('abort', cancelar, { once: true });
+  });
+  try {
+    return await Promise.race([cambios, cancelacion]);
+  } finally {
+    signal.removeEventListener('abort', cancelar);
+  }
 }

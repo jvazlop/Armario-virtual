@@ -32,27 +32,33 @@
 
     <main class="o-layout__main c-contenido c-navegacion-movil__contenido">
         <section class="o-container o-stack o-stack--lg">
-            <header>
+            <header id="cabecera-detalle">
                 <p><a class="c-button c-button--ghost" href="armario.html">Volver al armario</a></p>
                 <h1>Detalle de prenda</h1>
             </header>
-            <output id="estado-detalle"></output>
+            <output id="estado-detalle" tabindex="-1"></output>
+            <button id="reintentar-detalle" class="c-button c-detalle-prenda__reintentar" type="button" hidden>Reintentar</button>
+            <section id="prenda-no-disponible" class="o-stack o-stack--md c-detalle-prenda__no-disponible"
+                     aria-labelledby="titulo-prenda-no-disponible" hidden>
+                <h1 id="titulo-prenda-no-disponible" tabindex="-1">¡Uy! Esta prenda no está en tu armario.</h1>
+                <img src="img/camiseta-percha-vacia.svg" alt="" width="216" height="216">
+                <a class="c-button" href="armario.html">Volver al armario</a>
+            </section>
             <article id="detalle-prenda" class="c-detalle-prenda o-grid o-grid--cols-1 o-grid--cols-2-tablet" hidden>
                 <figure class="c-detalle-prenda__imagen c-imagen-prenda">
                     <span id="insignia-favorito" class="c-detalle-prenda__insignia" title="Prenda favorita" hidden>★</span>
-                    <img id="foto-prenda-ejemplo" class="c-detalle-prenda__foto" src="img/chaqueta-ejemplo.jpg" alt="Chaqueta vaquera de retales azules." width="646" height="900" hidden>
                     <figcaption>Esta prenda no tiene foto.</figcaption>
                 </figure>
                 <section class="o-stack o-stack--md">
                     <header class="c-detalle-prenda__cabecera">
-                        <h2 id="nombre-prenda">Chaqueta de ejemplo</h2>
+                        <h2 id="nombre-prenda"></h2>
                         <button class="c-button c-button--ghost" type="button" id="borrar-prenda" hidden>Borrar prenda</button>
                     </header>
                     <section>
                         <h3>Tipo de prenda:</h3>
-                        <p id="categoria-prenda">Chaqueta</p>
+                        <p id="categoria-prenda"></p>
                     </section>
-                    <p id="descripcion-prenda">Estado de ejemplo; no se guarda.</p>
+                    <p id="descripcion-prenda" hidden></p>
                     <dl id="propiedades-prenda" class="o-grid o-grid--cols-2 c-detalle-prenda__propiedades" hidden>
                         <dt>Color</dt>
                         <dd id="detalle-color"></dd>
@@ -65,12 +71,6 @@
                         <dt>Favorita</dt>
                         <dd id="detalle-favorita"></dd>
                     </dl>
-                    <label id="favorito-ejemplo" class="c-favorito c-detalle-prenda__favorito">
-                        <input class="c-favorito__input" type="checkbox" name="favorita" checked>
-                        <span>Favorito</span>
-                        <span class="c-favorito__sin-marcar">☆</span>
-                        <span class="c-favorito__marcada">★</span>
-                    </label>
                     <p id="acciones-detalle" class="c-detalle-prenda__acciones" hidden>
                         <button class="c-button" type="button" id="alternar-favorito">Añadir a favoritos</button>
                     </p>

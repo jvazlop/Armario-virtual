@@ -1,14 +1,30 @@
 <!DOCTYPE html>
-<html lang="es" data-acceso="privado" data-spa>
+<html lang="es" data-acceso="privado" data-spa data-arranque="pendiente">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ElPerchero - Inicio</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="icon" href="img/logo.png" type="image/png">
+    <script defer src="js/arranque.js"></script>
     <script type="module" src="js/main.js"></script>
 </head>
 <body class="o-layout c-navegacion-movil c-inicio">
+
+    <section class="c-arranque">
+        <header class="c-entrada__cabecera">
+            <a class="c-logo" href="/"><span class="c-logo__symbol"></span><span>ElPerchero</span></a>
+        </header>
+        <section class="o-container o-stack o-stack--md c-arranque__panel" aria-live="polite">
+            <h1 class="c-arranque__cargando">Estamos ordenando el armario</h1>
+            <img class="c-arranque__cargando c-arranque__camiseta" src="img/camiseta-perchas.svg" alt="" width="216" height="216">
+            <p class="c-arranque__cargando">Danos un momento.</p>
+            <div class="c-arranque__cargando c-arranque__barra" aria-hidden="true"></div>
+            <h1 class="c-arranque__error">No hemos podido abrir el armario</h1>
+            <img class="c-arranque__fallo c-arranque__camiseta" src="img/camiseta-desplomada.svg" alt="" width="216" height="216">
+            <a class="c-arranque__error c-button" href="" data-reintentar-arranque>Volver a intentar</a>
+        </section>
+    </section>
 
     <aside class="c-sidebar c-navegacion-movil__lateral">
         <header class="c-sidebar__brand">

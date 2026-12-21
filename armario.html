@@ -43,9 +43,10 @@
                 </p>
                 <p class="c-campo">
                     <label class="c-campo__etiqueta" for="filtro-categoria">Categoría</label>
-                    <select id="filtro-categoria">
+                    <select id="filtro-categoria" aria-describedby="estado-categorias" disabled>
                         <option value="todas">Todas</option>
                     </select>
+                    <output id="estado-categorias" class="c-campo__ayuda c-armario__estado-categorias" tabindex="-1">Cargando categorías…</output>
                 </p>
                 <p class="c-campo">
                     <label class="c-campo__etiqueta" for="orden-prendas">Orden</label>
@@ -58,11 +59,27 @@
             <section id="contenedor-armario" class="cuadricula-prendas o-stack c-armario__listado">
                 <h2 class="u-subtitulo">Prendas del armario</h2>
                 <output id="contador-prendas"></output>
-                <output id="estado-listado" class="c-armario__estado">Cargando prendas…</output>
+                <section id="panel-listado" class="c-armario__panel-estado" aria-label="Estado del listado">
+                    <img id="ilustracion-listado" src="img/prendas-reorganizando.svg" alt="" width="144" height="144" loading="lazy" hidden>
+                    <output id="estado-listado" tabindex="-1">Cargando prendas…</output>
+                    <button id="reintentar-listado" class="c-button" type="button" hidden>Reintentar</button>
+                    <button id="limpiar-busqueda" class="c-button c-button--ghost" type="button" hidden>Limpiar filtros</button>
+                    <a id="accion-listado" class="c-button" href="anadir-prenda.html" hidden>Añadir mi primera prenda</a>
+                </section>
                 <output id="estado-favorito" class="c-armario__estado"></output>
                 <ul id="listado-prendas" class="o-grid c-accesos c-armario__prendas"></ul>
             </section>
         </section>
+        <aside id="aviso-categorias" class="c-armario__aviso-categorias" aria-label="Aviso de categorías" hidden>
+            <p class="c-armario__titulo-aviso" aria-hidden="true">
+                <span class="c-armario__insignia-aviso"><span class="c-icon c-icon--advertencia"></span></span>
+                Categorías no disponibles.
+            </p>
+            <button id="reintentar-categorias" class="c-button c-button--ghost c-armario__reintentar-categorias" type="button">
+                <span class="c-icon c-icon--recarga" aria-hidden="true"></span>
+                <span id="texto-reintentar-categorias">Reintentar categorías</span>
+            </button>
+        </aside>
     </main>
 
     <nav class="c-navegacion-movil__barra">

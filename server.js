@@ -18,7 +18,7 @@ const archivosPublicos = [
   '/', '/index.html', '/bienvenida.html', '/login.html', '/registro.html',
   '/armario.html', '/favoritos.html', '/anadir-prenda.html', '/prendaespecifica.html',
   '/perfil.html', '/usuarios.html', '/ayuda-soporte.html', '/chatbot.html',
-  '/componentes.html', '/ayuda.txt', '/css/main.css', '/css/main.css.map',
+  '/componentes.html', '/404.html', '/ayuda.txt', '/css/main.css', '/css/main.css.map',
   '/img/icons/LICENSE-bootstrap.txt', '/img/icons/LICENSE-tabler.txt',
   /^\/js\/[a-z-]+\.js$/,
   /^\/img\/(?:icons\/|prendas\/)?[a-z0-9-]+\.(?:png|jpe?g|webp|svg)$/,
@@ -50,7 +50,17 @@ app.all(/^\/(?:prendas|categorias|mensajes)(?:\/[^/]+)?\/?$/, (req, res, next) =
   next();
 }, api);
 
-app.use((_req, res) => res.sendStatus(404));
+app.use((req, res) => {
+  const lectura = req.method === 'GET' || req.method === 'HEAD';
+  const rutaTecnica = /^\/(?:api|prendas|categorias|mensajes|usuarios|sesion|css|js|img|fonts)(?:\/|$)/i.test(req.path);
+  if (lectura && !rutaTecnica) {
+    res.vary('Accept');
+    if (req.accepts('html') && req.get('Accept')?.includes('text/html')) {
+      return res.status(404).sendFile('404.html', { root: raiz });
+    }
+  }
+  res.sendStatus(404);
+});
 app.use((error, _req, res, next) => {
   if (res.headersSent) return next(error);
   const codigo = error.status >= 400 && error.status < 500 ? error.status : 500;

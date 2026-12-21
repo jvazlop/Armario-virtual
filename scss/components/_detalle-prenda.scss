@@ -60,8 +60,19 @@
     }
   }
 
-  .c-detalle-prenda__favorito {
+  .c-detalle-prenda__reintentar {
     align-self: flex-start;
+  }
+
+  .c-detalle-prenda__no-disponible {
+    align-items: center;
+    padding-block: var(--space-6);
+    text-align: center;
+  }
+
+  .c-detalle-prenda__no-disponible img {
+    max-inline-size: 100%;
+    block-size: auto;
   }
 
   .c-detalle-prenda__propiedades dt {

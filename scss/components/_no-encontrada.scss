@@ -1,0 +1,36 @@
+@layer components {
+  .c-no-encontrada:not(.o-layout) {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100dvh;
+  }
+
+  .c-no-encontrada:not(.o-layout) > .c-navegacion-movil__cabecera {
+    display: flex;
+  }
+
+  .c-no-encontrada__principal {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding-block: var(--space-6);
+  }
+
+  .c-no-encontrada__panel {
+    align-items: center;
+    text-align: center;
+  }
+
+  .c-no-encontrada__codigo {
+    color: var(--color-text-secondary);
+    font-size: clamp(var(--font-size-h3), 1rem + 1.5vw, var(--font-size-h2));
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-h2);
+  }
+
+  .c-no-encontrada__camiseta {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+}

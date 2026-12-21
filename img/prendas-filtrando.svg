@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Estamos reorganizando tus prendas</title>
+  <desc id="description">La camiseta mascota clasifica y ordena prendas dobladas en tres pilas sobre una mesa.</desc>
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#f8d8ed"/>
+      <stop offset="1" stop-color="#f5c2e0"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#bc98e9"/>
+      <stop offset="1" stop-color="#a989dc"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="248" r="200" fill="url(#pink)"/>
+  <ellipse cx="256" cy="436" rx="180" ry="20" fill="#c6a9e7"/>
+  <g stroke="#45275d" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Mano que sostiene la prenda, a punto de colocarla -->
+    <path d="M337 191 Q344 175 354 179 L365 188 Q370 195 363 201 L350 211 336 210Z" fill="#b99ae8" stroke-width="4.6"/>
+    <!-- Mano que ajusta la pila izquierda -->
+    <path d="M142 250 Q130 247 121 254 L114 266 Q113 273 120 275 Q131 266 140 271 Q146 274 150 266 L156 256Z" fill="#b99ae8" stroke-width="4.6"/>
+    <!-- Camiseta mascota con las dos mangas activas -->
+    <path d="M205 167 Q222 186 251 185 Q280 183 293 164 L316 175 Q326 180 334 178 L344 170 Q357 181 361 195 L336 226 Q326 236 311 225 L306 219 315 329 Q313 339 302 341 H195 Q182 341 183 328 L190 238 Q174 243 160 255 L145 269 122 236 154 198 Q170 181 187 175Z" fill="url(#shirt)" stroke-width="6.1"/>
+    <!-- Ribete del cuello y las mangas -->
+    <path d="M205 167 Q222 186 251 185 Q280 183 293 164 L305 170 Q290 199 251 200 Q212 201 194 171Z" fill="#9670c8" stroke-width="4.3"/>
+    <path d="M122 236 L133 226 157 258 145 269Z" fill="#9670c8" stroke-width="3.9"/>
+    <path d="M344 170 Q357 181 361 195 L352 205 Q347 187 335 180Z" fill="#9670c8" stroke-width="3.9"/>
+    <path d="M200 259 L198 282 M300 260 L302 282" fill="none" stroke="#8058a8" stroke-width="3.4"/>
+    <!-- Carita concentrada y alegre -->
+    <g fill="#45275d" stroke="none">
+      <ellipse cx="235" cy="237" rx="5" ry="5.5"/>
+      <ellipse cx="274" cy="232" rx="5" ry="5.5"/>
+    </g>
+    <g fill="#df9ccc" stroke="none">
+      <ellipse cx="222" cy="253" rx="8.5" ry="4.8"/>
+      <ellipse cx="289" cy="247" rx="8.5" ry="4.8"/>
+    </g>
+    <path d="M245 252 Q256 267 270 248" fill="none" stroke-width="4.8"/>
+    <!-- Prenda rosa que está clasificando -->
+    <g transform="rotate(-8 388 178)" stroke-width="4.6">
+      <path d="M345 158 Q345 150 354 149 H414 Q425 149 427 158 L429 185 Q429 195 418 197 H356 Q345 197 344 187Z" fill="#f3bfdf"/>
+      <path d="M352 179 Q377 174 414 178 Q421 180 421 187" stroke="#ab72a4" stroke-width="3.2" fill="none"/>
+      <path d="M369 149 L385 161 400 149" fill="#fae1ef" stroke-width="3.5"/>
+      <path d="M385 161 V171" fill="none" stroke-width="3.2"/>
+      <circle cx="391" cy="165" r="2" fill="#45275d" stroke="none"/>
+    </g>
+    <!-- Patas de la mesa -->
+    <path d="M85 351 H104 L101 427 Q94 434 86 427Z" fill="#9978c8" stroke-width="4.7"/>
+    <path d="M405 351 H425 L426 427 Q419 434 411 427Z" fill="#9978c8" stroke-width="4.7"/>
+    <path d="M100 385 H411" fill="none" stroke="#8058a8" stroke-width="4.5"/>
+    <!-- Superficie de la mesa -->
+    <path d="M66 331 L446 331 461 347 Q465 352 457 354 H55 Q47 352 52 346Z" fill="#e1cef2" stroke-width="4.7"/>
+    <path d="M56 348 H455 L454 365 Q454 371 447 371 H64 Q57 371 57 365Z" fill="#b99ae8" stroke-width="5.1"/>
+    <path d="M69 362H443" fill="none" stroke="#8c66b4" stroke-width="2.7"/>
+    <!-- Pila izquierda: pantalones doblados -->
+    <g stroke-width="4.7">
+      <path d="M77 317 Q78 311 87 310 H184 Q192 311 194 319 V334 Q192 342 184 342 H86 Q77 342 77 334Z" fill="#9e82d3"/>
+      <path d="M88 328 H181 Q187 328 187 334" fill="none" stroke="#7952a0" stroke-width="3.1"/>
+      <path d="M84 296 Q84 289 93 288 H178 Q187 288 188 297 V310 Q186 318 178 318 H93 Q84 318 84 310Z" fill="#ad91dd"/>
+      <path d="M97 299 H174 Q180 299 181 306" fill="none" stroke="#7952a0" stroke-width="3.1"/>
+      <path d="M90 274 Q90 267 99 266 H174 Q181 266 183 274 V288 Q181 296 174 296 H99 Q90 296 90 288Z" fill="#c7afe9"/>
+      <path d="M101 276 Q126 274 149 276 L171 276" fill="none" stroke="#8962ae" stroke-width="3"/>
+      <path d="M142 275 V285 L155 289 167 284" fill="none" stroke="#8962ae" stroke-width="3"/>
+    </g>
+    <!-- Pila central: camisetas dobladas -->
+    <g stroke-width="4.7">
+      <path d="M204 316 Q204 308 215 308 H301 Q312 308 312 316 V334 Q311 342 301 342 H215 Q204 342 204 334Z" fill="#dec8ef"/>
+      <path d="M217 326 H299" stroke="#a27bc9" stroke-width="3.1" fill="none"/>
+      <path d="M209 293 Q209 285 220 285 H296 Q307 285 307 293 V309 Q306 317 296 317 H220 Q209 317 209 309Z" fill="#e9d8fa"/>
+      <path d="M223 301 H293" stroke="#b08cce" stroke-width="3.1" fill="none"/>
+      <path d="M215 275 Q216 268 225 267 H291 Q301 267 302 275 V287 Q301 296 291 296 H225 Q216 296 215 287Z" fill="#f3e7fb"/>
+      <path d="M242 267 Q258 278 274 267 M231 286 H287" stroke="#a27bc9" stroke-width="3.3" fill="none"/>
+    </g>
+    <!-- Pila derecha: camisas rosas dobladas, espacio para la que lleva en la mano -->
+    <g stroke-width="4.7">
+      <path d="M323 316 Q324 309 334 309 H419 Q429 309 429 318 V335 Q428 342 419 342 H334 Q323 342 323 334Z" fill="#e3a8cf"/>
+      <path d="M335 327 H416 Q421 327 422 334" fill="none" stroke="#ab72a4" stroke-width="3.1"/>
+      <path d="M329 292 Q329 285 340 285 H413 Q423 285 423 294 V309 Q422 318 413 318 H340 Q329 318 329 310Z" fill="#f2bcdd"/>
+      <path d="M342 302 H409" fill="none" stroke="#b37ca8" stroke-width="3.1"/>
+      <path d="M334 269 Q334 261 345 261 H408 Q417 261 418 269 V286 Q417 294 408 294 H345 Q334 294 334 286Z" fill="#f8d6e9"/>
+      <path d="M352 261 L376 274 400 261 M376 274V288" stroke="#ab72a4" stroke-width="3.5" fill="none"/>
+      <circle cx="381" cy="282" r="2.1" fill="#ab72a4" stroke="none"/>
+    </g>
+    <!-- Destellos de orden y gesto de movimiento en la prenda -->
+    <g fill="#fae2f1" stroke="#9568bf" stroke-width="3.6">
+      <path d="M120 144 Q122 158 137 160 Q122 163 120 177 Q118 163 103 160 Q118 158 120 144Z"/>
+      <path d="M324 116 Q326 128 339 130 Q326 132 324 146 Q322 132 309 130 Q322 128 324 116Z"/>
+      <path d="M437 228 Q439 240 453 242 Q439 244 437 258 Q435 244 421 242 Q435 240 437 228Z"/>
+    </g>
+    <path d="M367 216 L370 225 M386 213 L386 224" fill="none" stroke="#b184d5" stroke-width="3.7"/>
+    <path d="M71 287V303 M63 295H79" fill="none" stroke="#b184d5" stroke-width="3.4"/>
+  </g>
+</svg>

@@ -36,6 +36,36 @@ export function resolverRuta(ruta) {
   return { ...rutas[camino], parametros, gestion, privada: gestion || rutas[camino].privada };
 }
 
+export function enlaceLogin(enlace, destino) {
+  const consulta = new URLSearchParams({ volver: destino });
+  return `${enlace}?${consulta}`;
+}
+
+export function destinoTrasLogin(parametros) {
+  const destino = parametros.get('volver');
+  if (!destino || destino.startsWith('//')) return null;
+  if (!destino.startsWith('/') && !destino.startsWith('#/')) return null;
+
+  let url;
+  try {
+    url = new URL(destino, location.href);
+  } catch {
+    return null;
+  }
+  if (url.origin !== location.origin) return null;
+
+  const { pathname, search, hash } = url;
+  if (pathname === '/' || pathname === '/index.html') {
+    if (hash && !resolverRuta(hash.slice(1))?.privada) return null;
+  } else {
+    const ruta = Object.values(rutas).find(item => `/${item.archivo}` === pathname);
+    const gestion = pathname === '/registro.html' && esGestionUsuarios(url.searchParams);
+    if (!ruta?.privada && !gestion) return null;
+  }
+
+  return destino.startsWith('#') ? hash : `${pathname}${search}${hash}`;
+}
+
 export function enlaceSpa(enlace) {
   const url = new URL(enlace, location.href);
   if (url.origin !== location.origin || url.hash) return null;

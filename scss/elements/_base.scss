@@ -23,7 +23,8 @@ body {
 
 // Las páginas privadas se muestran una vez comprobada la sesión.
 [hidden],
-html[data-acceso="privado"] body {
+html[data-acceso="privado"]:not([data-arranque]) body,
+html[data-arranque] body > :not(.c-arranque) {
   display: none !important;
 }
 }

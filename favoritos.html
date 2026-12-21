@@ -37,7 +37,12 @@
             </header>
             <section id="contenedor-favoritos" class="cuadricula-prendas o-stack c-armario__listado">
                 <h2 class="u-subtitulo">Prendas favoritas</h2>
-                <output id="estado-listado" class="c-armario__estado">Cargando prendas…</output>
+                <section id="panel-listado" class="c-armario__panel-estado" aria-label="Estado del listado">
+                    <img id="ilustracion-listado" src="img/prendas-reorganizando.svg" alt="" width="144" height="144" loading="lazy" hidden>
+                    <output id="estado-listado" tabindex="-1">Cargando prendas…</output>
+                    <button id="reintentar-listado" class="c-button" type="button" hidden>Reintentar</button>
+                    <a id="accion-listado" class="c-button" href="armario.html" hidden>Ir al armario</a>
+                </section>
                 <output id="estado-favorito" class="c-armario__estado"></output>
                 <ul id="listado-prendas" class="o-grid c-accesos c-armario__prendas"></ul>
             </section>

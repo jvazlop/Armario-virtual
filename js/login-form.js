@@ -1,8 +1,9 @@
 import { crear } from './almacen.js';
+import { destinoTrasLogin } from './rutas.js';
 import { guardarSesion } from './sesion.js';
 import { validarRequerido } from './validacion.js';
 
-export function montar({ principal, signal, navegar }) {
+export function montar({ principal, parametros, signal, navegar }) {
   const form = principal.querySelector('#form-login');
   const campos = [form.elements.identificador, form.elements.contrasena];
   const boton = form.querySelector('[type="submit"]');
@@ -38,7 +39,7 @@ export function montar({ principal, signal, navegar }) {
       const usuario = await crear('sesion', { identificador, contrasena, recordar: form.elements.recordarme.checked });
       if (signal?.aborted) return;
       guardarSesion(usuario, form.elements.recordarme.checked);
-      navegar('index.html');
+      navegar(destinoTrasLogin(parametros) ?? 'index.html');
     } catch (error) {
       estado.textContent = error.status === 401
         ? 'El usuario, correo o contraseña no son correctos.'

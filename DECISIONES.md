@@ -55,3 +55,23 @@ Con esta forma de trabajar pude decidir la arquitectura antes de modificar el pr
 ## 21/12/2026 — Mensajes dañados en Soporte
 
 En Soporte mostramos los mensajes válidos y agrupamos los registros que no se pudieron mostrar en un único aviso, para no saturar la pantalla.
+
+## 21/12/2026 — Navegación en la página 404
+
+El 404 conserva la navegación habitual cuando hay sesión. Así, si alguien buscaba una prenda, puede abrir Armario directamente y encontrarla sin tener que retroceder.
+
+## 21/12/2026 — Espera y recuperación al abrir ElPerchero
+
+El arranque usa la misma camiseta que el 404. La barra indica el tiempo máximo de espera; si ElPerchero no abre, cambia la ilustración y aparece una forma clara de reintentar. Cuando JavaScript no está disponible, mostramos directamente un mensaje sencillo con el enlace para volver a intentar.
+
+## 21/12/2026 — Espera y recuperación del listado de prendas
+
+Si falla una actualización, conservamos el último listado visible y avisamos de que los resultados son anteriores. Cuando todavía no hay listado, distinguimos entre carga, error y armario vacío. Damos hasta ocho segundos a la primera carga y cuatro a las consultas de filtros para que actualizar el listado no bloquee el recorrido.
+
+## 21/12/2026 — Enlace a una prenda que ya no está
+
+Si una prenda ya no está en el Armario, mostramos una sola acción: Volver al armario. Así la persona puede seguir navegando sin tener que elegir entre acciones que no necesita.
+
+## 21/12/2026 — Volver al destino tras iniciar sesión
+
+Si alguien abre un enlace que requiere sesión, después de identificarse vuelve a esa misma pantalla. Así puede seguir con lo que quería hacer sin pasar por Inicio ni buscar la prenda de nuevo.

@@ -1,7 +1,7 @@
 import { obtenerSesion } from './sesion.js';
 import { Router } from './router.js';
-import { prepararGestion, prepararMenu } from './layout.js';
-import { esGestionUsuarios } from './rutas.js';
+import { prepararGestion, prepararMenu, prepararNoEncontrada } from './layout.js';
+import { destinoTrasLogin, enlaceLogin, esGestionUsuarios } from './rutas.js';
 import './tema.js';
 
 const entrada = location.pathname.endsWith('/');
@@ -14,11 +14,12 @@ function comprobarAcceso() {
   const sesion = obtenerSesion();
   if (!publica && !sesion) {
     document.documentElement.dataset.acceso = 'privado';
-    location.replace(entrada ? 'bienvenida.html' : 'login.html');
+    const destino = `${location.pathname}${location.search}${location.hash}`;
+    location.replace(entrada ? 'bienvenida.html' : enlaceLogin('login.html', destino));
     return false;
   }
   if (pagina === 'login.html' && sesion) {
-    location.replace('index.html');
+    location.replace(destinoTrasLogin(parametros) ?? 'index.html');
     return false;
   }
   return true;
@@ -26,6 +27,12 @@ function comprobarAcceso() {
 
 if (document.documentElement.hasAttribute('data-spa')) {
   new Router().iniciar();
+} else if (document.documentElement.hasAttribute('data-pagina-no-encontrada')) {
+  const actualizarNavegacion = () => prepararNoEncontrada(document.body, Boolean(obtenerSesion()));
+  actualizarNavegacion();
+  document.querySelector('main').focus();
+  window.addEventListener('pageshow', actualizarNavegacion);
+  window.addEventListener('storage', actualizarNavegacion);
 } else if (comprobarAcceso()) {
   if (gestionUsuarios) {
     prepararGestion(document.body);
@@ -56,4 +63,5 @@ if (document.documentElement.hasAttribute('data-spa')) {
     modo: pagina === 'favoritos.html' ? 'favoritos' : undefined,
     navegar: enlace => location.replace(enlace)
   });
+  delete document.documentElement.dataset.arranque;
 }

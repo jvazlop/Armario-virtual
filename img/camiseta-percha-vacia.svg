@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Prenda no encontrada</title>
+  <desc id="description">La camiseta mascota mira extrañada una percha vacía que sostiene con una mano y se encoge de hombros.</desc>
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#f8d8ed"/>
+      <stop offset="1" stop-color="#f5c2e0"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#bc98e9"/>
+      <stop offset="1" stop-color="#a989dc"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="248" r="200" fill="url(#pink)"/>
+  <ellipse cx="256" cy="436" rx="157" ry="19" fill="#c6a9e7"/>
+  <g stroke="#45275d" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Percha vacía -->
+    <g transform="rotate(8 354 220)" fill="none" stroke-width="6.3">
+      <path d="M338 176 C335 158 348 144 361 150 C378 156 377 175 363 183 Q353 191 354 203 V213"/>
+      <path d="M354 213 L278 264 Q270 270 281 274 H427 Q439 274 430 266Z" fill="#f4daef"/>
+    </g>
+    <!-- Patitas -->
+    <g fill="none" stroke-width="5.8">
+      <path d="M171 388 Q168 410 166 429 H150"/>
+      <path d="M227 388 Q229 410 230 429 H246"/>
+    </g>
+    <!-- Manos: una sostiene la percha y la otra se encoge de hombros -->
+    <path d="M283 246 Q292 236 300 237 Q308 238 307 244 Q316 241 319 248 Q321 255 312 261 L299 271 283 265Z" fill="#b99ae8" stroke-width="4.6"/>
+    <path d="M102 261 Q92 264 86 256 L76 241 Q73 234 68 237 Q64 239 66 247 L65 247 Q54 236 50 243 Q48 247 53 254 Q43 250 42 258 Q43 267 57 273 Q72 280 89 278 L100 275Z" fill="#b99ae8" stroke-width="4.6"/>
+    <!-- Camiseta mascota con hombros encogidos -->
+    <path d="M156 207 Q171 222 196 221 Q223 220 236 203 L263 216 Q277 225 284 238 L297 252 278 280 Q258 270 250 258 L246 273 252 386 Q252 400 237 400 H157 Q144 400 144 388 L139 278 Q120 287 98 281 L78 273 90 247 Q108 251 124 237 Q135 220 145 214Z" fill="url(#shirt)" stroke-width="6.1"/>
+    <!-- Cuello y costuras -->
+    <path d="M156 207 Q171 222 196 221 Q223 220 236 203 L248 209 Q235 234 196 237 Q160 237 145 213Z" fill="#9670c8" stroke-width="4.2"/>
+    <path d="M90 247 L101 249 89 277 78 273Z M284 238 L297 252 289 264 276 251Z" fill="#9670c8" stroke-width="3.9"/>
+    <path d="M159 386 H237 M153 286 L153 310 M236 283 L238 307" fill="none" stroke="#8058a8" stroke-width="3.5"/>
+    <!-- Expresión de desconcierto -->
+    <g stroke-width="4.3" fill="none">
+      <path d="M171 272 Q178 267 185 268"/>
+      <path d="M208 267 Q216 268 222 275"/>
+    </g>
+    <g fill="#45275d" stroke="none">
+      <ellipse cx="184" cy="286" rx="4.8" ry="5.5"/>
+      <ellipse cx="219" cy="289" rx="4.8" ry="5.5"/>
+    </g>
+    <g fill="#e69fcb" stroke="none">
+      <ellipse cx="171" cy="303" rx="8.5" ry="4.8"/>
+      <ellipse cx="228" cy="305" rx="8.5" ry="4.8"/>
+    </g>
+    <path d="M192 316 Q197 309 203 312 Q209 315 214 319" fill="none" stroke-width="4.5"/>
+    <!-- Interrogación dibujada como forma, no es texto integrado -->
+    <g fill="none" stroke="#8058a8" stroke-width="6.2">
+      <path d="M253 126 C253 110 267 101 280 108 C294 115 289 130 275 138 Q266 144 267 153"/>
+    </g>
+    <circle cx="267" cy="166" r="3.8" fill="#8058a8" stroke="none"/>
+    <!-- Pequeños gestos gráficos -->
+    <g stroke="#ac82d2" fill="none" stroke-width="3.6">
+      <path d="M113 178 L103 169 M97 196 L84 193 M405 141 L413 133"/>
+      <path d="M393 327 V344 M385 335.5 H401"/>
+      <path d="M111 352 V365 M104.5 358.5 H117.5"/>
+    </g>
+  </g>
+</svg>

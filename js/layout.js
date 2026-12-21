@@ -17,6 +17,16 @@ export function prepararMenu(cuerpo, archivo) {
   favoritos.closest('li').after(item);
 }
 
+export function prepararNoEncontrada(cuerpo, conSesion) {
+  cuerpo.classList.toggle('o-layout', conSesion);
+  cuerpo.classList.toggle('c-navegacion-movil', conSesion);
+  cuerpo.querySelector('main').classList.toggle('c-navegacion-movil__contenido', conSesion);
+  for (const elemento of cuerpo.querySelectorAll('[data-con-sesion]')) {
+    elemento.hidden = !conSesion;
+  }
+  cuerpo.querySelector('[data-sin-sesion]').hidden = conSesion;
+}
+
 export function mostrarPantalla({ cuerpo, titulo }) {
   document.body.className = cuerpo.className;
   document.title = titulo;
