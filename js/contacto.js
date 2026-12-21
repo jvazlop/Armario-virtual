@@ -33,11 +33,26 @@ export function montar({ principal, signal }) {
 
   function init() {
     cargarCookie();
+    const valorMotivo = sessionStorage.getItem('motivo');
+    const motivoDisponible = Array.from(campos.motivo.options).some(
+      opcion => opcion.value === valorMotivo
+    );
+    campos.motivo.value = motivoDisponible ? valorMotivo : '';
     actualizarContador();
 
     Object.keys(errores).map(clave => campos[clave]).forEach(campo => {
-      campo.addEventListener('change', () => validarCampo(campo, campo.id), { signal });
-      campo.addEventListener('blur', () => validarCampo(campo, campo.id), { signal });
+      campo.addEventListener('change', () => {
+        if (campo === campos.motivo) {
+          sessionStorage.setItem('motivo', campo.value);
+        }
+        validarCampo(campo, campo.id);
+      }, { signal });
+      campo.addEventListener('blur', () => {
+        const valido = validarCampo(campo, campo.id);
+        if (campo === campos.telefono && valido) {
+          establecerCookieTelefono(campo.value.trim().replace(/[ -]/g, ''));
+        }
+      }, { signal });
       campo.addEventListener('input', () => {
         if (campo.id === 'mensaje-contacto') actualizarContador();
         if (campo.dataset.tocado === 'true') validarCampo(campo, campo.id);
@@ -82,7 +97,13 @@ export function montar({ principal, signal }) {
     fecha.setDate(fecha.getDate() + 30);
     document.cookie = `contacto_nombre=${encodeURIComponent(nombre)}; expires=${fecha.toUTCString()}; path=/; SameSite=Lax`;
     document.cookie = `contacto_correo=${encodeURIComponent(correo)}; expires=${fecha.toUTCString()}; path=/; SameSite=Lax`;
+    establecerCookieTelefono(telefono);
+  }
+
+  function establecerCookieTelefono(telefono) {
     if (telefono) {
+      const fecha = new Date();
+      fecha.setDate(fecha.getDate() + 30);
       document.cookie = `contacto_telefono=${encodeURIComponent(telefono)}; expires=${fecha.toUTCString()}; path=/; SameSite=Lax`;
     } else {
       document.cookie = 'contacto_telefono=; Max-Age=0; path=/';
@@ -269,28 +290,34 @@ export function montar({ principal, signal }) {
   async function renderizarMensajes() {
     const lectura = ++ultimaLectura;
     estadoLista.textContent = 'Cargando mensajes...';
-    let mensajesEnviados;
     try {
-      mensajesEnviados = await obtenerTodos('mensajes', undefined, signal);
+      const mensajesEnviados = await obtenerTodos('mensajes', undefined, signal);
+      if (signal?.aborted || lectura !== ultimaLectura) return;
+      if (!Array.isArray(mensajesEnviados)) {
+        throw new TypeError('Se esperaba una lista de mensajes.');
+      }
+
+      const contenido = document.createDocumentFragment();
+      for (const mensaje of mensajesEnviados) {
+        if (!mensaje || !['number', 'string'].includes(typeof mensaje.id)) {
+          throw new TypeError('Se recibió un mensaje sin un identificador válido.');
+        }
+        contenido.append(crearElementoMensaje(mensaje));
+      }
+
+      if (mensajesEnviados.length === 0) {
+        const vacio = document.createElement('p');
+        vacio.className = 'estado-vacio';
+        vacio.textContent = 'No hay mensajes enviados.';
+        contenido.append(vacio);
+      }
+
+      listaMensajes.replaceChildren(contenido);
+      estadoLista.textContent = '';
     } catch {
-      if (!signal?.aborted && lectura === ultimaLectura) estadoLista.textContent = 'No se pudieron cargar los mensajes.';
-      return;
+      if (signal?.aborted || lectura !== ultimaLectura) return;
+      estadoLista.textContent = 'No se pudieron cargar los mensajes.';
     }
-    if (signal?.aborted || lectura !== ultimaLectura) return;
-    estadoLista.textContent = '';
-    listaMensajes.innerHTML = '';
-
-    if (!mensajesEnviados.length) {
-      const vacio = document.createElement('p');
-      vacio.className = 'estado-vacio';
-      vacio.textContent = 'No hay mensajes enviados.';
-      listaMensajes.appendChild(vacio);
-      return;
-    }
-
-    mensajesEnviados.forEach(m => {
-      listaMensajes.appendChild(crearElementoMensaje(m));
-    });
   }
 
   async function manejarBorrado(e) {

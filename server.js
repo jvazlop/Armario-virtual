@@ -26,9 +26,9 @@ const archivosPublicos = [
   '/fonts/OFL-jacques-francois.txt', '/fonts/OFL-itim.txt'
 ];
 
-app.get(archivosPublicos, (req, res, next) => {
+app.get(archivosPublicos, (req, res) => {
   const archivo = req.path === '/' ? 'index.html' : req.path.slice(1);
-  res.sendFile(archivo, { root: raiz }, next);
+  res.sendFile(archivo, { root: raiz });
 });
 
 api.render = (_req, res) => res.json(res.locals.data);
@@ -51,7 +51,8 @@ app.all(/^\/(?:prendas|categorias|mensajes)(?:\/[^/]+)?\/?$/, (req, res, next) =
 }, api);
 
 app.use((_req, res) => res.sendStatus(404));
-app.use((error, _req, res, _next) => {
+app.use((error, _req, res, next) => {
+  if (res.headersSent) return next(error);
   const codigo = error.status >= 400 && error.status < 500 ? error.status : 500;
   res.sendStatus(codigo);
 });

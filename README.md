@@ -127,7 +127,7 @@ Registro y Contacto usan `novalidate` para que JavaScript gestione la validació
 | Registro | Correo electrónico | Obligatorio, con formato válido. | «Introduce un correo electrónico válido» si el formato no es correcto. |
 | Registro | Contraseña | Obligatoria, al menos 8 caracteres, una mayúscula y un número. | Se indica qué condición falta. |
 | Registro | Confirmar contraseña | Obligatoria y debe coincidir con la contraseña. | «Las contraseñas no coinciden» si son distintas. |
-| Registro | Fecha de nacimiento | Obligatoria, válida, no futura y edad mínima de 14 años. | Se indica si la fecha no es válida, es futura o no alcanza la edad mínima. |
+| Registro | Fecha de nacimiento | Obligatoria, válida, no futura y edad entre 14 y 126 años, ambos incluidos. | Se indica si la fecha no es válida, es futura o queda fuera del intervalo de edad. |
 | Registro | Términos y condiciones | Hay que marcar la casilla. | «Este campo es obligatorio». |
 | Registro | Notificaciones | Casilla opcional. | — |
 | Contacto | Nombre | Obligatorio, de 2 a 50 caracteres. | Se indica si falta el nombre o no tiene la longitud permitida. |

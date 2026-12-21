@@ -1,6 +1,6 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import { validarEmail, validarPassword } from '../js/validacion.js';
+import { validarEmail, validarFechaNacimiento, validarPassword } from '../js/validacion.js';
 import { abrirSesionChat, cerrarSesionChat } from './sesion-chat.js';
 
 const derivarClave = promisify(scrypt);
@@ -68,6 +68,10 @@ export function configurarUsuarios(app, db, bodyParser) {
       }
       if ((id === undefined || datos.correo !== undefined) && validarEmail(datos.correo)) {
         return res.status(400).json({ error: 'Introduce un correo electrónico válido.' });
+      }
+      if (id === undefined || Object.hasOwn(req.body, 'fechaNacimiento')) {
+        const errorFecha = validarFechaNacimiento(req.body.fechaNacimiento);
+        if (errorFecha) return res.status(400).json({ error: errorFecha });
       }
 
       if (id === undefined) {

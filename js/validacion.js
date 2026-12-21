@@ -1,4 +1,5 @@
 const EDAD_MINIMA = 14;
+const EDAD_MAXIMA = 126;
 
 export function validarRequerido(valor) {
   if (typeof valor === 'boolean') {
@@ -17,7 +18,7 @@ export function validarEmail(valor) {
   const emailRequerido = validarRequerido(valor);
   if (emailRequerido) return emailRequerido;
 
-  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  const emailRegex = /^[a-zA-Z0-9_%+-]+(?:\.[a-zA-Z0-9_%+-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;
   if (!emailRegex.test(valor.trim())) {
     return 'Introduce un correo electrónico válido';
   }
@@ -54,10 +55,14 @@ export function validarFechaNacimiento(valor) {
   const requerido = validarRequerido(valor);
   if (requerido) return requerido;
 
+  if (typeof valor !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) {
+    return 'Introduce una fecha válida';
+  }
+
   const fecha = new Date(`${valor}T00:00:00`);
   const hoy = new Date();
 
-  if (isNaN(fecha.getTime())) {
+  if (isNaN(fecha.getTime()) || fecha.getDate() !== Number(valor.slice(8))) {
     return 'Introduce una fecha válida';
   }
 
@@ -72,6 +77,9 @@ export function validarFechaNacimiento(valor) {
   if (edadAjustada < EDAD_MINIMA) {
     return `Debes tener al menos ${EDAD_MINIMA} años`;
   }
+  if (edadAjustada > EDAD_MAXIMA) {
+    return `La edad no puede superar los ${EDAD_MAXIMA} años`;
+  }
 
   return null;
 }
@@ -82,9 +90,9 @@ export function validarTelefono(valor) {
   }
 
   const telefono = valor.trim();
-  const telefonoRegex = /^\+?[0-9](?:[ -]?[0-9]){6,}$/;
+  const telefonoRegex = /^\+?[0-9](?:[ -]?[0-9]){6,14}$/;
   if (!telefonoRegex.test(telefono)) {
-    return 'Introduce al menos 7 dígitos. Puedes usar espacios o guiones y un + al principio';
+    return 'Introduce entre 7 y 15 dígitos. Puedes usar espacios o guiones y un + al principio';
   }
   return null;
 }
